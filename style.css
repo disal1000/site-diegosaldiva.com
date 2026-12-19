@@ -152,9 +152,9 @@ img[data-zoom] { cursor: zoom-in; }
 .contact p { margin: 0 0 2rem; }
 
 /* ---------- zoom (tela cheia) */
-.lightbox { position: fixed; inset: 0; background: #fff; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 3rem; cursor: zoom-out; }
+.lightbox { position: fixed; inset: 0; background: #fff; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 3rem; cursor: zoom-out; }
 .lightbox img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
-.lightbox .lb-close { position: absolute; top: 1.5rem; right: 2rem; font-size: 3rem; background: none; border: 0; cursor: pointer; color: var(--ink); }
+.lightbox .lb-close { position: absolute; top: 1.5rem; right: 2rem; z-index: 2; font-size: 3rem; line-height: 1; padding: .5rem 1rem; background: none; border: 0; cursor: pointer; color: var(--ink); }
 .lightbox .lb-prev, .lightbox .lb-next { position: absolute; top: 0; bottom: 0; width: 30%; background: none; border: 0; }
 .lightbox .lb-prev { left: 0; cursor: w-resize; }
 .lightbox .lb-next { right: 0; cursor: e-resize; }
