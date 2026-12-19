@@ -76,7 +76,8 @@ def media_item(a, in_gallery=False):
     tag = img_tag(h, zoom=zoom)
     if a.get("href"):
         tag = f'<a href="{html.escape(a["href"])}" target="_blank" rel="noopener">{tag}</a>'
-    return f'<figure class="mi"{" style=" + chr(34) + style + chr(34) if style else ""}>{tag}{a.get("_cap", "")}</figure>'
+    drag = " data-drag" if a.get("uses") == "drag" else ""
+    return f'<figure class="mi"{" style=" + chr(34) + style + chr(34) if style else ""}{drag}>{tag}{a.get("_cap", "")}</figure>'
 
 
 ITEM_RE = re.compile(r"<media-item([^>]*)>(.*?)</media-item>", re.S)
@@ -122,7 +123,8 @@ def g_freeform(a, inner):
         z = it.get("freeform-z") or "1"
         st = f"left:{x:.3f}%;top:{y / total_h * 100:.4f}%;width:{s:.3f}%;z-index:{z}"
         tag = img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))
-        parts.append(f'<figure class="ff-i" style="{st}">{tag}{it.get("_cap", "")}</figure>')
+        drag = " data-drag" if it.get("uses") == "drag" else ""
+        parts.append(f'<figure class="ff-i" style="{st}"{drag}>{tag}{it.get("_cap", "")}</figure>')
     return f'<div class="g-freeform" style="padding-bottom:{total_h:.4f}%">{"".join(parts)}</div>'
 
 

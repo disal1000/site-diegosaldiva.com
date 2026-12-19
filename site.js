@@ -44,3 +44,45 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
     if (e.key === 'ArrowRight') show(idx + 1);
   });
 })();
+
+// Fotos arrastáveis (como no Cargo): só as marcadas com data-drag, só com mouse/caneta.
+// Um clique sem arrastar continua abrindo a foto em tela cheia.
+(function () {
+  var figs = document.querySelectorAll('[data-drag]');
+  if (!figs.length || !window.matchMedia('(pointer: fine)').matches) return;
+  var top = 1000, cur = null;
+  figs.forEach(function (fig) {
+    fig._x = 0; fig._y = 0;
+    var img = fig.querySelector('img');
+    if (img) img.draggable = false;
+    fig.classList.add('draggable');
+    fig.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.button !== 0) return;
+      cur = { fig: fig, sx: e.clientX, sy: e.clientY, moved: false };
+      fig.style.zIndex = ++top;
+      e.preventDefault(); // evita selecionar texto
+    });
+    // se arrastou, o clique que vem em seguida não abre o zoom
+    fig.addEventListener('click', function (e) {
+      if (fig._justDragged) { e.stopPropagation(); e.preventDefault(); fig._justDragged = false; }
+    }, true);
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!cur) return;
+    var dx = e.clientX - cur.sx, dy = e.clientY - cur.sy, f = cur.fig;
+    if (!cur.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+    cur.moved = true; f.classList.add('dragging');
+    f.style.transform = 'translate(' + (f._x + dx) + 'px,' + (f._y + dy) + 'px)';
+  });
+  document.addEventListener('pointerup', function (e) {
+    if (!cur) return;
+    var f = cur.fig;
+    if (cur.moved) {
+      f._x += e.clientX - cur.sx; f._y += e.clientY - cur.sy;
+      f._justDragged = true;
+      setTimeout(function () { f._justDragged = false; }, 0);
+    }
+    f.classList.remove('dragging');
+    cur = null;
+  });
+})();
