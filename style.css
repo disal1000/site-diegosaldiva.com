@@ -113,9 +113,10 @@ img[data-zoom] { cursor: zoom-in; }
 
 /* ---------- slideshow */
 .g-slideshow { position: relative; margin: 1rem 0 2rem; height: 80vh; }
-.s-i { position: absolute; inset: 0 0 2.5rem; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .5s; pointer-events: none; }
+.s-i { position: absolute; inset: 0 0 2.5rem; display: flex; flex-direction: column; align-items: center; justify-content: center; opacity: 0; transition: opacity .5s; pointer-events: none; }
 .s-i.on { opacity: 1; }
-.s-i img { max-height: 100%; width: auto; object-fit: contain; }
+.s-i img { max-height: 100%; min-height: 0; width: auto; object-fit: contain; }
+.s-i figcaption { flex: none; margin-top: .8rem; text-align: center; }
 .s-prev, .s-next { position: absolute; top: 0; bottom: 2.5rem; width: 50%; background: none; border: 0; padding: 0; z-index: 2; }
 .s-prev { left: 0; cursor: w-resize; }
 .s-next { right: 0; cursor: e-resize; }

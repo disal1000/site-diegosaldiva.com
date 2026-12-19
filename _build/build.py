@@ -124,7 +124,10 @@ def img_tag(p, zoom=True, thumb=False, alt="", style=""):
 def caption_html(text):
     if not text:
         return ""
-    t = html.escape(text.strip()).replace("\n", "<br>")
+    t = html.unescape(re.sub(r"<[^>]+>", "", text)).replace("\xa0", " ").strip()  # legendas são texto simples
+    if not t:
+        return ""
+    t = html.escape(t).replace("\n", "<br>")
     return f'<figcaption class="caption">{t}</figcaption>'
 
 

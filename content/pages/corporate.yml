@@ -23,80 +23,39 @@ galleries:
       - /img/Andreas_Weber-87.jpg
     captions:
       - image: /img/Christa_Schnbchler-268-2.jpg
-        text: "<span style=\"--font-scale: 0.75;\"> \_ \_Christa Schönbächler, Beobachter Magazine</span>"
+        text: Christa Schönbächler, Beobachter Magazine
       - image: /img/Christa_Schnbchler-359.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Christa Schönbächler, Beobachter
-          Magazine</span>
+        text: Christa Schönbächler, Beobachter Magazine
       - image: /img/Christa_Schnbchler-240.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Christa Schönbächler, Beobachter
-          Magazine</span>
+        text: Christa Schönbächler, Beobachter Magazine
       - image: /img/Christa_Schnbchler-154.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Christa Schönbächler, Beobachter
-          Magazine</span>
+        text: Christa Schönbächler, Beobachter Magazine
       - image: /img/Waldgarten-404.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Andreas Weber, Beobachter
-          Magazine</span>
+        text: Andreas Weber, Beobachter Magazine
       - image: /img/Waldgarten-301-2.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Daniel Lis / Waldgarten, Beobachter
-          Magazine</span>
+        text: Daniel Lis / Waldgarten, Beobachter Magazine
       - image: /img/Waldgarten-414.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Waldgarten, Beobachter
-          Magazine</span>
+        text: Waldgarten, Beobachter Magazine
       - image: /img/Waldgarten-335.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Daniel Lis / Waldgarten, Beobachter
-          Magazine</span>
+        text: Daniel Lis / Waldgarten, Beobachter Magazine
       - image: /img/Waldgarten-506.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Waldgarten, Beobachter
-          Magazine</span>
+        text: Waldgarten, Beobachter Magazine
       - image: /img/Beobachter_-Daniel-Wismer-316.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Waldgarten, Beobachter
-          Magazine</span>
+        text: Waldgarten, Beobachter Magazine
       - image: /img/Beobachter_-Daniel-Wismer-407.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">
-
-
-
-
-          <span style="--font-scale: 0.75;">Trockenheit, Beobachter
-          Magazine</span>
-
-
-          </span>
+        text: Trockenheit, Beobachter Magazine
       - image: /img/Beobachter_-Daniel-Wismer-362.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Daniel Wismer / Trockenheit,
-          Beobachter Magazine</span>
+        text: Daniel Wismer / Trockenheit, Beobachter Magazine
       - image: /img/Beobachter_-Daniel-Wismer-230.jpg
-        text: >-
-          <span style="--font-scale: 0.75;"> Trockenheit, Beobachter
-          Magazine</span>
+        text: Trockenheit, Beobachter Magazine
       - image: /img/Beobachter_-Daniel-Wismer-355.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Daniel Wismer <span
-          style="--font-scale: 0.75;">/ Trockenheit</span>, Beobachter
-          Magazine</span>
+        text: Daniel Wismer / Trockenheit, Beobachter Magazine
       - image: /img/Andreas_Weber-50.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Andreas Weber, Beobachter
-          Magazine</span>
+        text: Andreas Weber, Beobachter Magazine
       - image: /img/Andreas_Weber-83.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Andreas Weber, Beobachter
-          Magazine</span>
+        text: Andreas Weber, Beobachter Magazine
       - image: /img/Andreas_Weber-87.jpg
-        text: >-
-          <span style="--font-scale: 0.75;">Andreas Weber, Beobachter
-          Magazine</span>
+        text: Andreas Weber, Beobachter Magazine
     options:
       autoplay: false
     positions: []
