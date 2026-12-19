@@ -18,5 +18,5 @@ No painel da hospedagem, adicione "Custom domain" = diegosaldiva.com e siga as i
 
 ## O que mudou
 - Formulário de contato → página /contact com e-mail, telefone e Instagram (sem servidor necessário).
-- Fonte "ROM" (exclusiva do Cargo) → "Inter Tight" (gratuita, visual parecido).
+- Fonte "ROM" (exclusiva do Cargo) → "Switzer" (gratuita, do Fontshare, visual parecido; licença ITF Free Font License).
 - Corrigido: o link do Instagram no menu do celular apontava para o perfil do Cargo.

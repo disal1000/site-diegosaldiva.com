@@ -1,14 +1,14 @@
 @font-face {
-  font-family: "Inter Tight";
-  src: url(fonts/InterTight.woff2) format("woff2");
-  font-weight: 300 700;
+  font-family: "Switzer";
+  src: url(fonts/Switzer-Variable.woff2) format("woff2");
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Inter Tight";
-  src: url(fonts/InterTight-Italic.woff2) format("woff2");
-  font-weight: 300 700;
+  font-family: "Switzer";
+  src: url(fonts/Switzer-VariableItalic.woff2) format("woff2");
+  font-weight: 100 900;
   font-style: italic;
   font-display: swap;
 }
@@ -29,7 +29,7 @@ body {
   margin: 0;
   background: #fff;
   color: var(--ink);
-  font-family: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Switzer", "Helvetica Neue", Arial, sans-serif;
   font-size: 2rem;
   line-height: 1.3;
   -webkit-font-smoothing: antialiased;
