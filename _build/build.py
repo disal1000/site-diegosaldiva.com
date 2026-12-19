@@ -76,14 +76,27 @@ def media_item(a, in_gallery=False):
     tag = img_tag(h, zoom=zoom)
     if a.get("href"):
         tag = f'<a href="{html.escape(a["href"])}" target="_blank" rel="noopener">{tag}</a>'
-    return f'<figure class="mi"{" style=" + chr(34) + style + chr(34) if style else ""}>{tag}</figure>'
+    return f'<figure class="mi"{" style=" + chr(34) + style + chr(34) if style else ""}>{tag}{a.get("_cap", "")}</figure>'
 
 
-ITEM_RE = re.compile(r"<media-item([^>]*)>\s*</media-item>")
+ITEM_RE = re.compile(r"<media-item([^>]*)>(.*?)</media-item>", re.S)
+
+
+def cap_of(inner):
+    m = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", inner or "", re.S)
+    if not m:
+        return ""
+    t = re.sub(r"^(\s|<br\s*/?>)+|(\s|<br\s*/?>)+$", "", m.group(1))
+    return f'<figcaption class="caption">{t}</figcaption>' if t else ""
 
 
 def items_of(inner):
-    return [attrs(m.group(1)) for m in ITEM_RE.finditer(inner)]
+    out = []
+    for m in ITEM_RE.finditer(inner):
+        a = attrs(m.group(1))
+        a["_cap"] = cap_of(m.group(2))
+        out.append(a)
+    return out
 
 
 # ---------------------------------------------------------------- galleries
@@ -109,7 +122,7 @@ def g_freeform(a, inner):
         z = it.get("freeform-z") or "1"
         st = f"left:{x:.3f}%;top:{y / total_h * 100:.4f}%;width:{s:.3f}%;z-index:{z}"
         tag = img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))
-        parts.append(f'<figure class="ff-i" style="{st}">{tag}</figure>')
+        parts.append(f'<figure class="ff-i" style="{st}">{tag}{it.get("_cap", "")}</figure>')
     return f'<div class="g-freeform" style="padding-bottom:{total_h:.4f}%">{"".join(parts)}</div>'
 
 
@@ -123,20 +136,20 @@ def g_justify(a, inner):
         w, hh = dims(h)
         r = w / hh
         parts.append(f'<figure class="j-i" style="flex:{r:.4f} 1 {r * rh:.2f}rem">'
-                     f'{img_tag(h, zoom="zoomable" in it.get("class", ""))}</figure>')
+                     f'{img_tag(h, zoom="zoomable" in it.get("class", ""))}{it.get("_cap", "")}</figure>')
     return f'<div class="g-justify">{"".join(parts)}<span class="j-fill"></span></div>'
 
 
 def g_columns(a, inner, cols=None):
     cols = cols or a.get("columns") or "3"
-    parts = [f'<figure class="c-i">{img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))}</figure>'
+    parts = [f'<figure class="c-i">{img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))}{it.get("_cap", "")}</figure>'
              for it in items_of(inner) if it.get("hash") in FILES]
     return f'<div class="g-columns" style="--cols:{cols}">{"".join(parts)}</div>'
 
 
 def g_grid(a, inner):
     cols = a.get("columns") or "3"
-    parts = [f'<figure class="gr-i">{img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))}</figure>'
+    parts = [f'<figure class="gr-i">{img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))}{it.get("_cap", "")}</figure>'
              for it in items_of(inner) if it.get("hash") in FILES]
     return f'<div class="g-grid" style="--cols:{cols}">{"".join(parts)}</div>'
 
@@ -204,7 +217,7 @@ def convert(c):
         return ""
     c = re.sub(r"<img([^>]*)/?>", legacy, c)
     c = convert_galleries(c)
-    c = ITEM_RE.sub(lambda m: media_item(attrs(m.group(1))), c)
+    c = ITEM_RE.sub(lambda m: media_item({**attrs(m.group(1)), "_cap": cap_of(m.group(2))}), c)
     # colunas
     c = re.sub(r'<column-set([^>]*)>', lambda m: '<div class="cols">', c)
     c = c.replace("</column-set>", "</div>")
