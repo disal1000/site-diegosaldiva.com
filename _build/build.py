@@ -311,6 +311,7 @@ def page_html(title, body, desc="", cls="", og_img=None):
 <meta property="og:description" content="{html.escape(desc)}">{og}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/Gambetta-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
 <body class="{cls}">

@@ -45,7 +45,7 @@ Só cancele o Cargo depois que o site novo estiver no ar com o domínio.
 
 ## Diferenças em relação ao Cargo
 - Formulário de contato → página /contact com e-mail, telefone e Instagram.
-- Fonte "ROM" (exclusiva do Cargo) → "Switzer" (gratuita, do Fontshare; licença ITF Free Font License).
+- Fonte "ROM" (exclusiva do Cargo) → "Switzer" nos títulos (h1–h4), menu e legendas, e "Gambetta" no texto corrido (ambas gratuitas, do Fontshare; licença ITF Free Font License).
 - Corrigido: o link do Instagram no menu do celular apontava para o perfil do Cargo.
 - Pendências que já existiam no Cargo: texto "Lorem ipsum" na Tabula Musica e imagens provisórias
   (retângulos cinza) em Music Portraits.
