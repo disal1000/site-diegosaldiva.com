@@ -123,8 +123,7 @@ def g_freeform(a, inner):
         z = it.get("freeform-z") or "1"
         st = f"left:{x:.3f}%;top:{y / total_h * 100:.4f}%;width:{s:.3f}%;z-index:{z}"
         tag = img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))
-        drag = " data-drag" if it.get("uses") == "drag" else ""
-        parts.append(f'<figure class="ff-i" style="{st}"{drag}>{tag}{it.get("_cap", "")}</figure>')
+        parts.append(f'<figure class="ff-i" style="{st}" data-drag>{tag}{it.get("_cap", "")}</figure>')
     return f'<div class="g-freeform" style="padding-bottom:{total_h:.4f}%">{"".join(parts)}</div>'
 
 
