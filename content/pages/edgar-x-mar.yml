@@ -1,0 +1,97 @@
+title: Edgar X MAR
+thumbnail: /img/MAR-Mey-56.jpg
+content: |
+  <columns><column><h2><b>Edgar X MAR<br>
+  <photo src="/img/MAR---Edgar-Cizero-47.jpg" width="30%" zoom></photo><br>
+  </b></h2></column><column><span class="caption">2018<br>
+  <br>
+
+  <sup><a href="http://www.mardesign.ch">www.mardesign.ch<br></a></sup>
+
+  <br>
+  </span></column></columns><br>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+- type: freeform
+  layout: original
+  photos:
+  - /img/MAR-Mey-32.jpg
+  - /img/MAR---Edgar-Cizero-310.jpg
+  - /img/MAR---Edgar-Cizero-338.jpg
+  - /img/MAR---Edgar-Cizero-157.jpg
+  - /img/MAR---Edgar-Cizero-146.jpg
+  - /img/MAR-Mey-53.jpg
+  - /img/MAR-Mey-59.jpg
+  - /img/MAR-Mey-34.jpg
+  - /img/MAR---Edgar-Cizero-172.jpg
+  - /img/MAR---Edgar-Cizero-474.jpg
+  - /img/MAR---Edgar-Cizero-186.jpg
+  - /img/MAR---Edgar-Cizero-112.jpg
+  - /img/MAR---Edgar-Cizero-382.jpg
+  positions:
+  - image: /img/MAR-Mey-32.jpg
+    x: 3.524
+    y: 0.0
+    width: 28.5
+    z: 1
+  - image: /img/MAR---Edgar-Cizero-310.jpg
+    x: 34.921
+    y: 10.49
+    width: 23.1
+    z: 2
+  - image: /img/MAR---Edgar-Cizero-338.jpg
+    x: 66.762
+    y: 17.897
+    width: 20.0
+    z: 3
+  - image: /img/MAR---Edgar-Cizero-157.jpg
+    x: 23.727
+    y: 42.482
+    width: 20.0
+    z: 4
+  - image: /img/MAR---Edgar-Cizero-146.jpg
+    x: 7.516
+    y: 58.126
+    width: 15.5
+    z: 6
+  - image: /img/MAR-Mey-53.jpg
+    x: 49.183
+    y: 63.226
+    width: 20.0
+    z: 5
+  - image: /img/MAR-Mey-59.jpg
+    x: 24.763
+    y: 95.854
+    width: 20.0
+    z: 7
+  - image: /img/MAR-Mey-34.jpg
+    x: 53.329
+    y: 109.951
+    width: 23.9
+    z: 8
+  - image: /img/MAR---Edgar-Cizero-172.jpg
+    x: 15.642
+    y: 136.498
+    width: 20.0
+    z: 9
+  - image: /img/MAR---Edgar-Cizero-474.jpg
+    x: 36.621
+    y: 136.498
+    width: 23.8
+    z: 10
+  - image: /img/MAR---Edgar-Cizero-186.jpg
+    x: 65.435
+    y: 141.335
+    width: 7.8
+    z: 11
+  - image: /img/MAR---Edgar-Cizero-112.jpg
+    x: 66.554
+    y: 171.393
+    width: 28.7
+    z: 12
+  - image: /img/MAR---Edgar-Cizero-382.jpg
+    x: 50.8
+    y: 186.816
+    width: 20.0
+    z: 13

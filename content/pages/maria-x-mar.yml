@@ -1,0 +1,128 @@
+title: Maria X MAR
+thumbnail: /img/MAR---Maria-Guta-162.jpg
+content: |
+  <columns><column><h2><b>Maria X MAR </b></h2></column><column><span class="caption">2018<br>
+  <br>
+
+  MAR’s products are dedicated to an urban, nomad and functional generation, sensitive to details, materials and the manufacturing of an object and that travels a bit every day.<br>
+
+  </span><br>
+
+  <sup><a href="http://www.mardesign.ch">www.mardesign.ch<br></a></sup>
+
+  </column></columns><br>
+  <br>
+  <br>
+  <div data-gallery="1"></div><photo src="/img/MAR-Mey-36.jpg" zoom></photo><div data-gallery="2"></div><br>
+  <br>
+galleries:
+- type: freeform
+  layout: original
+  photos:
+  - /img/MAR-Mey-72.jpg
+  - /img/MAR---Maria-Guta-149.jpg
+  - /img/MAR-Mey-37.jpg
+  - /img/MAR---Maria-Guta-162.jpg
+  - /img/MAR---Maria-Guta-413.jpg
+  - /img/MAR-Mey-58.jpg
+  - /img/MAR---Maria-Guta-241.jpg
+  - /img/MAR---Maria-Guta-117.jpg
+  - /img/MAR---Maria-Guta-350.jpg
+  - /img/MAR---Maria-Guta-502.jpg
+  positions:
+  - image: /img/MAR-Mey-72.jpg
+    x: 27.16
+    y: 0.0
+    width: 20.0
+    z: 1
+  - image: /img/MAR---Maria-Guta-149.jpg
+    x: 57.972
+    y: 17.315
+    width: 20.0
+    z: 2
+  - image: /img/MAR-Mey-37.jpg
+    x: 12.574
+    y: 41.541
+    width: 33.0
+    z: 3
+  - image: /img/MAR---Maria-Guta-162.jpg
+    x: 53.329
+    y: 65.463
+    width: 20.0
+    z: 4
+  - image: /img/MAR---Maria-Guta-413.jpg
+    x: 30.692
+    y: 84.341
+    width: 20.0
+    z: 5
+  - image: /img/MAR-Mey-58.jpg
+    x: 23.561
+    y: 107.309
+    width: 27.0
+    z: 6
+  - image: /img/MAR---Maria-Guta-241.jpg
+    x: 51.38
+    y: 117.246
+    width: 20.0
+    z: 7
+  - image: /img/MAR---Maria-Guta-117.jpg
+    x: 13.03
+    y: 147.801
+    width: 20.0
+    z: 8
+  - image: /img/MAR---Maria-Guta-350.jpg
+    x: 44.042
+    y: 150.137
+    width: 16.3
+    z: 9
+  - image: /img/MAR---Maria-Guta-502.jpg
+    x: 70.244
+    y: 167.757
+    width: 20.0
+    z: 10
+- type: freeform
+  layout: original
+  photos:
+  - /img/MAR---Maria-Guta-418.jpg
+  - /img/MAR-Mey-3.jpg
+  - /img/MAR-Mey-81.jpg
+  - /img/MAR-Mey-76.jpg
+  - /img/MAR---Maria-Guta-558.jpg
+  - /img/MAR---Maria-Guta-513.jpg
+  - /img/MAR---Maria-Guta-155-2.jpg
+  positions:
+  - image: /img/MAR---Maria-Guta-418.jpg
+    x: 28.039
+    y: 0.0
+    width: 20.0
+    z: 1
+  - image: /img/MAR-Mey-3.jpg
+    x: 78.578
+    y: 12.426
+    width: 20.0
+    z: 2
+  - image: /img/MAR-Mey-81.jpg
+    x: 39.855
+    y: 47.431
+    width: 28.1
+    z: 7
+  - image: /img/MAR-Mey-76.jpg
+    x: 70.617
+    y: 59.772
+    width: 20.0
+    z: 4
+  - image: /img/MAR---Maria-Guta-558.jpg
+    x: 8.926
+    y: 65.024
+    width: 20.0
+    z: 3
+  - image: /img/MAR---Maria-Guta-513.jpg
+    x: 8.843
+    y: 93.133
+    width: 20.0
+    z: 5
+  - image: /img/MAR---Maria-Guta-155-2.jpg
+    x: 55.153
+    y: 102.641
+    width: 20.0
+    z: 6

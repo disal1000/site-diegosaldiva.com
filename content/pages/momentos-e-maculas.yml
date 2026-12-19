@@ -1,0 +1,177 @@
+title: Momentos e Máculas
+thumbnail: /img/13.jpg
+content: |
+  <columns><column><h2><br>
+  <div data-gallery="1"></div><br>
+  </h2></column><column>
+
+  <div style="text-align: center;"><div style="text-align: left;"><h1>Momentos e Máculas</h1><br>
+  Besides being a shelter, the house is as well a home, an emotional and intimate place, a private space, a limited territory. <br><br>
+  The series Momentos e Máculas departs from a personal investigation about the issues of home and territory. The work focuses on the process of frenetic urbanization that the city where I was born and raised, Guarulhos, Brazil, knew in the later years of the 2000s. <br><br>
+  This is a continuous and intense transformation as dozens of new buildings are raised every month, causing changes both in the landscape and cohabitation. According to the British Philosopher Roger Scruton, as modern architecture prioritizes function, utility and short-term effects over population, permanence and dwelling, it becomes a kind of “No Home”, a profanation to human residence. Major part of this work is the search and exploration of the evidences. <br><br>
+  My interest is to explore meanings of territory, not just in the geopolitical sense, but also delve into its psychological and sociological terms, linked to cultural identity and social membership, the way space is structured, organized and planned; how it turns into an <i>Oikos</i> and how we attach to it. The result of the project aims to show spots on a physical space as might be forgetting over memory.</div></div>
+
+  <br>
+  </column></columns>
+  <br>
+  <br>
+  <div data-gallery="2"></div>
+galleries:
+- type: slideshow
+  photos:
+  - /img/fotolivro---3.jpg
+  - /img/fotolivro---10.jpg
+- type: freeform
+  layout: original
+  photos:
+  - /img/19.jpg
+  - /img/vfg_1.jpg
+  - /img/20.jpg
+  - /img/18.jpg
+  - /img/03b.jpg
+  - /img/vfg_5.jpg
+  - /img/08.jpg
+  - /img/vfg_7.jpg
+  - /img/vfg_03.jpg
+  - /img/02.jpg
+  - /img/2.jpg
+  - /img/17.jpg
+  - /img/14.jpg
+  - /img/04.jpg
+  - /img/10.jpg
+  - /img/01.jpg
+  - /img/09.jpg
+  - /img/vfg_6c.jpg
+  - /img/15.jpg
+  - /img/06.jpg
+  - /img/vfg_4.jpg
+  - /img/vfg_2b.jpg
+  - /img/07b.jpg
+  - /img/21.jpg
+  - /img/13.jpg
+  positions:
+  - image: /img/19.jpg
+    x: 21.198
+    y: 0.0
+    width: 27.9
+    z: 18
+  - image: /img/vfg_1.jpg
+    x: 51.67
+    y: 11.816
+    width: 20.0
+    z: 17
+  - image: /img/20.jpg
+    x: 14.937
+    y: 31.241
+    width: 15.9
+    z: 1
+  - image: /img/18.jpg
+    x: 55.029
+    y: 39.795
+    width: 20.0
+    z: 2
+  - image: /img/03b.jpg
+    x: 17.052
+    y: 57.416
+    width: 33.1
+    z: 3
+  - image: /img/vfg_5.jpg
+    x: 43.005
+    y: 89.671
+    width: 20.0
+    z: 4
+  - image: /img/08.jpg
+    x: 12.657
+    y: 115.735
+    width: 24.9
+    z: 5
+  - image: /img/vfg_7.jpg
+    x: 43.462
+    y: 119.314
+    width: 20.0
+    z: 6
+  - image: /img/vfg_03.jpg
+    x: 20.037
+    y: 144.466
+    width: 30.2
+    z: 7
+  - image: /img/02.jpg
+    x: 56.936
+    y: 166.108
+    width: 22.2
+    z: 8
+  - image: /img/2.jpg
+    x: 22.607
+    y: 184.406
+    width: 23.2
+    z: 19
+  - image: /img/17.jpg
+    x: 50.924
+    y: 210.138
+    width: 20.0
+    z: 9
+  - image: /img/14.jpg
+    x: 26.629
+    y: 219.551
+    width: 24.8
+    z: 20
+  - image: /img/04.jpg
+    x: 52.458
+    y: 238.731
+    width: 20.0
+    z: 10
+  - image: /img/10.jpg
+    x: 8.926
+    y: 245.779
+    width: 29.5
+    z: 21
+  - image: /img/01.jpg
+    x: 48.976
+    y: 264.326
+    width: 20.0
+    z: 11
+  - image: /img/09.jpg
+    x: 71.239
+    y: 279.389
+    width: 26.2
+    z: 12
+  - image: /img/vfg_6c.jpg
+    x: 43.379
+    y: 297.161
+    width: 20.0
+    z: 22
+  - image: /img/15.jpg
+    x: 9.838
+    y: 306.31
+    width: 28.1
+    z: 13
+  - image: /img/06.jpg
+    x: 27.707
+    y: 335.423
+    width: 47.4
+    z: 14
+  - image: /img/vfg_4.jpg
+    x: 80.195
+    y: 360.138
+    width: 20.0
+    z: 15
+  - image: /img/vfg_2b.jpg
+    x: 15.269
+    y: 376.017
+    width: 20.0
+    z: 16
+  - image: /img/07b.jpg
+    x: 71.737
+    y: 393.237
+    width: 16.9
+    z: 25
+  - image: /img/21.jpg
+    x: 4.904
+    y: 398.695
+    width: 20.0
+    z: 23
+  - image: /img/13.jpg
+    x: 43.959
+    y: 409.931
+    width: 26.5
+    z: 24

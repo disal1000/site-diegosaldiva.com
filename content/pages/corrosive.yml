@@ -1,0 +1,353 @@
+title: Corrosive
+thumbnail: /img/amine001.jpg
+content: |
+  <columns><column><h2>
+  <photo src="/img/corrosive0159.jpg" zoom></photo><photo src="/img/corrosive-title.jpg" zoom></photo><br>
+  </h2></column><column><span class="caption" uses="drag">2011-2013<br>
+  <br>
+  </span><span uses="drag">My first job after finishing photography school was washing dishes at Wankdorf Stadion, Bern.<br>
+  </span></column></columns><br>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+- type: freeform
+  layout: original
+  photos:
+  - /img/C_111012_0040.jpg
+  - /img/corrosive0195.jpg
+  - /img/corrosive039.jpg
+  - /img/corrosive040.jpg
+  - /img/12032012730.jpg
+  - /img/corrosive052.jpg
+  - /img/corrosive252.jpg
+  - /img/corrosive027.jpg
+  - /img/12032012727.jpg
+  - /img/corrosive235.jpg
+  - /img/corrosive328.jpg
+  - /img/corrosive389.jpg
+  - /img/scan041.jpg
+  - /img/corrosive024.jpg
+  - /img/corrosive025.jpg
+  - /img/corrosive259.jpg
+  - /img/corrosive244.jpg
+  - /img/corrosive272.jpg
+  - /img/corrosive.jpg
+  - /img/corrosive271.jpg
+  - /img/corrosive0202.jpg
+  - /img/corrosive0171.jpg
+  - /img/corrosive449.jpg
+  - /img/corrosive350.jpg
+  - /img/corrosive0172.jpg
+  - /img/corrosive248.jpg
+  - /img/corrosive010.jpg
+  - /img/scan026.jpg
+  - /img/corrosive260.jpg
+  - /img/corrosive030.jpg
+  - /img/corrosive230.jpg
+  - /img/corrosive241.jpg
+  - /img/scan019.jpg
+  - /img/scan179.jpg
+  - /img/corrosive034.jpg
+  - /img/Aniv---Geburtstag-05_2013-447.jpg
+  - /img/corrosive041.jpg
+  - /img/amine001.jpg
+  - /img/corrosive269.jpg
+  - /img/corrosive_0001.jpg
+  - /img/corrosive036.jpg
+  - /img/corrosive267.jpg
+  - /img/corrosive388-Enhanced-NR.jpg
+  - /img/agosto-2012--253.jpg
+  - /img/corrosive455.jpg
+  - /img/corrosive261.jpg
+  - /img/scan039.jpg
+  - /img/corrosive002.jpg
+  - /img/corrosive270.jpg
+  - /img/corrosive344-2.jpg
+  - /img/scan043.jpg
+  - /img/vevey020.jpg
+  - /img/corrosive0210.jpg
+  - /img/D_191012_0267.jpg
+  - /img/corrosive477.jpg
+  captions:
+  - image: /img/corrosive041.jpg
+    text: |-
+      Amin
+  - image: /img/amine001.jpg
+    text: |-
+      Amin’s only picture of his childhood.
+  positions:
+  - image: /img/C_111012_0040.jpg
+    x: 18.574
+    y: 0.0
+    width: 47.16
+    z: 1
+  - image: /img/corrosive0195.jpg
+    x: 22.839
+    y: 28.993
+    width: 24.57
+    z: 48
+  - image: /img/corrosive039.jpg
+    x: 74.597
+    y: 68.863
+    width: 19.65
+    z: 3
+  - image: /img/corrosive040.jpg
+    x: 53.163
+    y: 68.877
+    width: 20.0
+    z: 2
+  - image: /img/12032012730.jpg
+    x: 23.893
+    y: 97.76
+    width: 20.0
+    z: 4
+  - image: /img/corrosive052.jpg
+    x: 49.639
+    y: 111.345
+    width: 24.27
+    z: 5
+  - image: /img/corrosive252.jpg
+    x: 14.523
+    y: 139.662
+    width: 23.04
+    z: 6
+  - image: /img/corrosive027.jpg
+    x: 38.901
+    y: 148.99
+    width: 30.4
+    z: 7
+  - image: /img/12032012727.jpg
+    x: 14.007
+    y: 156.613
+    width: 20.0
+    z: 51
+  - image: /img/corrosive235.jpg
+    x: 64.234
+    y: 169.148
+    width: 28.97
+    z: 45
+  - image: /img/corrosive328.jpg
+    x: 22.939
+    y: 185.522
+    width: 20.0
+    z: 8
+  - image: /img/corrosive389.jpg
+    x: 45.286
+    y: 189.862
+    width: 14.7
+    z: 9
+  - image: /img/scan041.jpg
+    x: 75.883
+    y: 217.501
+    width: 17.9
+    z: 11
+  - image: /img/corrosive024.jpg
+    x: 53.661
+    y: 217.819
+    width: 20.0
+    z: 10
+  - image: /img/corrosive025.jpg
+    x: 21.53
+    y: 241.686
+    width: 20.0
+    z: 12
+  - image: /img/corrosive259.jpg
+    x: 38.569
+    y: 268.165
+    width: 20.0
+    z: 13
+  - image: /img/corrosive244.jpg
+    x: 59.74
+    y: 305.341
+    width: 20.0
+    z: 49
+  - image: /img/corrosive272.jpg
+    x: 25.593
+    y: 309.389
+    width: 28.66
+    z: 14
+  - image: /img/corrosive.jpg
+    x: 51.795
+    y: 323.458
+    width: 20.0
+    z: 15
+  - image: /img/corrosive271.jpg
+    x: 29.946
+    y: 338.521
+    width: 20.0
+    z: 16
+  - image: /img/corrosive0202.jpg
+    x: 67.591
+    y: 371.827
+    width: 15.2
+    z: 18
+  - image: /img/corrosive0171.jpg
+    x: 45.493
+    y: 378.848
+    width: 20.0
+    z: 17
+  - image: /img/corrosive449.jpg
+    x: 11.289
+    y: 406.294
+    width: 20.0
+    z: 19
+  - image: /img/corrosive350.jpg
+    x: 33.594
+    y: 415.677
+    width: 28.25
+    z: 20
+  - image: /img/corrosive0172.jpg
+    x: 66.181
+    y: 431.39
+    width: 20.0
+    z: 21
+  - image: /img/corrosive248.jpg
+    x: 26.049
+    y: 453.562
+    width: 31.63
+    z: 47
+  - image: /img/corrosive010.jpg
+    x: 10.355
+    y: 473.754
+    width: 32.75
+    z: 46
+  - image: /img/scan026.jpg
+    x: 53.495
+    y: 485.578
+    width: 25.3
+    z: 22
+  - image: /img/corrosive260.jpg
+    x: 15.02
+    y: 512.222
+    width: 20.0
+    z: 23
+  - image: /img/corrosive030.jpg
+    x: 37.947
+    y: 531.929
+    width: 20.0
+    z: 24
+  - image: /img/corrosive230.jpg
+    x: 21.571
+    y: 556.252
+    width: 20.0
+    z: 25
+  - image: /img/corrosive241.jpg
+    x: 46.695
+    y: 567.087
+    width: 20.0
+    z: 26
+  - image: /img/scan019.jpg
+    x: 3.536
+    y: 583.519
+    width: 37.8
+    z: 27
+  - image: /img/scan179.jpg
+    x: 55.651
+    y: 605.699
+    width: 20.0
+    z: 28
+  - image: /img/corrosive034.jpg
+    x: 24.473
+    y: 625.351
+    width: 20.0
+    z: 29
+  - image: /img/Aniv---Geburtstag-05_2013-447.jpg
+    x: 16.637
+    y: 636.283
+    width: 20.0
+    z: 30
+  - image: /img/corrosive041.jpg
+    x: 55.733
+    y: 658.145
+    width: 20.0
+    z: 31
+  - image: /img/amine001.jpg
+    x: 34.05
+    y: 674.771
+    width: 20.0
+    z: 32
+  - image: /img/corrosive269.jpg
+    x: 52.044
+    y: 708.629
+    width: 29.99
+    z: 33
+  - image: /img/corrosive_0001.jpg
+    x: 21.198
+    y: 728.391
+    width: 20.0
+    z: 34
+  - image: /img/corrosive036.jpg
+    x: 52.417
+    y: 751.719
+    width: 24.78
+    z: 35
+  - image: /img/corrosive267.jpg
+    x: 29.573
+    y: 764.627
+    width: 20.0
+    z: 36
+  - image: /img/corrosive388-Enhanced-NR.jpg
+    x: 60.128
+    y: 773.859
+    width: 20.0
+    z: 37
+  - image: /img/agosto-2012--253.jpg
+    x: 18.959
+    y: 793.925
+    width: 20.0
+    z: 38
+  - image: /img/corrosive455.jpg
+    x: 39.606
+    y: 799.278
+    width: 20.0
+    z: 52
+  - image: /img/corrosive261.jpg
+    x: 31.853
+    y: 838.093
+    width: 20.0
+    z: 39
+  - image: /img/scan039.jpg
+    x: 55.775
+    y: 838.825
+    width: 20.0
+    z: 40
+  - image: /img/corrosive002.jpg
+    x: 14.73
+    y: 881.473
+    width: 20.0
+    z: 41
+  - image: /img/corrosive270.jpg
+    x: 50.427
+    y: 894.367
+    width: 20.0
+    z: 42
+  - image: /img/corrosive344-2.jpg
+    x: 28.951
+    y: 919.118
+    width: 20.0
+    z: 43
+  - image: /img/scan043.jpg
+    x: 57.143
+    y: 935.412
+    width: 20.0
+    z: 44
+  - image: /img/vevey020.jpg
+    x: 39.905
+    y: 953.507
+    width: 20.0
+    z: 50
+  - image: /img/corrosive0210.jpg
+    x: 62.061
+    y: 966.344
+    width: 20.0
+    z: 53
+  - image: /img/D_191012_0267.jpg
+    x: 22.39
+    y: 984.233
+    width: 20.0
+    z: 54
+  - image: /img/corrosive477.jpg
+    x: 44.77
+    y: 990.805
+    width: 20.0
+    z: 55

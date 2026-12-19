@@ -1,0 +1,149 @@
+title: Mey x MAR
+thumbnail: /img/MAR-Mey-374.jpg
+content: |
+  <columns><column><h2>Mey</h2></column><column><span class="caption">for MAR Design 2021</span></column></columns>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+- type: freeform
+  layout: original
+  photos:
+  - /img/MAR-Mey-235.jpg
+  - /img/MAR-Mey-91-2.jpg
+  - /img/MAR-Mey-1020-Edit.jpg
+  - /img/MAR-Mey-470.jpg
+  - /img/MAR-Mey-155.jpg
+  - /img/MAR-Mey-315.jpg
+  - /img/MAR-Mey-350.jpg
+  - /img/MAR-Mey-97-2.jpg
+  - /img/MAR-Mey-444.jpg
+  - /img/MAR-Mey-535.jpg
+  - /img/MAR-Mey-231.jpg
+  - /img/MAR-Mey-578.jpg
+  - /img/MAR-Mey-1196.jpg
+  - /img/MAR-Mey-1233.jpg
+  - /img/MAR-Mey-325.jpg
+  - /img/MAR-Mey-970.jpg
+  - /img/MAR-Mey-978.jpg
+  - /img/MAR-Mey-399.jpg
+  - /img/MAR-Mey-902.jpg
+  - /img/MAR-Mey-1148.jpg
+  - /img/MAR-Mey-1081.jpg
+  - /img/MAR-Mey-1021-Enhanced-NR.jpg
+  - /img/MAR-Mey-368.jpg
+  positions:
+  - image: /img/MAR-Mey-235.jpg
+    x: 0
+    y: 0
+    width: 20
+    z: 1
+  - image: /img/MAR-Mey-91-2.jpg
+    x: 67.342
+    y: 9.219
+    width: 17.5
+    z: 2
+  - image: /img/MAR-Mey-1020-Edit.jpg
+    x: 41.223
+    y: 46.947
+    width: 20.0
+    z: 22
+  - image: /img/MAR-Mey-470.jpg
+    x: 22.799
+    y: 48.135
+    width: 17.8
+    z: 3
+  - image: /img/MAR-Mey-155.jpg
+    x: 72.732
+    y: 64.802
+    width: 15.2
+    z: 23
+  - image: /img/MAR-Mey-315.jpg
+    x: 35.626
+    y: 94.404
+    width: 20.0
+    z: 5
+  - image: /img/MAR-Mey-350.jpg
+    x: 13.984
+    y: 94.431
+    width: 20.0
+    z: 4
+  - image: /img/MAR-Mey-97-2.jpg
+    x: 62.367
+    y: 121.352
+    width: 26.4
+    z: 6
+  - image: /img/MAR-Mey-444.jpg
+    x: 18.669
+    y: 162.826
+    width: 20.0
+    z: 7
+  - image: /img/MAR-Mey-535.jpg
+    x: 39.689
+    y: 162.839
+    width: 20.0
+    z: 8
+  - image: /img/MAR-Mey-231.jpg
+    x: 67.259
+    y: 191.93
+    width: 20.0
+    z: 9
+  - image: /img/MAR-Mey-578.jpg
+    x: 0.0
+    y: 219.045
+    width: 33.3
+    z: 10
+  - image: /img/MAR-Mey-1196.jpg
+    x: 37.616
+    y: 230.999
+    width: 20.0
+    z: 11
+  - image: /img/MAR-Mey-1233.jpg
+    x: 65.352
+    y: 244.694
+    width: 20.0
+    z: 12
+  - image: /img/MAR-Mey-325.jpg
+    x: 15.352
+    y: 270.275
+    width: 20.0
+    z: 13
+  - image: /img/MAR-Mey-970.jpg
+    x: 68.918
+    y: 290.203
+    width: 24.5
+    z: 15
+  - image: /img/MAR-Mey-978.jpg
+    x: 45.286
+    y: 292.842
+    width: 20.0
+    z: 14
+  - image: /img/MAR-Mey-399.jpg
+    x: 6.521
+    y: 320.661
+    width: 26.6
+    z: 21
+  - image: /img/MAR-Mey-902.jpg
+    x: 57.309
+    y: 326.134
+    width: 20.0
+    z: 16
+  - image: /img/MAR-Mey-1148.jpg
+    x: 11.331
+    y: 355.288
+    width: 20.0
+    z: 17
+  - image: /img/MAR-Mey-1081.jpg
+    x: 36.911
+    y: 365.106
+    width: 20.0
+    z: 18
+  - image: /img/MAR-Mey-1021-Enhanced-NR.jpg
+    x: 77.044
+    y: 388.793
+    width: 20.0
+    z: 19
+  - image: /img/MAR-Mey-368.jpg
+    x: 41.928
+    y: 408.445
+    width: 23.3
+    z: 20

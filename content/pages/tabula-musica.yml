@@ -1,0 +1,117 @@
+title: Tabula Musica
+thumbnail: /img/Tabula-Musica-Noel_16-1.jpg
+content: |
+  <columns><column><h2>Tabula Musica</h2></column><column><span class="caption">
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+- type: columns
+  photos:
+  - /img/Brandy-Butler-Tabula_38.jpg
+  - /img/TabulaMusica_Portrais0455.jpg
+  - /img/Tabula-Musica-portraits-29.02-_474.jpg
+  - /img/TabulaMusica_Portrais0417.jpg
+  - /img/Tabula-Musica-portraits-29.02-_236.jpg
+  - /img/TabulaMusica_Portrais0070.jpg
+  - /img/TabulaMusica_Portrais0139.jpg
+  - /img/TabulaMusica_Portrais0220.jpg
+  - /img/Tabula-Musica-portraits-29.02-_353.jpg
+  - /img/TabulaMusica_Portrais0051.jpg
+  - /img/TabulaMusica_Portrais0343.jpg
+  - /img/TabulaMusica_Portrais0355.jpg
+  - /img/TabulaMusica_Portrais0280.jpg
+  - /img/TabulaMusica_Portrais0224.jpg
+  - /img/Tabula-Musica-Noel_16.jpg
+  - /img/Tabula-Musica-portraits-29.02-_432.jpg
+  - /img/Tabula-Musica-portraits-29.02-_771.jpg
+  - /img/TabulaMusica_Portrais0174.jpg
+  - /img/Tabula-Musica-portraits-29.02-_599.jpg
+  - /img/Tabula-Musica-portraits-29.02-_319.jpg
+  - /img/Tabula-Musica-portraits-29.02-_643.jpg
+  captions:
+  - image: /img/Brandy-Butler-Tabula_38.jpg
+    text: |-
+      Brandy Butler
+      Songwriting, Vocals, Flute
+  - image: /img/TabulaMusica_Portrais0455.jpg
+    text: |-
+      Caroline Komor
+      Klavier
+  - image: /img/Tabula-Musica-portraits-29.02-_474.jpg
+    text: |-
+      Christa Stein
+      Soundbeam
+  - image: /img/TabulaMusica_Portrais0417.jpg
+    text: |-
+      Daniela Gschwind
+      Alt-Saxofon
+  - image: /img/Tabula-Musica-portraits-29.02-_236.jpg
+    text: |-
+      Denis Huna
+      Electronics
+  - image: /img/TabulaMusica_Portrais0070.jpg
+    text: |-
+      Denise Wick Ross (in memory)
+      Songwriting, Vocals, Mandoline
+  - image: /img/TabulaMusica_Portrais0139.jpg
+    text: |-
+      Dario Zanni
+      Elektrische Gitarre, Vocals
+  - image: /img/TabulaMusica_Portrais0220.jpg
+    text: |-
+      Enrico Rizzi
+      Dobro-Gitarre, Banjo
+  - image: /img/Tabula-Musica-portraits-29.02-_353.jpg
+    text: |-
+      Lukas Schmidt
+      Soundbeam
+  - image: /img/TabulaMusica_Portrais0051.jpg
+    text: |-
+      Lukas Selinger
+      Schlagzeug, Glockenspiel
+  - image: /img/TabulaMusica_Portrais0343.jpg
+    text: |-
+      Lorena Dellenbach
+      Synthesizer
+  - image: /img/TabulaMusica_Portrais0355.jpg
+    text: |-
+      Manuela Zeiter
+      Klarinette in Bb
+  - image: /img/TabulaMusica_Portrais0280.jpg
+    text: |-
+      Nadine Schneider
+      Co-Projektleitung
+  - image: /img/TabulaMusica_Portrais0224.jpg
+    text: |-
+      Nina Mühlemann
+      Co-Projektleitung, Accessibility
+  - image: /img/Tabula-Musica-Noel_16.jpg
+    text: |-
+      Noel Schmidlin
+      Dirigent
+  - image: /img/Tabula-Musica-portraits-29.02-_432.jpg
+    text: |-
+      Olivier Schütz
+      Touch Synthesizer
+  - image: /img/Tabula-Musica-portraits-29.02-_771.jpg
+    text: |-
+      Phillip Fürholz
+      Synthesizer
+  - image: /img/TabulaMusica_Portrais0174.jpg
+    text: |-
+      Roland Strobel
+      Elektrische Gitarre, Voc.
+  - image: /img/Tabula-Musica-portraits-29.02-_599.jpg
+    text: |-
+      Sebastian Illing
+      Elektrische Gitarre
+  - image: /img/Tabula-Musica-portraits-29.02-_319.jpg
+    text: |-
+      Verena Ritzmann alias Dr. Vree Wurlitzer
+      Voc.
+  - image: /img/Tabula-Musica-portraits-29.02-_643.jpg
+    text: |-
+      Walter Seiler
+      Assistant in Accessible Music instrument installation

@@ -1,257 +1,296 @@
 #!/usr/bin/env python3
-"""Converte o conteúdo exportado do Cargo (content.json) em páginas HTML estáticas.
+"""Gera o site estático em _site/ a partir de content/ (editado pelo Pages CMS).
 
-Uso:  python3 _build/build.py
-Lê _build/content.json e escreve as páginas na raiz do site.
-Para editar textos, mude content.json (ou o HTML gerado) e rode de novo.
+Uso:  pip install pyyaml pillow && python3 _build/build.py
+Roda automaticamente no GitHub (Actions) a cada mudança no repositório.
 """
+import hashlib
 import html
-import json
 import os
 import re
+import shutil
 import urllib.parse
 
+import yaml
+from PIL import Image, ImageOps
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = json.load(open(os.path.join(ROOT, "_build", "content.json"), encoding="utf-8"))
-PAGES = DATA["pages"]
-STRUCT = DATA["struct"]
+OUT = os.path.join(ROOT, "_site")
+CACHE = os.path.join(ROOT, ".cache")
 SITE_TITLE = "Diego Saldiva - Photography"
 INSTAGRAM = "https://www.instagram.com/diego_saldiva/"
-EMAIL = "mail@diegosaldiva.com"
-
-# ---------------------------------------------------------------- media
-MEDIA = {}
-for p in PAGES.values():
-    for m in p.get("media") or []:
-        MEDIA[m["hash"]] = m
-    if p.get("thumbnail"):
-        MEDIA[p["thumbnail"]["hash"]] = p["thumbnail"]
-IMG_DIR = os.path.join(ROOT, "img")
-FILES = {os.path.splitext(f)[0]: f for f in os.listdir(IMG_DIR) if "." in f}
+MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
+THUMB_SIDE = 700
+REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas"}
+STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts"]
 
 
-def img_src(h, thumb=False):
-    f = FILES[h]
-    if thumb and os.path.exists(os.path.join(IMG_DIR, "thumb", f)):
-        return "/img/thumb/" + f
-    return "/img/" + f
+def load(path):
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
 
 
-def dims(h):
-    m = MEDIA.get(h) or {}
-    return m.get("width") or 1000, m.get("height") or 1000
+# ------------------------------------------------------------------ imagens
+DIMS = {}
 
 
-def attrs(s):
-    return {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', s)}
+def img_file(p):
+    """'/img/x.jpg' -> caminho no disco, ou None se não existir."""
+    if not p:
+        return None
+    f = os.path.join(ROOT, urllib.parse.unquote(p).lstrip("/"))
+    return f if os.path.isfile(f) else None
 
 
-def scale_css(v):
-    if not v:
+def dims(p):
+    if p not in DIMS:
+        f = img_file(p)
+        if not f:
+            DIMS[p] = (1000, 1000)
+        elif f.endswith(".svg"):
+            head = open(f, encoding="utf-8", errors="ignore").read(2000)
+            vb = re.search(r'viewBox="[\d.\s-]*?([\d.]+)\s+([\d.]+)"', head)
+            w = re.search(r'\swidth="([\d.]+)', head)
+            h = re.search(r'\sheight="([\d.]+)', head)
+            if vb:
+                DIMS[p] = (round(float(vb.group(1))), round(float(vb.group(2))))
+            elif w and h:
+                DIMS[p] = (round(float(w.group(1))), round(float(h.group(1))))
+            else:
+                DIMS[p] = (1000, 1000)
+        else:
+            with Image.open(f) as im:
+                im = ImageOps.exif_transpose(im)
+                DIMS[p] = im.size
+    return DIMS[p]
+
+
+def ok(p):
+    if img_file(p):
+        return True
+    print(f"  aviso: foto não encontrada: {p}")
+    return False
+
+
+def thumb_url(p):
+    return "/img/thumb/" + p.split("/img/", 1)[1] if p.startswith("/img/") else p
+
+
+def publish_images():
+    """Copia img/ para _site/img (reduzindo fotos grandes) e gera miniaturas."""
+    src = os.path.join(ROOT, "img")
+    os.makedirs(os.path.join(OUT, "img", "thumb"), exist_ok=True)
+    os.makedirs(os.path.join(CACHE, "img", "thumb"), exist_ok=True)
+    for name in sorted(os.listdir(src)):
+        s = os.path.join(src, name)
+        if not os.path.isfile(s) or name.startswith("."):
+            continue
+        stamp = hashlib.md5(open(s, "rb").read()).hexdigest()
+        for kind, side in (("full", MAX_SIDE), ("thumb", THUMB_SIDE)):
+            rel = name if kind == "full" else os.path.join("thumb", name)
+            cached = os.path.join(CACHE, "img", rel)
+            mark = cached + ".stamp"
+            if not (os.path.exists(cached) and os.path.exists(mark) and open(mark).read() == stamp):
+                make_variant(s, cached, side, kind)
+                open(mark, "w").write(stamp)
+            shutil.copy2(cached, os.path.join(OUT, "img", rel))
+
+
+def make_variant(src, dst, side, kind):
+    if src.lower().endswith((".svg", ".gif")):
+        shutil.copy2(src, dst)
+        return
+    with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im)
+        small_enough = max(im.size) <= side and os.path.getsize(src) < 2_500_000
+        if kind == "full" and small_enough:
+            shutil.copy2(src, dst)
+            return
+        im.thumbnail((side, side))
+        if dst.lower().endswith(".png"):
+            im.save(dst, optimize=True)
+        else:
+            im.convert("RGB").save(dst, quality=82 if kind == "full" else 80, optimize=True, progressive=True)
+
+
+def img_tag(p, zoom=True, thumb=False, alt="", style=""):
+    w, h = dims(p)
+    z = f' data-zoom="{p}"' if zoom else ""
+    st = f' style="{style}"' if style else ""
+    return (f'<img src="{thumb_url(p) if thumb else p}" width="{w}" height="{h}" loading="lazy" '
+            f'decoding="async" alt="{html.escape(alt)}"{z}{st}>')
+
+
+def caption_html(text):
+    if not text:
         return ""
-    v = v.strip()
-    if re.fullmatch(r"[\d.]+", v):
-        v += "%"
-    if v in ("100%",):
-        return ""
-    return f"width:{v};"
+    t = html.escape(text.strip()).replace("\n", "<br>")
+    return f'<figcaption class="caption">{t}</figcaption>'
 
 
-def img_tag(h, extra_cls="", style="", zoom=True, thumb=False, alt=""):
-    w, hh = dims(h)
-    big = img_src(h)
-    z = f' data-zoom="{big}"' if zoom else ""
-    return (f'<img src="{img_src(h, thumb)}" width="{w}" height="{hh}" loading="lazy" '
-            f'decoding="async" alt="{html.escape(alt)}"{z}'
-            f'{" class=" + chr(34) + extra_cls + chr(34) if extra_cls else ""}'
-            f'{" style=" + chr(34) + style + chr(34) if style else ""}>')
-
-
-def media_item(a, in_gallery=False):
-    h = a.get("hash")
-    if not h or h not in FILES:
-        return ""
-    style = "" if in_gallery else scale_css(a.get("scale"))
-    zoom = "zoomable" in a.get("class", "") and not a.get("href")
-    tag = img_tag(h, zoom=zoom)
-    if a.get("href"):
-        tag = f'<a href="{html.escape(a["href"])}" target="_blank" rel="noopener">{tag}</a>'
-    drag = " data-drag" if a.get("uses") == "drag" else ""
-    return f'<figure class="mi"{" style=" + chr(34) + style + chr(34) if style else ""}{drag}>{tag}{a.get("_cap", "")}</figure>'
-
-
-ITEM_RE = re.compile(r"<media-item([^>]*)>(.*?)</media-item>", re.S)
-
-
-def cap_of(inner):
-    m = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", inner or "", re.S)
-    if not m:
-        return ""
-    t = re.sub(r"^(\s|<br\s*/?>)+|(\s|<br\s*/?>)+$", "", m.group(1))
-    return f'<figcaption class="caption">{t}</figcaption>' if t else ""
-
-
-def items_of(inner):
-    out = []
-    for m in ITEM_RE.finditer(inner):
-        a = attrs(m.group(1))
-        a["_cap"] = cap_of(m.group(2))
-        out.append(a)
+# ------------------------------------------------------------------ galerias
+def auto_positions(photos, start_y=0.0):
+    """Layout automático para fotos sem posição: duas faixas, alternando tamanhos."""
+    sizes = [38, 28, 33, 24, 42, 30]
+    lanes = [[6.0, start_y], [54.0, start_y + 6]]  # x, base de cada faixa
+    out = {}
+    for i, p in enumerate(photos):
+        w, h = dims(p)
+        width = sizes[i % len(sizes)]
+        lane = min(lanes, key=lambda l: l[1])
+        jitter = (i * 7) % 12
+        x = min(lane[0] + jitter, 100 - width)
+        out[p] = {"x": x, "y": lane[1], "width": width, "z": i + 1}
+        lane[1] += width * h / w + 5
     return out
 
 
-# ---------------------------------------------------------------- galleries
-def g_freeform(a, inner):
-    its = items_of(inner)
-    if not its:
+def g_freeform(g):
+    photos = [p for p in g.get("photos") or [] if ok(p)]
+    if not photos:
         return ""
-    total_h = 0.0
+    pos = {}
+    if g.get("layout", "original") != "auto":
+        for it in g.get("positions") or []:
+            if it.get("image") in photos and it.get("width") is not None:
+                pos[it["image"]] = it
+    missing = [p for p in photos if p not in pos]
+    if missing:
+        bottom = max([it.get("y", 0) + it["width"] * dims(p)[1] / dims(p)[0] for p, it in pos.items()] or [0])
+        pos.update(auto_positions(missing, bottom + (4 if pos else 0)))
+    total = max(it.get("y", 0) + it["width"] * dims(p)[1] / dims(p)[0] for p, it in pos.items()) or 1
+    caps = captions(g)
+    parts = []
+    for p in photos:
+        it = pos[p]
+        st = (f'left:{float(it.get("x", 0)):.3f}%;top:{float(it.get("y", 0)) / total * 100:.4f}%;'
+              f'width:{float(it["width"]):.3f}%;z-index:{int(it.get("z", 1))}')
+        parts.append(f'<figure class="ff-i" style="{st}" data-drag>{img_tag(p)}{caption_html(caps.get(p))}</figure>')
+    return f'<div class="g-freeform" style="padding-bottom:{total:.4f}%">{"".join(parts)}</div>'
+
+
+def captions(g):
+    return {c.get("image"): c.get("text") for c in g.get("captions") or [] if c.get("image")}
+
+
+def simple_figs(g, cls, style_fn=None):
+    caps = captions(g)
     out = []
-    for it in its:
-        h = it.get("hash")
-        if h not in FILES:
+    for p in g.get("photos") or []:
+        if not ok(p):
             continue
-        w, hh = dims(h)
-        s = float(it.get("freeform-scale") or 20)
-        x = float(it.get("freeform-x") or 0)
-        y = float(it.get("freeform-y") or 0)
-        total_h = max(total_h, y + s * hh / w)
-        out.append((it, s, x, y))
-    total_h = total_h or 1
-    parts = []
-    for it, s, x, y in out:
-        z = it.get("freeform-z") or "1"
-        st = f"left:{x:.3f}%;top:{y / total_h * 100:.4f}%;width:{s:.3f}%;z-index:{z}"
-        tag = img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))
-        parts.append(f'<figure class="ff-i" style="{st}" data-drag>{tag}{it.get("_cap", "")}</figure>')
-    return f'<div class="g-freeform" style="padding-bottom:{total_h:.4f}%">{"".join(parts)}</div>'
+        st = f' style="{style_fn(p)}"' if style_fn else ""
+        out.append(f'<figure class="{cls}"{st}>{img_tag(p)}{caption_html(caps.get(p))}</figure>')
+    return "".join(out)
 
 
-def g_justify(a, inner):
-    rh = float(re.sub(r"[^\d.]", "", a.get("row-height", "20")) or 20)
-    parts = []
-    for it in items_of(inner):
-        h = it.get("hash")
-        if h not in FILES:
-            continue
-        w, hh = dims(h)
-        r = w / hh
-        parts.append(f'<figure class="j-i" style="flex:{r:.4f} 1 {r * rh:.2f}rem">'
-                     f'{img_tag(h, zoom="zoomable" in it.get("class", ""))}{it.get("_cap", "")}</figure>')
-    return f'<div class="g-justify">{"".join(parts)}<span class="j-fill"></span></div>'
+def g_justify(g):
+    rh = float((g.get("options") or {}).get("row_height") or 20)
+
+    def st(p):
+        w, h = dims(p)
+        return f"flex:{w / h:.4f} 1 {w / h * rh:.2f}rem"
+    return f'<div class="g-justify">{simple_figs(g, "j-i", st)}<span class="j-fill"></span></div>'
 
 
-def g_columns(a, inner, cols=None):
-    cols = cols or a.get("columns") or "3"
-    parts = [f'<figure class="c-i">{img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))}{it.get("_cap", "")}</figure>'
-             for it in items_of(inner) if it.get("hash") in FILES]
-    return f'<div class="g-columns" style="--cols:{cols}">{"".join(parts)}</div>'
+def g_columns(g):
+    cols = (g.get("options") or {}).get("columns") or 3
+    return f'<div class="g-columns" style="--cols:{cols}">{simple_figs(g, "c-i")}</div>'
 
 
-def g_grid(a, inner):
-    cols = a.get("columns") or "3"
-    parts = [f'<figure class="gr-i">{img_tag(it["hash"], zoom="zoomable" in it.get("class", ""))}{it.get("_cap", "")}</figure>'
-             for it in items_of(inner) if it.get("hash") in FILES]
-    return f'<div class="g-grid" style="--cols:{cols}">{"".join(parts)}</div>'
+def g_grid(g):
+    cols = (g.get("options") or {}).get("columns") or 3
+    return f'<div class="g-grid" style="--cols:{cols}">{simple_figs(g, "gr-i")}</div>'
 
 
-def g_slideshow(a, inner):
-    its = [it for it in items_of(inner) if it.get("hash") in FILES]
-    if not its:
+def g_slideshow(g):
+    photos = [p for p in g.get("photos") or [] if ok(p)]
+    if not photos:
         return ""
-    slides = "".join(
-        f'<figure class="s-i{" on" if i == 0 else ""}">{img_tag(it["hash"], zoom=False)}</figure>'
-        for i, it in enumerate(its))
-    auto = ' data-auto="4000"' if a.get("autoplay") not in (None, "false") or "autoplay-delay" in a else ""
+    caps = captions(g)
+    slides = "".join(f'<figure class="s-i{" on" if i == 0 else ""}">{img_tag(p, zoom=False)}{caption_html(caps.get(p))}</figure>'
+                     for i, p in enumerate(photos))
+    auto = ' data-auto="4000"' if (g.get("options") or {}).get("autoplay") else ""
     return (f'<div class="g-slideshow"{auto}>{slides}'
-            f'<button class="s-prev" aria-label="Anterior"></button>'
-            f'<button class="s-next" aria-label="Próxima"></button>'
-            f'<div class="s-count">1 / {len(its)}</div></div>')
+            f'<button class="s-prev" aria-label="Previous"></button>'
+            f'<button class="s-next" aria-label="Next"></button>'
+            f'<div class="s-count">1 / {len(photos)}</div></div>')
 
 
-def thumb_index(a):
-    set_id = a["thumbnail-index"].split(":", 1)[1]
-    meta = json.loads(urllib.parse.unquote(a.get("thumbnail-index-metadata", "%7B%7D")))
-    kids = [k for k in STRUCT.get(set_id, []) if PAGES.get(k, {}).get("thumbnail")]
-    kids.sort(key=lambda k: meta.get(k, {}).get("sort", 999))
-    cols = a.get("columns") or "7"
-    mcols = a.get("mobile-columns") or "2"
+GALLERY = {"freeform": g_freeform, "justify": g_justify, "columns": g_columns,
+           "grid": g_grid, "slideshow": g_slideshow}
+
+
+def thumb_grid(entries, cols=7, mcols=2):
     cells = []
-    for k in kids:
-        p = PAGES[k]
-        cells.append(
-            f'<a class="t-i" href="/{p["purl"]}/">'
-            f'<span class="t-img">{img_tag(p["thumbnail"]["hash"], zoom=False, thumb=True, alt=p["title"])}</span>'
-            f'<span class="t-title">{html.escape(p["title"])}</span></a>')
+    for slug, page in entries:
+        t = page.get("thumbnail") or first_photo(page)
+        if not t or not ok(t):
+            continue
+        cells.append(f'<a class="t-i" href="/{slug}/">'
+                     f'<span class="t-img">{img_tag(t, zoom=False, thumb=True, alt=page.get("title", ""))}</span>'
+                     f'<span class="t-title">{html.escape(page.get("title", ""))}</span></a>')
     return f'<div class="g-thumbs" style="--cols:{cols};--mcols:{mcols}">{"".join(cells)}</div>'
 
 
-GALLERY_RE = re.compile(r"<(gallery-[a-z]+)([^>]*)>(.*?)</\1>", re.S)
+def first_photo(page):
+    for g in page.get("galleries") or []:
+        for p in g.get("photos") or []:
+            return p
+    m = re.search(r'<photo[^>]*src="([^"]+)"', page.get("content") or "")
+    return m.group(1) if m else None
 
 
-def convert_galleries(c):
-    def rep(m):
-        kind, a, inner = m.group(1), attrs(m.group(2)), m.group(3)
-        if "thumbnail-index" in a:
-            return thumb_index(a)
-        return {
-            "gallery-freeform": g_freeform,
-            "gallery-justify": g_justify,
-            "gallery-columnized": g_columns,
-            "gallery-grid": g_grid,
-            "gallery-slideshow": g_slideshow,
-        }[kind](a, inner)
-    return GALLERY_RE.sub(rep, c)
+# ------------------------------------------------------------------ conteúdo
+def render(page):
+    c = page.get("content") or ""
+    gals = page.get("galleries") or []
+    used = set()
 
-
-# ---------------------------------------------------------------- general cleanup
-def convert(c):
-    # imagens antigas (<img> inline do Cargo 2)
-    def legacy(m):
-        a = attrs(m.group(1))
-        u = a.get("data-src") or a.get("src", "")
-        h = u.split("/i/")[1].split("/")[0] if "/i/" in u else None
-        if h and h in FILES:
-            sc = a.get("data-scale")
-            st = f' style="width:{sc}%"' if sc and sc != "100" else ""
-            return f'<figure class="mi"{st}><img src="/img/{FILES[h]}" loading="lazy" alt="" data-zoom="/img/{FILES[h]}"></figure>'
+    def gal(m):
+        i = int(m.group(1)) - 1
+        used.add(i)
+        if 0 <= i < len(gals):
+            return GALLERY.get(gals[i].get("type", "freeform"), g_freeform)(gals[i])
         return ""
-    c = re.sub(r"<img([^>]*)/?>", legacy, c)
-    c = convert_galleries(c)
-    c = ITEM_RE.sub(lambda m: media_item({**attrs(m.group(1)), "_cap": cap_of(m.group(2))}), c)
-    # colunas
-    c = re.sub(r'<column-set([^>]*)>', lambda m: '<div class="cols">', c)
-    c = c.replace("</column-set>", "</div>")
+    c = re.sub(r'<div data-gallery="(\d+)">\s*</div>', gal, c)
+    # galerias novas que ainda não estão no texto entram no fim da página
+    for i, g in enumerate(gals):
+        if i not in used:
+            c += "\n<br>" + GALLERY.get(g.get("type", "freeform"), g_freeform)(g)
 
-    def unit(m):
-        a = attrs(m.group(1))
-        span = a.get("span")
-        st = f' style="flex:{span} 1 0"' if span else ""
-        return f'<div class="col"{st}>'
-    c = re.sub(r"<column-unit([^>]*)>", unit, c)
-    c = c.replace("</column-unit>", "</div>")
-    # remove wrappers vazios do Cargo
-    c = re.sub(r'<div class="gradient">', "<div>", c)
-    c = re.sub(r'\s(grid-[a-z]+)="[^"]*"', "", c)
-    c = re.sub(r'\s(grid-responsive|grid-row)=""', "", c)
-    c = re.sub(r'<span uses="fit-text">', "<span>", c)
-    # iframes responsivos
+    def photo(m):
+        a = {k: html.unescape(v) for k, v in re.findall(r'([\w-]+)="([^"]*)"', m.group(1))}
+        flags = set(re.findall(r'\s(zoom|drag)(?=[\s>]|$)', " " + m.group(1)))
+        p = a.get("src")
+        if not p or not ok(p):
+            return ""
+        st = f' style="width:{a["width"]}"' if a.get("width") else ""
+        tag = img_tag(p, zoom="zoom" in flags and not a.get("href"))
+        if a.get("href"):
+            tag = f'<a href="{html.escape(a["href"])}">{tag}</a>'
+        drag = " data-drag" if "drag" in flags else ""
+        return f'<figure class="mi"{st}{drag}>{tag}{caption_html(html.unescape(m.group(2)))}</figure>'
+    c = re.sub(r"<photo([^>]*)>(.*?)</photo>", photo, c, flags=re.S)
+    c = c.replace("<columns>", '<div class="cols">').replace("</columns>", "</div>")
+    c = re.sub(r'<column span="(\d+)">', r'<div class="col" style="flex:\1 1 0">', c)
+    c = c.replace("<column>", '<div class="col">').replace("</column>", "</div>")
     c = re.sub(r'<iframe([^>]*?)\sstyle="[^"]*"', r"<iframe\1", c)
     c = re.sub(r"(<iframe[^>]*>\s*</iframe>)", r'<div class="embed">\1</div>', c)
-    # links internos
-    c = re.sub(r'href="(?!https?:|mailto:|#|/)([^"]+)"', lambda m: f'href="/{m.group(1)}/"', c)
-    c = c.replace('href="/contact-form/"', 'href="/contact/"')
-    c = c.replace("https://www.instagram.com/cargoworld/", INSTAGRAM)
-    # links externos abrem nova aba
     c = re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', c)
     return c
 
 
-# ---------------------------------------------------------------- layout
 HEADER = f"""<header class="site-header">
   <a class="brand" href="/">Diego Saldiva</a>
   <nav><a href="/about/">About</a><a href="/contact/">Contact</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
 </header>"""
+
+
+def text_of(c, n=160):
+    t = re.sub(r"<[^>]+>", " ", c or "")
+    t = html.unescape(re.sub(r"\s+", " ", t)).strip()
+    return (t[:n].rsplit(" ", 1)[0] + "…") if len(t) > n else t
 
 
 def page_html(title, body, desc="", cls="", og_img=None):
@@ -284,74 +323,83 @@ def page_html(title, body, desc="", cls="", og_img=None):
 
 
 def relativize(path, content):
-    """Troca links absolutos (/x) por relativos, para funcionar também numa subpasta
-    (ex.: endereço de teste do GitHub Pages)."""
-    if not path.endswith(".html"):
-        return content
+    """Links absolutos (/x) viram relativos: funciona no domínio e no endereço de teste."""
     pre = "../" * path.count("/") or "./"
     content = re.sub(r'((?:href|src|data-zoom)=")/(?!/)', lambda m: m.group(1) + pre, content)
     return content.replace("url=/", "url=" + pre)
 
 
 def write(path, content):
-    content = relativize(path, content)
-    full = os.path.join(ROOT, path)
+    full = os.path.join(OUT, path)
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f:
-        f.write(content)
+        f.write(relativize(path, content) if path.endswith(".html") else content)
 
 
-def text_of(c, n=160):
-    t = re.sub(r"<[^>]+>", " ", c)
-    t = html.unescape(re.sub(r"\s+", " ", t)).strip()
-    return (t[:n].rsplit(" ", 1)[0] + "…") if len(t) > n else t
+def main():
+    if os.path.exists(OUT):
+        shutil.rmtree(OUT)
+    os.makedirs(OUT)
+    for s in STATIC:
+        src = os.path.join(ROOT, s)
+        if os.path.isdir(src):
+            shutil.copytree(src, os.path.join(OUT, s))
+        elif os.path.exists(src):
+            shutil.copy2(src, OUT)
+    open(os.path.join(OUT, ".nojekyll"), "w").close()
+
+    pages = {}
+    pdir = os.path.join(ROOT, "content", "pages")
+    for f in sorted(os.listdir(pdir)):
+        if f.endswith((".yml", ".yaml")):
+            pages[os.path.splitext(f)[0]] = load(os.path.join(pdir, f))
+    home = load(os.path.join(ROOT, "content", "home.yml"))
+
+    urls = ["/"]
+    for slug, page in pages.items():
+        print("página:", slug)
+        body = render(page)
+        thumb = page.get("thumbnail") or first_photo(page)
+        write(f"{slug}/index.html", page_html(page.get("title", slug), body,
+                                             desc=page.get("description") or text_of(page.get("content")),
+                                             cls="narrow" if page.get("narrow") else "",
+                                             og_img=thumb if thumb and thumb.startswith("/") else None))
+        urls.append(f"/{slug}/")
+
+    def entries(section):
+        out = []
+        for ref in section.get("projects") or []:
+            slug = os.path.splitext(os.path.basename(str(ref)))[0]
+            if slug in pages:
+                out.append((slug, pages[slug]))
+            else:
+                print(f"  aviso: projeto não encontrado na home: {ref}")
+        return out
+
+    home_body = "<br>\n<br>\n"
+    for sec in home.get("sections") or []:
+        if sec.get("show_on_home", True):
+            home_body += thumb_grid(entries(sec), cols=sec.get("columns") or 7) + "\n"
+        if sec.get("slug"):
+            write(f"{sec['slug']}/index.html", page_html(sec.get("title", ""),
+                  f"<h1>{html.escape(sec.get('title', ''))}</h1>" + thumb_grid(entries(sec), cols=5)))
+            urls.append(f"/{sec['slug']}/")
+    write("index.html", page_html("", home_body, cls="home"))
+
+    for old, new in REDIRECTS.items():
+        if new in pages:
+            write(f"{old}/index.html", f'<!DOCTYPE html><meta http-equiv="refresh" content="0; url=/{new}/">'
+                                       f'<link rel="canonical" href="/{new}/">')
+    # 404 com links absolutos (é servido em qualquer endereço)
+    with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(page_html("Not found", '<div class="contact"><h1>Page not found</h1>'
+                                       '<p><a href="/">← Back to the homepage</a></p></div>'))
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+          + "".join(f"  <url><loc>https://diegosaldiva.com{urllib.parse.quote(u)}</loc></url>\n" for u in urls)
+          + "</urlset>\n")
+    publish_images()
+    print(f"{len(pages)} páginas + home geradas em _site/")
 
 
-SKIP = {"header-desktop", "header-mobile", None}
-written = []
-for pid, p in PAGES.items():
-    purl = p.get("purl")
-    if purl in SKIP or p.get("page_type") == "set" or not (p.get("content") or p.get("media")):
-        continue
-    content = p.get("content") or ""
-    if not content.strip() and p.get("thumbnail"):  # página só com imagem (ex.: Estelle)
-        content = f'<media-item class="zoomable" hash="{p["thumbnail"]["hash"]}"></media-item>'
-    body = convert(content)
-    og = img_src(p["thumbnail"]["hash"]) if p.get("thumbnail") else None
-    if purl == "index":
-        write("index.html", page_html("", body, cls="home"))
-        written.append("/")
-        continue
-    cls = "narrow" if purl == "estelle" else ""
-    write(f"{purl}/index.html", page_html(p["title"], body, desc=text_of(content), cls=cls, og_img=og))
-    written.append(f"/{purl}/")
-
-# páginas das seções (stories, assigments...) => grade de miniaturas
-for set_id, kids in STRUCT.items():
-    if set_id == "root":
-        continue
-    sp = PAGES[set_id]
-    body = f"<h1>{html.escape(sp['title'])}</h1>" + thumb_index({"thumbnail-index": "set:" + set_id, "columns": "5"})
-    write(f"{sp['purl']}/index.html", page_html(sp["title"], body))
-    written.append(f"/{sp['purl']}/")
-
-# contato
-contact = f"""<div class="contact">
-<h1>Contact</h1>
-<p>A photographer living and working between<br>São Paulo, Brazil and Bern, Switzerland.</p>
-<p><a href="mailto:{EMAIL}">{EMAIL}</a><br>
-<a href="tel:+41786969424">+41 (0) 78 696 94 24</a><br>
-<a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @diego_saldiva</a></p>
-</div>"""
-write("contact/index.html", page_html("Contact", contact))
-write("contact-form/index.html", '<!DOCTYPE html><meta http-equiv="refresh" content="0; url=/contact/"><link rel="canonical" href="/contact/">')
-written += ["/contact/"]
-
-write("404.html", page_html("Not found", '<div class="contact"><h1>Page not found</h1><p><a href="/">← Back to the homepage</a></p></div>'))
-
-# sitemap
-write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-      + "".join(f"  <url><loc>https://diegosaldiva.com{urllib.parse.quote(u)}</loc></url>\n" for u in written)
-      + "</urlset>\n")
-write("robots.txt", "User-agent: *\nAllow: /\nSitemap: https://diegosaldiva.com/sitemap.xml\n")
-print(len(written), "pages")
+if __name__ == "__main__":
+    main()

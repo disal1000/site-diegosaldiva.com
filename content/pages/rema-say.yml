@@ -1,0 +1,47 @@
+title: Rema Say
+thumbnail: /img/Rema-Say--641.jpg
+content: |
+  <columns><column><h2>Rema Say</h2></column><column><span class="caption"></span></column></columns><br>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+- type: freeform
+  layout: original
+  photos:
+  - /img/Rema-Say--206_1.jpg
+  - /img/Rema-Say--283.jpg
+  - /img/Rema-Say--236.jpg
+  - /img/Rema-Say--494.jpg
+  - /img/Rema-Say--605.jpg
+  - /img/Rema-Say--448.jpg
+  positions:
+  - image: /img/Rema-Say--206_1.jpg
+    x: 18.6
+    y: 0.0
+    width: 29.0
+    z: 1
+  - image: /img/Rema-Say--283.jpg
+    x: 42.0
+    y: 6.5
+    width: 27.0
+    z: 3
+  - image: /img/Rema-Say--236.jpg
+    x: 75.0
+    y: 24.0
+    width: 13.5
+    z: 4
+  - image: /img/Rema-Say--494.jpg
+    x: 62.0
+    y: 32.0
+    width: 33.0
+    z: 2
+  - image: /img/Rema-Say--605.jpg
+    x: 16.884
+    y: 49.835
+    width: 20.0
+    z: 5
+  - image: /img/Rema-Say--448.jpg
+    x: 39.151
+    y: 69.646
+    width: 26.0
+    z: 6

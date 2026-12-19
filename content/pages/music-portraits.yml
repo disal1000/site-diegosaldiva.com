@@ -1,0 +1,99 @@
+title: Music Portraits
+thumbnail: /img/Fritz--65-2.jpg
+content: |
+  <columns><column><br>
+  <h2>Joe Volk</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <br>
+  <div data-gallery="1"></div><br>
+  <hr /><br>
+  <columns><column><br>
+  <h2>
+  Fritz Krämer</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>
+  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <br>
+  <div data-gallery="2"></div><br>
+  <hr /><br>
+  <columns><column><h2>Artlu Bubble and The Animal Gang</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <div data-gallery="3"></div><br>
+  <hr /><br>
+  <columns><column><h2>Mildred Aubray</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <div data-gallery="4"></div><br>
+  <hr /><br>
+  <columns><column><h2>Mildred Aubry</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <div data-gallery="5"></div><br>
+  <hr /><br>
+  <columns><column><h2>Afi Saki</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <div data-gallery="6"></div><br>
+  <hr /><br>
+  <columns><column><h2>Elea Nick</h2></column><column><span class="caption">Tue Jul 19 2022<br>
+  <br>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
+  </span></column></columns><br>
+  <div data-gallery="7"></div>
+galleries:
+- type: justify
+  photos:
+  - /img/horizontal.svg
+  - /img/vertical.svg
+  - /img/square.svg
+  - /img/vertical.svg
+  options:
+    row_height: 37.7
+- type: justify
+  photos:
+  - /img/Fritz--56-2.jpg
+  - /img/0005.jpg
+  - /img/Fritz--10-2.jpg
+  - /img/Fritz--29.jpg
+  - /img/Fritz--20-2.jpg
+  options:
+    row_height: 37.7
+- type: justify
+  photos:
+  - /img/COLETON---433.jpg
+  - /img/COLETON---201.jpg
+  - /img/COLETON---99.jpg
+  options:
+    row_height: 37.7
+- type: justify
+  photos:
+  - /img/horizontal.svg
+  - /img/vertical.svg
+  - /img/square.svg
+  - /img/vertical.svg
+  options:
+    row_height: 37.7
+- type: justify
+  photos:
+  - /img/vertical.svg
+  - /img/square.svg
+  - /img/vertical.svg
+  options:
+    row_height: 37.7
+- type: justify
+  photos:
+  - /img/horizontal.svg
+  - /img/vertical.svg
+  - /img/square.svg
+  - /img/vertical.svg
+  options:
+    row_height: 37.7
+- type: justify
+  photos:
+  - /img/horizontal.svg
+  - /img/vertical.svg
+  - /img/square.svg
+  - /img/vertical.svg
+  options:
+    row_height: 37.7

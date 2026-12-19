@@ -1,0 +1,156 @@
+media:
+  name: fotos
+  label: Fotos
+  icon: Image01
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+  maxsize: 25MB
+
+content:
+  - name: home
+    label: Home (ordem dos projetos)
+    icon: Home01
+    type: file
+    path: content/home.yml
+    operations: { create: false, delete: false }
+    fields:
+      - name: sections
+        label: Seções da home
+        description: Cada seção é uma linha de miniaturas na home e também tem sua própria página (ex.:/stories/). Arraste para mudar a ordem.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{fields.title}" }
+        fields:
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: slug
+            label: Endereço da página da seção
+            description: "Ex.: `stories` vira diegosaldiva.com/stories/"
+            type: string
+            pattern: { regex: '^[a-z0-9-]+$', message: "Use letras minúsculas, números e hífen." }
+          - name: show_on_home
+            label: Mostrar na home
+            type: boolean
+            default: true
+          - name: projects
+            label: Projetos (arraste para mudar a ordem)
+            type: reference
+            options:
+              collection: pages
+              multiple: true
+              label: "{fields.title}"
+              search: title
+
+  - name: pages
+    label: Páginas e projetos
+    icon: Folder01
+    type: collection
+    path: content/pages
+    filename: "{primary}.yml"
+    view:
+      fields: [title, thumbnail]
+      default: { sort: title, order: asc }
+    create: { label: "Novo projeto" }
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: thumbnail
+        label: Miniatura (foto que aparece na home)
+        type: image
+      - name: galleries
+        label: Galerias de fotos
+        description: >-
+          Cada galeria é um bloco de fotos da página. **Arraste as fotos para mudar a ordem**, use o **+** para adicionar
+          e o **×** para remover. A galeria 1 aparece onde o texto tem `<div data-gallery="1"></div>`, a 2 onde tem
+          `data-gallery="2"` e assim por diante. Galerias novas, sem esse marcador, entram no fim da página.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "Galeria {index} ({fields.type})" }
+        fields:
+          - name: type
+            label: Tipo de galeria
+            type: select
+            default: freeform
+            options:
+              values:
+                - { value: freeform, label: "Livre (fotos soltas, arrastáveis)" }
+                - { value: slideshow, label: "Slideshow (uma foto por vez)" }
+                - { value: grid, label: "Grade" }
+                - { value: justify, label: "Linhas justificadas" }
+                - { value: columns, label: "Colunas" }
+          - name: layout
+            label: Posição das fotos (só galeria livre)
+            description: >-
+              **Original**: cada foto fica onde estava no Cargo; fotos novas entram embaixo, em layout automático.
+              **Automático**: todas as fotos são arrumadas sozinhas, na ordem da lista.
+            type: select
+            default: original
+            options:
+              values:
+                - { value: original, label: "Original" }
+                - { value: auto, label: "Automático (segue a ordem da lista)" }
+          - name: photos
+            label: Fotos
+            type: image
+            options:
+              multiple: true
+          - name: captions
+            label: Legendas (opcional)
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{fields.text}" }
+            fields:
+              - name: image
+                label: Foto
+                type: image
+              - name: text
+                label: Legenda
+                type: text
+          - name: options
+            label: Ajustes
+            type: object
+            fields:
+              - name: columns
+                label: Número de colunas (grade e colunas)
+                type: number
+              - name: row_height
+                label: Altura das linhas (linhas justificadas)
+                type: number
+              - name: autoplay
+                label: Passar sozinho (slideshow)
+                type: boolean
+          - name: positions
+            label: Posições (preenchido automaticamente)
+            type: object
+            hidden: true
+            list: true
+            fields:
+              - { name: image, type: image }
+              - { name: x, type: number }
+              - { name: y, type: number }
+              - { name: width, type: number }
+              - { name: z, type: number }
+      - name: content
+        label: Texto e layout (avançado, HTML)
+        description: >-
+          Texto da página em HTML. `<div data-gallery="1"></div>` marca onde entra cada galeria.
+          `<photo src="/img/foto.jpg" width="40%" zoom></photo>` coloca uma foto solta no texto.
+        type: code
+        options:
+          format: html
+      - name: description
+        label: Descrição para o Google (opcional)
+        type: text
+      - name: narrow
+        label: Página estreita (conteúdo centralizado)
+        type: boolean
+
+settings:
+  content:
+    merge: true

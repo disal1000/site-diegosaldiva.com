@@ -1,0 +1,35 @@
+sections:
+- title: Stories
+  slug: stories
+  show_on_home: true
+  projects:
+  - content/pages/everyone-has-a-plan-until-they-get-punched-in-the-mouth.yml
+  - content/pages/gigantes.yml
+  - content/pages/break-of-day.yml
+  - content/pages/bad-spots-in-our-best-times.yml
+  - content/pages/momentos-e-maculas.yml
+  - content/pages/corrosive.yml
+  - content/pages/bye-bye-brazil.yml
+- title: Assigments
+  slug: assigments
+  show_on_home: true
+  projects:
+  - content/pages/estelle.yml
+  - content/pages/tabula-musica.yml
+  - content/pages/mey-x-mar.yml
+  - content/pages/rema-say.yml
+  - content/pages/maria-x-mar.yml
+  - content/pages/edgar-x-mar.yml
+  - content/pages/music-portraits.yml
+  - content/pages/zirkus-chnopf.yml
+  - content/pages/corporate.yml
+- title: Publication
+  slug: publication
+  show_on_home: true
+  projects:
+  - content/pages/publications.yml
+- title: Video
+  slug: video
+  show_on_home: false
+  projects:
+  - content/pages/video-1.yml

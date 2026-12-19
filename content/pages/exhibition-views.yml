@@ -1,0 +1,28 @@
+title: Exhibition Views
+thumbnail: /img/Saldiva_Focale_BD_09.jpg
+content: |
+  <span class="caption">©Galerie Focale</span><div data-gallery="1"></div><br><span class="caption">Festival Circulations, Paris ©Sarah Berthe Lecomte</span>
+  <div data-gallery="2"></div>
+galleries:
+- type: slideshow
+  photos:
+  - /img/Saldiva_Focale_BD_01.jpg
+  - /img/Saldiva_Focale_BD_02.jpg
+  - /img/Saldiva_Focale_BD_03.jpg
+  - /img/Saldiva_Focale_BD_04.jpg
+  - /img/Saldiva_Focale_BD_05.jpg
+  - /img/Saldiva_Focale_BD_06.jpg
+  - /img/Saldiva_Focale_BD_07.jpg
+  - /img/Saldiva_Focale_BD_08.jpg
+  - /img/Saldiva_Focale_BD_09.jpg
+  - /img/Saldiva_Focale_BD_10.jpg
+  - /img/Saldiva_Focale_BD_11.jpg
+  - /img/Saldiva_Focale_BD_12.jpg
+- type: slideshow
+  photos:
+  - /img/BD-Festival-Circulations-2022--Sarah-Berthe-Lecomte-20.jpg
+  - /img/BD-Festival-Circulations-2022--Sarah-Berthe-Lecomte-26.jpg
+  - /img/BD-Photo-d-ambiance--Festival-Circulations-2022--Sarah-Berthe-Lecomte-30.jpg
+  - /img/BD-Photo-d-ambiance--Festival-Circulations-2022--Sarah-Berthe-Lecomte-33.jpg
+  - /img/BD-Photo-d-ambiance--Festival-Circulations-2022--Sarah-Berthe-Lecomte-34.jpg
+  - /img/BD-Photo-d-ambiance--Festival-Circulations-2022--Sarah-Berthe-Lecomte-39.jpg
