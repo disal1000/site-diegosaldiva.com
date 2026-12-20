@@ -44,7 +44,8 @@ Em **Settings → Pages → Custom domain**, coloque `diegosaldiva.com` e siga a
 Só cancele o Cargo depois que o site novo estiver no ar com o domínio.
 
 ## Diferenças em relação ao Cargo
-- Formulário de contato → página /contact com e-mail, telefone e Instagram.
+- Formulário de contato → página /contact com e-mail, telefone, Instagram e formulário via [Web3Forms](https://web3forms.com)
+  (aparece quando a *Access Key* está no campo "Formulário de contato" da página Contact, no painel).
 - Fonte "ROM" (exclusiva do Cargo) → "Switzer" nos títulos (h1–h4), menu e legendas, e "Gambetta" no texto corrido (ambas gratuitas, do Fontshare; licença ITF Free Font License).
 - Corrigido: o link do Instagram no menu do celular apontava para o perfil do Cargo.
 - Pendências que já existiam no Cargo: texto "Lorem ipsum" na Tabula Musica e imagens provisórias

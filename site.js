@@ -150,3 +150,26 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
   }
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(setup);
 })();
+
+// Formulário de contato: envia sem sair da página e mostra o resultado
+(function () {
+  var f = document.querySelector('.contact-form');
+  if (!f || !window.fetch) return;
+  var status = f.querySelector('.cf-status'), btn = f.querySelector('button');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    btn.disabled = true; status.className = 'cf-status'; status.textContent = 'Sending…';
+    fetch(f.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(f) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d.success) throw new Error(d.message || 'error');
+        f.reset(); status.classList.add('ok');
+        status.textContent = 'Thank you! Your message has been sent.';
+      })
+      .catch(function () {
+        status.classList.add('err');
+        status.textContent = 'Sorry, the message could not be sent. Please write to mail@diegosaldiva.com.';
+      })
+      .then(function () { btn.disabled = false; });
+  });
+})();

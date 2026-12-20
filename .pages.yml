@@ -144,6 +144,12 @@ content:
         type: code
         options:
           format: html
+      - name: form_key
+        label: Formulário de contato (chave do Web3Forms)
+        description: >-
+          Cole aqui a *Access Key* do [Web3Forms](https://web3forms.com) para mostrar um formulário de contato no fim desta página.
+          As mensagens chegam no e-mail que você cadastrou lá. Deixe vazio para não ter formulário.
+        type: string
       - name: description
         label: Descrição para o Google (opcional)
         type: text

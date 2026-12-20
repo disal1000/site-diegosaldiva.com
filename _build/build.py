@@ -245,6 +245,26 @@ def first_photo(page):
 
 
 # ------------------------------------------------------------------ conteúdo
+
+def contact_form(page):
+    """Formulário de contato (Web3Forms): aparece quando a página tem a chave no painel."""
+    key = (page.get("form_key") or "").strip()
+    if not key:
+        return ""
+    return f"""
+<form class="contact-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="{html.escape(key)}">
+  <input type="hidden" name="subject" value="New message from diegosaldiva.com">
+  <input type="hidden" name="from_name" value="diegosaldiva.com">
+  <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label>Name<input type="text" name="name" required autocomplete="name"></label>
+  <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  <label>Message<textarea name="message" rows="6" required></textarea></label>
+  <button type="submit">Send</button>
+  <p class="cf-status" role="status" aria-live="polite"></p>
+</form>"""
+
+
 def render(page):
     c = page.get("content") or ""
     gals = page.get("galleries") or []
@@ -281,7 +301,7 @@ def render(page):
     c = re.sub(r'<iframe([^>]*?)\sstyle="[^"]*"', r"<iframe\1", c)
     c = re.sub(r"(<iframe[^>]*>\s*</iframe>)", r'<div class="embed">\1</div>', c)
     c = re.sub(r'<a href="(https?://[^"]+)"(?![^>]*target=)', r'<a href="\1" target="_blank" rel="noopener"', c)
-    return c
+    return c + contact_form(page)
 
 
 HEADER = f"""<header class="site-header">
