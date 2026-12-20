@@ -181,7 +181,9 @@ img[data-zoom] { cursor: zoom-in; }
   mask-image: linear-gradient(to bottom, #000 60%, transparent);
 }
 .rm-toggle {
-  display: block; margin: 1rem 0 2rem; padding: 0; background: none; border: 0; cursor: pointer;
-  font-family: var(--sans); font-size: 1.6rem; color: var(--ink); text-decoration: underline; text-underline-offset: .25em;
+  display: block; margin: .8rem 0 2rem; padding: 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--sans); font-size: 1.15rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--ink-3); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em;
 }
-.rm-toggle:hover { opacity: .6; }
+.rm-toggle:hover { color: var(--ink); }
+@media (max-width: 700px) { .rm-toggle { font-size: 1.3rem; } }
