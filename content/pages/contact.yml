@@ -1,9 +1,21 @@
 title: Contact
-content: |
+galleries: []
+content: >
   <div class="contact">
+
   <h1>Contact</h1>
-  <p>A photographer living and working between<br>São Paulo, Brazil and Bern, Switzerland.</p>
+
+  <p>A photographer living and working between<br>São Paulo, Brazil and Bern,
+  Switzerland.</p>
+
   <p><a href="mailto:mail@diegosaldiva.com">mail@diegosaldiva.com</a><br>
+
   <a href="tel:+41786969424">+41 (0) 78 696 94 24</a><br>
-  <a href="https://www.instagram.com/diego_saldiva/">Instagram @diego_saldiva</a></p>
+
+  <a href="https://www.instagram.com/diego_saldiva/">Instagram
+  @diego_saldiva</a></p>
+
   </div>
+form_key: 01f44676-f1d1-4baa-a6fa-3a62e7c545eb
+narrow: false
+collapse_text: true
