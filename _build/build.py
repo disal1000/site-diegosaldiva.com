@@ -296,7 +296,7 @@ def text_of(c, n=160):
     return (t[:n].rsplit(" ", 1)[0] + "…") if len(t) > n else t
 
 
-def page_html(title, body, desc="", cls="", og_img=None):
+def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
     t = SITE_TITLE if not title else f"{title} — Diego Saldiva"
     desc = desc or "Diego Saldiva — photographer living and working between São Paulo, Brazil and Bern, Switzerland."
     og = f'\n<meta property="og:image" content="https://diegosaldiva.com{og_img}">' if og_img else ""
@@ -314,7 +314,7 @@ def page_html(title, body, desc="", cls="", og_img=None):
 <link rel="preload" href="/fonts/Gambetta-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body class="{cls}">
+<body class="{cls}"{body_attrs}>
 {HEADER}
 <main class="page-content">
 {body}
@@ -367,7 +367,8 @@ def main():
         write(f"{slug}/index.html", page_html(page.get("title", slug), body,
                                              desc=page.get("description") or text_of(page.get("content")),
                                              cls="narrow" if page.get("narrow") else "",
-                                             og_img=thumb if thumb and thumb.startswith("/") else None))
+                                             og_img=thumb if thumb and thumb.startswith("/") else None,
+                                             body_attrs="" if page.get("collapse_text", True) else " data-no-collapse"))
         urls.append(f"/{slug}/")
 
     def entries(section):

@@ -86,3 +86,67 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
     cur = null;
   });
 })();
+
+// "Read more": recolhe blocos de texto muito longos (só texto, sem fotos).
+// Desligado na página quando o body tem data-no-collapse (opção no painel).
+(function () {
+  if (document.body.hasAttribute('data-no-collapse')) return;
+  var MEDIA = 'img,figure,iframe,.g-freeform,.g-slideshow,.g-grid,.g-justify,.g-columns';
+  var MAX_LINES = 18, SHOW_LINES = 10;
+  function setup() {
+    var main = document.querySelector('main');
+    if (!main) return;
+    var blocks = [];
+    main.querySelectorAll('*').forEach(function (e) {
+      if (e.matches(MEDIA) || e.querySelector(MEDIA)) return;
+      if (blocks.some(function (b) { return b.contains(e); })) return;
+      var len = e.textContent.trim().length;
+      if (len < 500) return;
+      var par = e.parentElement;
+      // usa o maior bloco de texto (sobe enquanto o pai também for só texto)
+      if (par && par !== main && !par.querySelector(MEDIA) && par.textContent.trim().length <= len * 1.02) return;
+      // se o bloco é um conjunto de colunas e quase todo o texto está numa delas, usa essa coluna
+      while (e.classList.contains('cols')) {
+        var best = null;
+        Array.prototype.forEach.call(e.children, function (c) {
+          if (!best || c.textContent.trim().length > best.textContent.trim().length) best = c;
+        });
+        if (!best || best.textContent.trim().length < len * 0.8) break;
+        e = best;
+      }
+      blocks.push(e);
+    });
+    blocks.forEach(function (b) {
+      var lh = parseFloat(getComputedStyle(b).lineHeight) || 26;
+      if (b.scrollHeight <= lh * MAX_LINES) return;
+      var host = null;
+      // bloco que é uma coluna lado a lado (flex): recolhe o conteúdo dentro dela
+      // e põe o botão embaixo, na mesma coluna
+      if (getComputedStyle(b.parentElement).display.indexOf('flex') >= 0) {
+        var inner = document.createElement('div');
+        while (b.firstChild) inner.appendChild(b.firstChild);
+        b.appendChild(inner);
+        host = b; b = inner;
+      }
+      var shown = Math.round(lh * SHOW_LINES);
+      b.classList.add('rm-block', 'rm-closed');
+      b.style.maxHeight = shown + 'px';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rm-toggle';
+      btn.textContent = 'Read more';
+      btn.setAttribute('aria-expanded', 'false');
+      btn.onclick = function () {
+        var open = b.classList.contains('rm-closed');
+        b.classList.toggle('rm-closed', !open);
+        b.style.maxHeight = open ? b.scrollHeight + 'px' : shown + 'px';
+        btn.textContent = open ? 'Read less' : 'Read more';
+        btn.setAttribute('aria-expanded', String(open));
+        if (!open && b.getBoundingClientRect().top < 0) b.scrollIntoView({ behavior: 'smooth' });
+        if (open) setTimeout(function () { if (!b.classList.contains('rm-closed')) b.style.maxHeight = 'none'; }, 450);
+      };
+      if (host) host.appendChild(btn); else b.insertAdjacentElement('afterend', btn);
+    });
+  }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(setup);
+})();

@@ -150,6 +150,11 @@ content:
       - name: narrow
         label: Página estreita (conteúdo centralizado)
         type: boolean
+      - name: collapse_text
+        label: Recolher textos longos ("Read more")
+        description: Textos com mais de ~18 linhas mostram só o começo e um link "Read more" para expandir.
+        type: boolean
+        default: true
 
 settings:
   content:

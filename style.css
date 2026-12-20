@@ -173,3 +173,15 @@ img[data-zoom] { cursor: zoom-in; }
 .page-content h1, .page-content h2, .page-content h3, .page-content h4,
 .page-content .caption, .page-content figcaption,
 .t-title, .s-count { font-family: var(--sans); }
+
+/* ---------- "Read more" em textos longos */
+.rm-block { overflow: hidden; transition: max-height .4s ease; }
+.rm-closed {
+  -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+.rm-toggle {
+  display: block; margin: 1rem 0 2rem; padding: 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--sans); font-size: 1.6rem; color: var(--ink); text-decoration: underline; text-underline-offset: .25em;
+}
+.rm-toggle:hover { opacity: .6; }
