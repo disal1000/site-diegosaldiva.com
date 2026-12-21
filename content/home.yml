@@ -1,5 +1,5 @@
 sections:
-  - title: Personal Projects
+  - title: Personal
     slug: stories
     style: index
     show_on_home: true
@@ -12,6 +12,8 @@ sections:
       - content/pages/corrosive.yml
       - content/pages/bye-bye-brazil.yml
       - content/pages/publications.yml
+      - content/pages/flying-timber.yml
+      - content/pages/flowers-for-the-distant.yml
   - title: Assignments
     slug: assigments
     style: index
@@ -31,8 +33,6 @@ sections:
     style: index
     show_on_home: true
     projects:
-      - content/pages/flying-timber.yml
-      - content/pages/flowers-for-the-distant.yml
       - content/pages/smash.yml
   - title: Some Portraits
     slug: portraits
