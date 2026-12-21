@@ -104,7 +104,7 @@ img[data-zoom] { cursor: zoom-in; }
 .t-pic::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .78); opacity: 0; transition: opacity .25s; }
 .t-title {
   position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
-  padding: 1rem; font-size: 1.5rem; line-height: 1.2; text-align: center; color: var(--ink);
+  padding: 1rem; font-size: 1.5rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink);
   opacity: 0; transition: opacity .25s;
 }
 .t-i:hover .t-pic::after, .t-i:focus-visible .t-pic::after,
