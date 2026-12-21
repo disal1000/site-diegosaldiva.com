@@ -1,0 +1,16 @@
+title: Groom
+tags:
+  - portraits
+thumbnail: /img/Fabio-und-Sarah-062.jpg
+hover_image: /img/Fabio-und-Sarah-062.jpg
+content: |
+  <h1>Groom</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/Fabio-und-Sarah-062.jpg
+    options:
+      columns: 1
+narrow: true

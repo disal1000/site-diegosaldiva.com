@@ -1,0 +1,16 @@
+title: Flowers For The Distant
+tags:
+  - experimental
+thumbnail: /img/2014-1-FloresVovo004b.jpg
+hover_image: /img/2014-1-FloresVovo004b.jpg
+content: |
+  <h1>Flowers For The Distant</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/2014-1-FloresVovo004b.jpg
+    options:
+      columns: 1
+narrow: true

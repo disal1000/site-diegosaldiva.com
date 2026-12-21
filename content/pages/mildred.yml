@@ -1,0 +1,16 @@
+title: Mildred
+tags:
+  - portraits
+thumbnail: /img/Mildred-Aubyz-1184.jpg
+hover_image: /img/Mildred-Aubyz-1184.jpg
+content: |
+  <h1>Mildred</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/Mildred-Aubyz-1184.jpg
+    options:
+      columns: 1
+narrow: true

@@ -1,0 +1,16 @@
+title: Digri
+tags:
+  - portraits
+thumbnail: /img/2016---Digri002.jpg
+hover_image: /img/2016---Digri002.jpg
+content: |
+  <h1>Digri</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/2016---Digri002.jpg
+    options:
+      columns: 1
+narrow: true

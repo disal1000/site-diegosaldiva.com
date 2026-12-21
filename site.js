@@ -204,3 +204,28 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
   window.addEventListener('hashchange', apply);
   apply();
 })();
+
+// Home em índice: ao passar o mouse (ou focar com o teclado) num nome, a foto aparece grande atrás do texto
+(function () {
+  var box = document.querySelector('.hi-hover');
+  if (!box) return;
+  var img = box.querySelector('img');
+  function show(e) {
+    var a = e.target.closest && e.target.closest('[data-img]');
+    if (!a) return;
+    img.src = a.getAttribute('data-img');
+    box.classList.add('on');
+  }
+  function hide(e) { if (e.target.closest && e.target.closest('[data-img]')) box.classList.remove('on'); }
+  document.addEventListener('mouseover', show);
+  document.addEventListener('mouseout', hide);
+  document.addEventListener('focusin', show);
+  document.addEventListener('focusout', hide);
+  // pré-carrega as fotos depois que a página termina de abrir, para o efeito ser imediato
+  window.addEventListener('load', function () {
+    if (!window.matchMedia('(hover: hover)').matches) return;
+    setTimeout(function () {
+      document.querySelectorAll('[data-img]').forEach(function (a) { new Image().src = a.getAttribute('data-img'); });
+    }, 300);
+  });
+})();

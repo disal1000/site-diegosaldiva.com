@@ -306,9 +306,42 @@ def render(page):
     return c + contact_form(page)
 
 
+def hover_link(slug, page, cls="", big=False):
+    """Link de um projeto no índice da home; data-img é a foto que aparece ao passar o mouse."""
+    img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
+    data = f' data-img="{img}"' if img and img_file(img) else ""
+    title = html.escape(page.get("title", slug))
+    if big:  # nomes longos quebram depois do "&", como no protótipo
+        title = title.replace(" &amp; ", " &amp;<br>")
+    return f'<li><a href="/{slug}/"{data}{cls}>{title}</a></li>'
+
+
+def home_index(index_cols, big, entries, coming_next):
+    out = ""
+    if index_cols:
+        cols = "".join(
+            f'<div><small>{html.escape(sec.get("title", ""))}</small><ul>'
+            + "".join(hover_link(slug, page) for slug, page in entries(sec)) + "</ul></div>"
+            for sec in index_cols)
+        out += f'<section class="hi-index" style="--n:{len(index_cols)}">{cols}</section>\n'
+    for sec in big:
+        items = entries(sec)
+        half = (len(items) + 1) // 2
+        lists = "".join("<ul>" + "".join(hover_link(slug, page, big=True) for slug, page in part) + "</ul>"
+                        for part in (items[:half], items[half:]) if part)
+        out += (f'<hr class="hi-rule"><p class="hi-sub">{html.escape(sec.get("title", ""))}</p>'
+                f'<section class="hi-big">{lists}</section>\n')
+    note = (coming_next or "").strip()
+    if note:
+        out += ('<div class="hi-next"><p>COMING NEXT<br>' + html.escape(note).replace("\n", "<br>") + "</p></div>\n")
+    out += '<div class="hi-hover" aria-hidden="true"><img alt=""></div>\n'
+    return out
+
+
 HEADER = f"""<header class="site-header">
+  <a class="h-info" href="/about/">Information</a>
   <a class="brand" href="/">Diego Saldiva</a>
-  <nav><a href="/about/">About</a><a href="/contact/">Contact</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
+  <nav><a href="/contact/">Contact</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
 </header>"""
 
 
@@ -359,7 +392,7 @@ def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
 def relativize(path, content):
     """Links absolutos (/x) viram relativos: funciona no domínio e no endereço de teste."""
     pre = "../" * path.count("/") or "./"
-    content = re.sub(r'((?:href|src|data-zoom)=")/(?!/)', lambda m: m.group(1) + pre, content)
+    content = re.sub(r'((?:href|src|data-zoom|data-img)=")/(?!/)', lambda m: m.group(1) + pre, content)
     return content.replace("url=/", "url=" + pre)
 
 
@@ -411,22 +444,17 @@ def main():
                 print(f"  aviso: projeto não encontrado na home: {ref}")
         return out
 
-    used_tags = {str(t) for p in pages.values() for t in (p.get("tags") or [])}
-    filters = [(k, label) for k, label in TAGS if k in used_tags]
-    if filters:
-        links = '<a href="#" data-filter="" class="on">All</a>' + "".join(
-            f'<a href="#{k}" data-filter="{k}">{html.escape(label)}</a>' for k, label in filters)
-        home_body = f'<nav class="filters" aria-label="Filter projects">{links}</nav>\n'
-    else:
-        home_body = "<br>\n<br>\n"
+    index_cols, big = [], []
     for sec in home.get("sections") or []:
-        if sec.get("show_on_home", True):
-            home_body += thumb_grid(entries(sec), cols=sec.get("columns") or 7) + "\n"
         if sec.get("slug"):
             write(f"{sec['slug']}/index.html", page_html(sec.get("title", ""),
                   f"<h1>{html.escape(sec.get('title', ''))}</h1>" + thumb_grid(entries(sec), cols=5)))
             urls.append(f"/{sec['slug']}/")
-    write("index.html", page_html("", home_body, cls="home"))
+        if not sec.get("show_on_home", True):
+            continue
+        (big if sec.get("style") == "big" else index_cols).append(sec)
+    home_body = home_index(index_cols, big, entries, home.get("coming_next"))
+    write("index.html", page_html("", home_body, cls="home home-index"))
 
     for old, new in REDIRECTS.items():
         if new in pages:

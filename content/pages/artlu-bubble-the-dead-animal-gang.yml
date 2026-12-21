@@ -1,0 +1,16 @@
+title: Artlu Bubble & The Dead Animal Gang
+tags:
+  - portraits
+thumbnail: /img/Artlu-Bubble-945.jpg
+hover_image: /img/Artlu-Bubble-945.jpg
+content: |
+  <h1>Artlu Bubble &amp; The Dead Animal Gang</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/Artlu-Bubble-945.jpg
+    options:
+      columns: 1
+narrow: true

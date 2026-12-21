@@ -1,0 +1,16 @@
+title: Daddy
+tags:
+  - portraits
+thumbnail: /img/Haze-Machine-586.jpg
+hover_image: /img/Haze-Machine-586.jpg
+content: |
+  <h1>Daddy</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/Haze-Machine-586.jpg
+    options:
+      columns: 1
+narrow: true

@@ -1,0 +1,16 @@
+title: Flying Timber
+tags:
+  - experimental
+thumbnail: /img/flying-timber-94.jpg
+hover_image: /img/flying-timber-94.jpg
+content: |
+  <h1>Flying Timber</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/flying-timber-94.jpg
+    options:
+      columns: 1
+narrow: true

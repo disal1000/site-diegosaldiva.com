@@ -36,6 +36,15 @@ content:
             label: Mostrar na home
             type: boolean
             default: true
+          - name: style
+            label: Estilo na home
+            description: "**Coluna**: lista pequena, nas colunas do topo. **Lista grande**: nomes grandes em duas colunas, embaixo (como Some Portraits)."
+            type: select
+            default: index
+            options:
+              values:
+                - { value: index, label: "Coluna (lista pequena)" }
+                - { value: big, label: "Lista grande" }
           - name: projects
             label: Projetos (arraste para mudar a ordem)
             type: reference
@@ -44,6 +53,10 @@ content:
               multiple: true
               label: "{fields.title}"
               search: title
+      - name: coming_next
+        label: Coming next (rodapé da home)
+        description: "Texto curto que aparece no rodapé da home como COMING NEXT (ex.: a próxima exposição). Deixe vazio para não mostrar."
+        type: text
 
   - name: pages
     label: Páginas e projetos
@@ -63,15 +76,10 @@ content:
       - name: thumbnail
         label: Miniatura (foto que aparece na home)
         type: image
-      - name: tags
-        label: Tags (filtros da home)
-        description: Marque em quais filtros da home este projeto aparece. Pode marcar os dois ou nenhum (aí ele só aparece em "All").
-        type: select
-        options:
-          multiple: true
-          values:
-            - { value: personal, label: "Personal" }
-            - { value: assignments, label: "Assignments" }
+      - name: hover_image
+        label: Foto ao passar o mouse na home (opcional)
+        description: Foto que aparece grande atrás dos nomes quando o mouse passa sobre este projeto na home. Se vazio, usa a miniatura.
+        type: image
       - name: galleries
         label: Galerias de fotos
         description: >-

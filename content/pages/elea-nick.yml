@@ -1,0 +1,16 @@
+title: Elea Nick
+tags:
+  - portraits
+thumbnail: /img/Elea-Nick-75.jpg
+hover_image: /img/Elea-Nick-75.jpg
+content: |
+  <h1>Elea Nick</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/Elea-Nick-75.jpg
+    options:
+      columns: 1
+narrow: true

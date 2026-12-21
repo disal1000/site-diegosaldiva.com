@@ -1,0 +1,16 @@
+title: 20’s
+tags:
+  - portraits
+thumbnail: /img/Haexebaese-Studio--180.jpg
+hover_image: /img/Haexebaese-Studio--180.jpg
+content: |
+  <h1>20’s</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/Haexebaese-Studio--180.jpg
+    options:
+      columns: 1
+narrow: true

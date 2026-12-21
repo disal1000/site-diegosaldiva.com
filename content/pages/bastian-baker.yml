@@ -1,0 +1,16 @@
+title: Bastian Baker
+tags:
+  - portraits
+thumbnail: /img/45_via-bastian-baker194.jpg
+hover_image: /img/45_via-bastian-baker194.jpg
+content: |
+  <h1>Bastian Baker</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/45_via-bastian-baker194.jpg
+    options:
+      columns: 1
+narrow: true
