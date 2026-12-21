@@ -275,3 +275,6 @@ html { background: #fefefe; }
 }
 @media (hover: none) { .hi-hover { display: none; } }
 @media (prefers-reduced-motion: reduce) { .hi-hover { transition: none; } }
+
+/* ---------- cabeçalho fixo no topo ao rolar */
+.site-header { position: sticky; top: 0; z-index: 3000; background: #fefefe; }
