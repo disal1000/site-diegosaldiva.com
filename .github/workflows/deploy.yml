@@ -31,6 +31,20 @@ jobs:
           key: images-${{ github.run_id }}
           restore-keys: images-
       - run: python3 _build/build.py
+      # Prévia: se existir o ramo "nova-home-indice", gera esse site também em /preview/
+      - name: Baixar o ramo de prévia
+        id: preview
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: nova-home-indice
+          path: preview-src
+      - name: Gerar a prévia em /preview/
+        if: steps.preview.outcome == 'success'
+        run: |
+          cp -r .cache preview-src/.cache 2>/dev/null || true
+          python3 preview-src/_build/build.py
+          cp -r preview-src/_site _site/preview
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
