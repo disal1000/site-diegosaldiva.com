@@ -98,14 +98,22 @@ img[data-zoom] { cursor: zoom-in; }
 }
 .t-i { display: flex; flex-direction: column; align-items: center; }
 .t-img { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; width: 85%; }
-.t-img img { max-height: 100%; width: auto; object-fit: contain; transition: opacity .2s; }
-.t-title { margin-top: .8rem; font-size: 1.4rem; text-align: center; opacity: 0; transition: opacity .2s; }
-.t-i:hover .t-title { opacity: 1; }
-.t-i:hover img { opacity: .85; }
+.t-pic { position: relative; display: block; max-height: 100%; }
+.t-img img { max-height: 100%; width: auto; object-fit: contain; }
+/* o título aparece sobre a foto ao passar o mouse */
+.t-pic::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .78); opacity: 0; transition: opacity .25s; }
+.t-title {
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
+  padding: 1rem; font-size: 1.5rem; line-height: 1.2; text-align: center; color: var(--ink);
+  opacity: 0; transition: opacity .25s;
+}
+.t-i:hover .t-pic::after, .t-i:focus-visible .t-pic::after,
+.t-i:hover .t-title, .t-i:focus-visible .t-title { opacity: 1; }
 @media (max-width: 900px) { .g-thumbs { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 700px) {
   .g-thumbs { grid-template-columns: repeat(var(--mcols), 1fr); gap: 3rem 2rem; }
-  .t-title { opacity: 1; }
+  .t-title { position: static; opacity: 1; padding: .8rem 0 0; font-size: 1.4rem; }
+  .t-pic::after { display: none; }
 }
 
 /* ---------- galeria livre (posição como no Cargo) */

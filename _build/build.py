@@ -231,8 +231,8 @@ def thumb_grid(entries, cols=7, mcols=2):
         if not t or not ok(t):
             continue
         cells.append(f'<a class="t-i" href="/{slug}/">'
-                     f'<span class="t-img">{img_tag(t, zoom=False, thumb=True, alt=page.get("title", ""))}</span>'
-                     f'<span class="t-title">{html.escape(page.get("title", ""))}</span></a>')
+                     f'<span class="t-img"><span class="t-pic">{img_tag(t, zoom=False, thumb=True, alt=page.get("title", ""))}'
+                     f'<span class="t-title">{html.escape(page.get("title", ""))}</span></span></span></a>')
     return f'<div class="g-thumbs" style="--cols:{cols};--mcols:{mcols}">{"".join(cells)}</div>'
 
 
