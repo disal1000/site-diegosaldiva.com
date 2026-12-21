@@ -316,6 +316,14 @@ def text_of(c, n=160):
     return (t[:n].rsplit(" ", 1)[0] + "…") if len(t) > n else t
 
 
+def asset_version(name):
+    """Versão curta do arquivo: muda quando o conteúdo muda, para o navegador não usar uma cópia antiga."""
+    try:
+        return hashlib.md5(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
+    except OSError:
+        return "0"
+
+
 def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
     t = SITE_TITLE if not title else f"{title} — Diego Saldiva"
     desc = desc or "Diego Saldiva — photographer living and working between São Paulo, Brazil and Bern, Switzerland."
@@ -332,7 +340,7 @@ def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/Switzer-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Gambetta-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={asset_version("style.css")}">
 </head>
 <body class="{cls}"{body_attrs}>
 {HEADER}
@@ -340,7 +348,7 @@ def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
 {body}
 </main>
 <footer class="site-footer">© Diego Saldiva</footer>
-<script src="/site.js" defer></script>
+<script src="/site.js?v={asset_version("site.js")}" defer></script>
 </body>
 </html>
 """
