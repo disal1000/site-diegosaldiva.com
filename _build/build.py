@@ -246,6 +246,15 @@ def first_photo(page):
     return m.group(1) if m else None
 
 
+def all_photos(page):
+    """Todas as fotos de uma página, na ordem: as das galerias e as soltas no texto."""
+    out = []
+    for g in page.get("galleries") or []:
+        out += [p for p in g.get("photos") or [] if p]
+    out += re.findall(r'<photo[^>]*src="([^"]+)"', page.get("content") or "")
+    return out
+
+
 # ------------------------------------------------------------------ conteúdo
 
 def contact_form(page):
@@ -313,6 +322,15 @@ def hover_link(slug, page, cls="", big=False):
     title = html.escape(page.get("title", slug))
     if big:  # nomes longos quebram depois do "&", como no protótipo
         title = title.replace(" &amp; ", " &amp;<br>")
+        # slideshow na própria home: todas as fotos do trabalho, começando pela do mouse.
+        # Caminhos sem a barra inicial; o script completa com o mesmo prefixo de data-img.
+        photos = []
+        for ph in [img] + all_photos(page):
+            if ph and ph.startswith("/") and ph not in photos and img_file(ph):
+                photos.append(ph)
+        if photos:
+            rel = " ".join(urllib.parse.quote(ph.lstrip("/")) for ph in photos)
+            data += f' data-photos="{html.escape(rel)}" data-title="{html.escape(page.get("title", slug))}"'
     return f'<li><a href="/{slug}/"{data}{cls}>{title}</a></li>'
 
 
@@ -334,7 +352,12 @@ def home_index(index_cols, big, entries, coming_next):
     note = (coming_next or "").strip()
     if note:
         out += ('<div class="hi-next"><p>COMING NEXT<br>' + html.escape(note).replace("\n", "<br>") + "</p></div>\n")
-    out += '<div class="hi-hover" aria-hidden="true"><img alt=""></div>\n'
+    out += ('<div class="hi-hover" aria-hidden="true"><div class="hi-frame"><img alt="">'
+            '<button class="hi-prev" aria-label="Previous photo"></button>'
+            '<button class="hi-next" aria-label="Next photo"></button>'
+            '<button class="hi-close" aria-label="Close">×</button>'
+            '<p class="hi-info"><span class="hi-title"></span><span class="hi-count"></span></p>'
+            '</div></div>\n')
     return out
 
 

@@ -267,13 +267,32 @@ html { background: #fefefe; }
 /* foto ao passar o mouse: fixa, centralizada, atrás do texto */
 .hi-hover { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .hi-hover.on { opacity: 1; }
-.hi-hover img { width: 90vw; height: 90vh; max-width: none; object-fit: contain; }
+.hi-frame { position: relative; line-height: 0; }
+.hi-hover img { display: block; width: auto; height: auto; max-width: 90vw; max-height: 90vh; }
+.hi-prev, .hi-next, .hi-close, .hi-info { display: none; }
+/* aberto (depois do clique): a foto passa para a frente, como slideshow */
+.hi-hover.open { z-index: 3500; opacity: 1; pointer-events: none; }
+.hi-hover.open .hi-frame { pointer-events: auto; }
+.hi-hover.open img { max-height: calc(100vh - 110px); }
+.hi-hover.open .hi-prev, .hi-hover.open .hi-next { display: block; position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; }
+.hi-hover.open .hi-prev { left: 0; cursor: w-resize; }
+.hi-hover.open .hi-next { right: 0; cursor: e-resize; }
+.hi-hover.single .hi-prev, .hi-hover.single .hi-next { cursor: default; }
+.hi-hover.open .hi-close {
+  display: block; position: absolute; top: -34px; right: 0; padding: 0 0 0 1rem; border: 0; background: none; cursor: pointer;
+  font: 400 26px/1 var(--sans); color: var(--ink);
+}
+.hi-hover.open .hi-info {
+  display: flex; justify-content: space-between; gap: 2rem; position: absolute; left: 0; right: 0; top: 100%;
+  margin: 8px 0 0; font: 400 11.3px/1.2 var(--mono); letter-spacing: .02em; color: var(--ink);
+}
+.hi-close:hover { opacity: .55; }
 @media (max-width: 700px) {
   .hi-index { grid-template-columns: 1fr; gap: 28px; padding-top: 48px; }
   .hi-big, .hi-next { grid-template-columns: 1fr; }
   .hi-big { gap: 0; }
 }
-@media (hover: none) { .hi-hover { display: none; } }
+@media (hover: none) { .hi-hover { display: none; } .hi-hover.open { display: grid; background: rgba(254, 254, 254, .96); } }
 @media (prefers-reduced-motion: reduce) { .hi-hover { transition: none; } }
 
 /* ---------- cabeçalho fixo no topo ao rolar */
