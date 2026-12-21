@@ -173,3 +173,34 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
       .then(function () { btn.disabled = false; });
   });
 })();
+
+// Filtros da home por tag (All / Personal / Assignments). O filtro fica no endereço (#personal).
+(function () {
+  var bar = document.querySelector('.filters');
+  if (!bar) return;
+  var links = bar.querySelectorAll('a'), items = document.querySelectorAll('.g-thumbs .t-i');
+  function apply() {
+    var tag = decodeURIComponent(location.hash.slice(1));
+    var known = Array.prototype.some.call(links, function (a) { return a.dataset.filter === tag; });
+    if (!known) tag = '';
+    links.forEach(function (a) { a.classList.toggle('on', a.dataset.filter === tag); });
+    items.forEach(function (it) {
+      var show = !tag || (' ' + it.dataset.tags + ' ').indexOf(' ' + tag + ' ') >= 0;
+      it.classList.toggle('t-hidden', !show);
+    });
+    // esconde grades que ficaram vazias
+    document.querySelectorAll('.g-thumbs').forEach(function (g) {
+      g.classList.toggle('t-hidden', !g.querySelector('.t-i:not(.t-hidden)'));
+    });
+  }
+  bar.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    if (!a) return;
+    e.preventDefault();
+    var tag = a.dataset.filter;
+    history.replaceState(null, '', tag ? '#' + tag : location.pathname + location.search);
+    apply();
+  });
+  window.addEventListener('hashchange', apply);
+  apply();
+})();

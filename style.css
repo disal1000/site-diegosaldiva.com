@@ -114,7 +114,9 @@ img[data-zoom] { cursor: zoom-in; }
 @media (max-width: 900px) { .g-thumbs { grid-template-columns: repeat(4, 1fr); } }
 @media (max-width: 700px) {
   .g-thumbs { grid-template-columns: repeat(var(--mcols), 1fr); gap: 3rem 2rem; }
-  .t-title { position: static; opacity: 1; padding: .8rem 0 0; font-size: 1.4rem; }
+  .t-img { overflow: visible; }
+  .t-i { padding-bottom: 5.5rem; }  /* espaço para o título embaixo da foto */
+  .t-title { inset: 100% 0 auto 0; align-items: flex-start; opacity: 1; padding: .8rem 0 0; font-size: 1.4rem; }
   .t-pic::after { display: none; }
 }
 
@@ -217,3 +219,11 @@ img[data-zoom] { cursor: zoom-in; }
 .cf-status.ok { color: #1a7f37; }
 .cf-status.err { color: #b42318; }
 @media (max-width: 700px) { .contact-form input, .contact-form textarea { font-size: 16px; } }
+
+/* ---------- filtros da home (All / Personal / Assignments) */
+.filters { display: flex; gap: 2.4rem; margin: 6rem 0 -1rem; font-family: var(--sans); font-size: 1.6rem; }
+.filters a { color: var(--ink-3); text-decoration: none; padding-bottom: .2rem; border-bottom: 1px solid transparent; transition: color .2s; }
+.filters a:hover { color: var(--ink); text-decoration: none; }
+.filters a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.t-hidden { display: none !important; }
+@media (max-width: 700px) { .filters { justify-content: center; margin-top: 3rem; font-size: 1.8rem; } }

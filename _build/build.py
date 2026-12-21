@@ -21,6 +21,7 @@ SITE_TITLE = "Diego Saldiva - Photography"
 INSTAGRAM = "https://www.instagram.com/diego_saldiva/"
 MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
+TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
 REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas"}
 STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts"]
 
@@ -230,7 +231,8 @@ def thumb_grid(entries, cols=7, mcols=2):
         t = page.get("thumbnail") or first_photo(page)
         if not t or not ok(t):
             continue
-        cells.append(f'<a class="t-i" href="/{slug}/">'
+        tags = " ".join(str(t) for t in (page.get("tags") or []))
+        cells.append(f'<a class="t-i" href="/{slug}/" data-tags="{html.escape(tags)}">'
                      f'<span class="t-img"><span class="t-pic">{img_tag(t, zoom=False, thumb=True, alt=page.get("title", ""))}'
                      f'<span class="t-title">{html.escape(page.get("title", ""))}</span></span></span></a>')
     return f'<div class="g-thumbs" style="--cols:{cols};--mcols:{mcols}">{"".join(cells)}</div>'
@@ -409,7 +411,14 @@ def main():
                 print(f"  aviso: projeto não encontrado na home: {ref}")
         return out
 
-    home_body = "<br>\n<br>\n"
+    used_tags = {str(t) for p in pages.values() for t in (p.get("tags") or [])}
+    filters = [(k, label) for k, label in TAGS if k in used_tags]
+    if filters:
+        links = '<a href="#" data-filter="" class="on">All</a>' + "".join(
+            f'<a href="#{k}" data-filter="{k}">{html.escape(label)}</a>' for k, label in filters)
+        home_body = f'<nav class="filters" aria-label="Filter projects">{links}</nav>\n'
+    else:
+        home_body = "<br>\n<br>\n"
     for sec in home.get("sections") or []:
         if sec.get("show_on_home", True):
             home_body += thumb_grid(entries(sec), cols=sec.get("columns") or 7) + "\n"

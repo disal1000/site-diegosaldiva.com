@@ -63,6 +63,15 @@ content:
       - name: thumbnail
         label: Miniatura (foto que aparece na home)
         type: image
+      - name: tags
+        label: Tags (filtros da home)
+        description: Marque em quais filtros da home este projeto aparece. Pode marcar os dois ou nenhum (aí ele só aparece em "All").
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: personal, label: "Personal" }
+            - { value: assignments, label: "Assignments" }
       - name: galleries
         label: Galerias de fotos
         description: >-
