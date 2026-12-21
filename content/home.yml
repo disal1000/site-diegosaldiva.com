@@ -34,6 +34,44 @@ sections:
     show_on_home: true
     projects:
       - content/pages/smash.yml
+  - title: Video
+    slug: video
+    style: index
+    show_on_home: true
+    projects: []
+    links:
+      - title: The Big Ensemble
+        url: /video-1/#v-1
+        image: /img/Header_The-Big-Ensemble-FHD.jpg
+      - title: Electro Symphony
+        url: /video-1/#v-2
+        image: /img/Screenshot-2021-07-05-181123.jpg
+      - title: Il Postiglione
+        url: /video-1/#v-3
+        image: /img/Laura-Schmid---Il-Postiglione.png
+      - title: durst&frucht
+        url: /video-1/#v-4
+        image: /img/Screen-Shot-2017-11-03-at-10.57.21.png
+      - title: Pierrot Lunaire
+        url: /video-1/#v-5
+        image: /img/Screen-Shot-2019-06-28-at-16.16.57.png
+      - title: Carmen Fantasy
+        url: /video-1/#v-6
+        image: /img/Screen-Shot-2019-06-28-at-16.23.07.png
+      - title: Howells Requiem
+        url: /video-1/#v-7
+        image: /img/Joel-Choir-Zhdk---30.jpg
+      - title: Adoramus te
+        url: /video-1/#v-8
+      - title: Punk in the Cathedral
+        url: /video-1/#v-9
+        image: /img/Screen-Shot-2019-07-22-at-16.57.51.png
+      - title: Following in the Footsteps of Count Harrach
+        url: /video-1/#v-10
+        image: /img/Screen-Shot-2019-08-09-at-16.44.44.png
+      - title: Una Follia di Napoli
+        url: /video-1/#v-11
+        image: /img/Screen-Shot-2019-08-09-at-16.52.04.png
   - title: Some Portraits
     slug: portraits
     style: big
@@ -57,10 +95,4 @@ sections:
     show_on_home: false
     projects:
       - content/pages/publications.yml
-  - title: Video
-    slug: video
-    style: index
-    show_on_home: false
-    projects:
-      - content/pages/video-1.yml
 coming_next: ''

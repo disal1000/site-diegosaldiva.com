@@ -53,6 +53,16 @@ content:
               multiple: true
               label: "{fields.title}"
               search: title
+          - name: links
+            label: Links soltos (opcional)
+            description: Itens que não são páginas do site, como cada vídeo da página Video ou um link externo. Aparecem depois dos projetos, na mesma coluna.
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{fields.title}" }
+            fields:
+              - { name: title, label: Título, type: string, required: true }
+              - { name: url, label: "Endereço (ex.: /video-1/#v-3 ou https://...)", type: string }
+              - { name: image, label: Foto ao passar o mouse, type: image }
       - name: coming_next
         label: Coming next (rodapé da home)
         description: "Texto curto que aparece no rodapé da home como COMING NEXT (ex.: a próxima exposição). Deixe vazio para não mostrar."

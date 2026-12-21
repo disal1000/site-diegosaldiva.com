@@ -22,7 +22,7 @@ INSTAGRAM = "https://www.instagram.com/diego_saldiva/"
 MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
 TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
-REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas"}
+REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1"}
 STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts"]
 
 
@@ -334,12 +334,25 @@ def hover_link(slug, page, cls="", big=False):
     return f'<li><a href="/{slug}/"{data}{cls}>{title}</a></li>'
 
 
+def link_item(link):
+    """Link solto numa coluna da home (título, imagem do mouse e endereço), ex.: cada vídeo."""
+    url = (link.get("url") or "").strip()
+    title = html.escape(link.get("title") or url)
+    if not url:
+        return f"<li>{title}</li>"
+    img = link.get("image")
+    data = f' data-img="{img}"' if img and img_file(img) else ""
+    ext = ' target="_blank" rel="noopener"' if url.startswith("http") else ""
+    return f'<li><a href="{html.escape(url)}"{data}{ext}>{title}</a></li>'
+
+
 def home_index(index_cols, big, entries, coming_next):
     out = ""
     if index_cols:
         cols = "".join(
             f'<div><small>{html.escape(sec.get("title", ""))}</small><ul>'
-            + "".join(hover_link(slug, page) for slug, page in entries(sec)) + "</ul></div>"
+            + "".join(hover_link(slug, page) for slug, page in entries(sec))
+            + "".join(link_item(l) for l in sec.get("links") or []) + "</ul></div>"
             for sec in index_cols)
         out += f'<section class="hi-index" style="--n:{len(index_cols)}">{cols}</section>\n'
     for sec in big:

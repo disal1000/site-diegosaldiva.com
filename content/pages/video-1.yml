@@ -1,7 +1,7 @@
 title: Video
 thumbnail: /img/horizontal.svg
 content: |
-  <columns><column><h1>Video</h1><br></column><column>Motion pictures I had the opportunity to produce / co-produce.
+  <span id="v-1" class="anchor"></span><columns><column><h1>Video</h1><br></column><column>Motion pictures I had the opportunity to produce / co-produce.
   </column></columns><div><div style="text-align: right"></div></div>
   <div><div><br>
   </div></div><div><columns><column><div><div><div style="text-align: right;"><span style="color: rgba(0, 0, 0, 0.85);">THE BIG ENSEMBLE<br>
@@ -12,7 +12,7 @@ content: |
   </column><column>
 
   <div><div><u></u></div></div></column></columns><br>
-  </div><hr />
+  </div><hr /><span id="v-2" class="anchor"></span>
 
   <columns><column>
 
@@ -25,7 +25,7 @@ content: |
 
   <div><div><u><a href="https://www.facebook.com/watch/live/?ref=watch_permalink&v=1558570931207739" target="_blank">watch</a> on Facebook</u></div><div></div></div>
 
-  </column></columns><hr />
+  </column></columns><hr /><span id="v-3" class="anchor"></span>
 
   <columns><column>
 
@@ -38,7 +38,7 @@ content: |
 
   <div><div><u><a href="https://www.youtube.com/watch?v=HSjqH0He5ho" target="_blank">watch</a> on YouTube</u></div><div></div></div>
 
-  </column></columns><hr />
+  </column></columns><hr /><span id="v-4" class="anchor"></span>
 
   <columns><column>
 
@@ -53,7 +53,7 @@ content: |
 
   </column></columns>
 
-  <hr />
+  <hr /><span id="v-5" class="anchor"></span>
 
   <columns><column>
 
@@ -77,7 +77,7 @@ content: |
 
   </div></div>
 
-  </column></columns><hr />
+  </column></columns><hr /><span id="v-6" class="anchor"></span>
 
   <columns><column>
 
@@ -92,7 +92,7 @@ content: |
 
   <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="inside-range" frameborder="0" height="315" src="https://www.youtube.com/embed/isyjtWiFJ8k" style="width: 379.812px; height: 213.644px;" width="560"></iframe>
 
-  </column></columns><hr />
+  </column></columns><hr /><span id="v-7" class="anchor"></span>
 
   <columns><column>
 
@@ -105,7 +105,7 @@ content: |
   <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="inside-range" frameborder="0" height="315" src="https://www.youtube.com/embed/e3FTazvjfTE?controls=0" style="width: 379.812px; height: 213.644px;" width="560"></iframe>
 
   </column></columns><br>
-  <hr />
+  <hr /><span id="v-8" class="anchor"></span>
 
   <columns><column>
 
@@ -123,7 +123,7 @@ content: |
   <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="inside-range" frameborder="0" height="315" src="https://www.youtube.com/embed/y8Ap_XZMpU8" style="width: 379.812px; height: 213.644px;" width="560"></iframe>
 
   </column></columns>
-  <hr />
+  <hr /><span id="v-9" class="anchor"></span>
 
   <columns><column>
 
@@ -139,7 +139,7 @@ content: |
   <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="inside-range" frameborder="0" height="315" src="https://www.youtube.com/embed/sOpzYNsxXac" style="width: 379.812px; height: 213.644px;" width="560"></iframe>
 
   </column></columns>
-  <hr /><columns><column>
+  <hr /><span id="v-10" class="anchor"></span><columns><column>
 
   <div style="text-align: right"><small>Following in the Footsteps of Count Harrach<br>
   Maurice Steger<br>
@@ -152,7 +152,7 @@ content: |
   <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="inside-range" frameborder="0" height="315" src="https://www.youtube.com/embed/i445ZOIEMGU?controls=0" style="width: 379.812px; height: 213.644px;" width="560"></iframe>
 
   </column></columns>
-  <hr /><columns><column>
+  <hr /><span id="v-11" class="anchor"></span><columns><column>
 
   <div style="text-align: right"><small>Una Follia di Napoli<br>
 
