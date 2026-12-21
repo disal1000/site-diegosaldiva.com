@@ -227,3 +227,6 @@ img[data-zoom] { cursor: zoom-in; }
 .filters a.on { color: var(--ink); border-bottom-color: var(--ink); }
 .t-hidden { display: none !important; }
 @media (max-width: 700px) { .filters { justify-content: center; margin-top: 3rem; font-size: 1.8rem; } }
+
+/* ---------- cabeçalho fixo no topo ao rolar */
+.site-header { position: sticky; top: 0; z-index: 3000; background: #fefefe; padding-bottom: 2rem; }
