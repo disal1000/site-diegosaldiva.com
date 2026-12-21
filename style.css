@@ -268,12 +268,13 @@ html { background: #fefefe; }
 .hi-hover { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; opacity: 0; transition: opacity .15s; }
 .hi-hover.on { opacity: 1; }
 .hi-frame { position: relative; line-height: 0; }
-.hi-hover img { display: block; width: auto; height: auto; max-width: 90vw; max-height: 90vh; }
+.hi-hover img { display: block; width: auto; height: auto; max-width: 64vw; max-height: 68vh; }  /* foto do mouse, um pouco menor */
 .hi-prev, .hi-next, .hi-close, .hi-info { display: none; }
 /* aberto (depois do clique): a foto passa para a frente, como slideshow */
 .hi-hover.open { z-index: 3500; opacity: 1; pointer-events: none; }
 .hi-hover.open .hi-frame { pointer-events: auto; }
-.hi-hover.open img { max-height: calc(100vh - 110px); }
+.hi-hover.open img { max-width: 90vw; max-height: calc(100vh - 140px); }  /* no clique: tamanho grande */
+.hi-hover.open .hi-frame { padding: 16px; background: #fff; }  /* borda branca em volta da foto aberta */
 .hi-hover.open .hi-prev, .hi-hover.open .hi-next { display: block; position: absolute; top: 0; bottom: 0; width: 50%; padding: 0; border: 0; background: none; }
 .hi-hover.open .hi-prev { left: 0; cursor: w-resize; }
 .hi-hover.open .hi-next { right: 0; cursor: e-resize; }
