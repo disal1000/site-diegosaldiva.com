@@ -253,7 +253,7 @@ html { background: #fefefe; }
 .hi-index ul { margin-top: 2px; }
 .hi-index li { line-height: 16px; padding-right: 20px; }
 .home-index main a:hover, .home-index main a:focus-visible { text-decoration: none; opacity: .55; }
-.hi-rule { border: 0; border-top: 1px solid rgba(0, 0, 0, .4); margin: 64px 0 0; height: 0; background: none; }
+.hi-rule { border: 0; border-top: 1px solid rgba(0, 0, 0, .4); margin: 24px 0 0; height: 0; background: none; }
 .hi-sub { text-align: center; margin: 17px 0 0; font-size: 13.4px; font-weight: 500; }
 .hi-big { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; padding-top: 22px; text-align: center; }
 .hi-big li { font: 400 clamp(26px, 4vw, 42px)/1.1 var(--sans); letter-spacing: -.005em; }
