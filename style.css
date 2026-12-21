@@ -98,13 +98,15 @@ img[data-zoom] { cursor: zoom-in; }
 }
 .t-i { display: flex; flex-direction: column; align-items: center; }
 .t-img { display: flex; align-items: center; justify-content: center; aspect-ratio: 3 / 4; width: 85%; }
-.t-pic { position: relative; display: block; max-height: 100%; }
-.t-img img { max-height: 100%; width: auto; object-fit: contain; }
+/* todas as miniaturas no mesmo formato (3:4); fotos de outro formato são cortadas ao centro */
+.t-img { min-height: 0; overflow: hidden; }
+.t-pic { position: relative; display: block; width: 100%; height: 100%; }
+.t-img img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: center; }
 /* o título aparece sobre a foto ao passar o mouse */
-.t-pic::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .78); opacity: 0; transition: opacity .25s; }
+.t-pic::after { content: ""; position: absolute; inset: 0; background: rgba(255, 255, 255, .9); opacity: 0; transition: opacity .25s; }
 .t-title {
   position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center;
-  padding: 1rem; font-size: 1.5rem; font-weight: 600; line-height: 1.2; text-align: center; color: var(--ink);
+  padding: 1rem; font-size: 1.5rem; line-height: 1.2; text-align: center; color: var(--ink);
   opacity: 0; transition: opacity .25s;
 }
 .t-i:hover .t-pic::after, .t-i:focus-visible .t-pic::after,
