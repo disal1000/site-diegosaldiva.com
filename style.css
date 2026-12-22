@@ -301,3 +301,7 @@ html { background: #fefefe; }
 
 /* âncoras (ex.: cada vídeo) não ficam escondidas atrás do cabeçalho fixo */
 .anchor { display: block; position: relative; top: -70px; visibility: hidden; }
+
+/* About: poema em serifada; texto sob a foto e títulos das listas (Exhibitions, Awards…) em Switzer */
+.page-content h2.serif { font-family: var(--serif); }
+.page-content .sans, .page-content .title { font-family: var(--sans); }

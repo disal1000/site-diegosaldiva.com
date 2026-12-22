@@ -375,7 +375,7 @@ def home_index(index_cols, big, entries, coming_next):
 
 
 HEADER = f"""<header class="site-header">
-  <a class="h-info" href="/about/">Information</a>
+  <a class="h-info" href="/about/">About</a>
   <a class="brand" href="/">Diego Saldiva</a>
   <nav><a href="/contact/">Contact</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
 </header>"""
