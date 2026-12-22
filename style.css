@@ -239,7 +239,8 @@ img[data-zoom] { cursor: zoom-in; }
 .page-tabula-musica figcaption::first-line { font-weight: 600; }
 
 /* Tabula Musica: fotos menores (4 colunas), mais espaço entre elas e até a legenda */
-.page-tabula-musica .g-columns { --cols: 4 !important; column-gap: 4.5rem; }
+/* em grade: a ordem segue a lista do painel, da esquerda para a direita */
+.page-tabula-musica .g-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 4.5rem; align-items: start; }
 .page-tabula-musica .c-i { margin-bottom: 5rem; }
 .page-tabula-musica .c-i figcaption { margin-top: 1.6rem; }
-@media (max-width: 700px) { .page-tabula-musica .g-columns { columns: 2; column-gap: 2rem; } .page-tabula-musica .c-i { margin-bottom: 3rem; } }
+@media (max-width: 700px) { .page-tabula-musica .g-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } .page-tabula-musica .c-i { margin-bottom: 3rem; } }
