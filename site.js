@@ -204,3 +204,16 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
   window.addEventListener('hashchange', apply);
   apply();
 })();
+
+// Fotos surgem subindo suavemente ao entrar na tela (como a "scroll animation" do Cargo)
+(function () {
+  if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var figs = document.querySelectorAll("main .ff-i, main .mi, main .j-i, main .c-i, main .gr-i");
+  if (!figs.length) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+  figs.forEach(function (f) { f.classList.add("reveal"); io.observe(f); });
+})();
