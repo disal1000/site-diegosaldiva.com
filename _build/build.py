@@ -396,7 +396,7 @@ def main():
         thumb = page.get("thumbnail") or first_photo(page)
         write(f"{slug}/index.html", page_html(page.get("title", slug), body,
                                              desc=page.get("description") or text_of(page.get("content")),
-                                             cls="narrow" if page.get("narrow") else "",
+                                             cls=("narrow " if page.get("narrow") else "") + f"page-{slug}",
                                              og_img=thumb if thumb and thumb.startswith("/") else None,
                                              body_attrs="" if page.get("collapse_text", True) else " data-no-collapse"))
         urls.append(f"/{slug}/")
