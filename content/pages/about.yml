@@ -14,8 +14,7 @@ content: |
 
   </column><column>
 
-  <div><div><div><div style="text-align: center;"><h2 style="color: rgba(21, 21, 21, 0.85);"><photo src="/img/atelier9.jpg" width="25.6%" zoom></photo></h2><br><span class="sans" style="color: rgba(21, 21, 21, 0.85);"><br>A photographer living and working between <br>São Paulo, Brazil [&#x3C;ø&#x3E;] <br>and Bern, Switzerland [+]<br>
-  Call me here +41 (0) 78  696 94 24<br>or <a href="mailto:mail@diegosaldiva.com">mail@diegosaldiva.com</a></span></div></div></div></div>
+  <div><div><div><div style="text-align: center;"><h2 style="color: rgba(21, 21, 21, 0.85);"><photo src="/img/atelier9.jpg" width="25.6%" zoom></photo></h2><br><span class="sans"><a href="/contact/">Contact →</a></span></div></div></div></div>
 
   <br>
   </column></columns>
