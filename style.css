@@ -302,6 +302,9 @@ html { background: #fefefe; }
 /* âncoras (ex.: cada vídeo) não ficam escondidas atrás do cabeçalho fixo */
 .anchor { display: block; position: relative; top: -70px; visibility: hidden; }
 
-/* About: poema em serifada; texto sob a foto e títulos das listas (Exhibitions, Awards…) em Switzer */
-.page-content h2.serif { font-family: var(--serif); }
-.page-content .sans, .page-content .title { font-family: var(--sans); }
+/* About: listas (texto corrido) em Switzer; títulos (Exhibitions, Awards…) e poema em Gambetta;
+   texto sob a foto em Switzer, alinhado à esquerda */
+.page-about .page-content { font-family: var(--sans); }
+.page-about .page-content .title, .page-content h2.serif { font-family: var(--serif); }
+.page-content .sans { font-family: var(--sans); }
+.page-about .page-content .sans { display: block; text-align: left; }
