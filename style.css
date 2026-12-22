@@ -323,3 +323,9 @@ html { background: #fefefe; }
 
 /* Tabula Musica: só o nome (primeira linha da legenda) em negrito */
 .page-tabula-musica figcaption::first-line { font-weight: 600; }
+
+/* Tabula Musica: fotos menores (4 colunas), mais espaço entre elas e até a legenda */
+.page-tabula-musica .g-columns { --cols: 4 !important; column-gap: 4.5rem; }
+.page-tabula-musica .c-i { margin-bottom: 5rem; }
+.page-tabula-musica .c-i figcaption { margin-top: 1.6rem; }
+@media (max-width: 700px) { .page-tabula-musica .g-columns { columns: 2; column-gap: 2rem; } .page-tabula-musica .c-i { margin-bottom: 3rem; } }
