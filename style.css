@@ -313,3 +313,6 @@ html { background: #fefefe; }
 .page-about .page-content .cols > .col + .col .mi,
 .page-about .page-content .cols > .col + .col .mi img { margin-left: 0; margin-right: auto; }
 @media (max-width: 700px) { .page-about .page-content .cols > .col + .col { padding-left: 0; } }
+/* About: títulos das listas menores, em itálico, sem negrito */
+.page-about .page-content .title { font-size: 1.7rem; font-style: italic; font-weight: 400; }
+.page-about .page-content .title b { font-weight: 400; }
