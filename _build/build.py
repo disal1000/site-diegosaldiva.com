@@ -231,11 +231,19 @@ def thumb_grid(entries, cols=7, mcols=2):
         t = page.get("thumbnail") or first_photo(page)
         if not t or not ok(t):
             continue
-        tags = " ".join(str(t) for t in (page.get("tags") or []))
-        cells.append(f'<a class="t-i" href="/{slug}/" data-tags="{html.escape(tags)}">'
-                     f'<span class="t-img"><span class="t-pic">{img_tag(t, zoom=False, thumb=True, alt=page.get("title", ""))}'
-                     f'<span class="t-title">{html.escape(page.get("title", ""))}</span></span></span></a>')
+        cells.append(thumb_tile(f"/{slug}/", t, page.get("title", ""), page.get("tags") or []))
+    return thumb_wrap(cells, cols, mcols)
+
+
+def thumb_wrap(cells, cols=7, mcols=2):
     return f'<div class="g-thumbs" style="--cols:{cols};--mcols:{mcols}">{"".join(cells)}</div>'
+
+
+def thumb_tile(href, photo, title, tags=()):
+    tags = html.escape(" ".join(str(t) for t in tags))
+    return (f'<a class="t-i" href="{html.escape(href)}" data-tags="{tags}">'
+            f'<span class="t-img"><span class="t-pic">{img_tag(photo, zoom=False, thumb=True, alt=title)}'
+            f'<span class="t-title">{html.escape(title)}</span></span></span></a>')
 
 
 def first_photo(page):
@@ -346,8 +354,47 @@ def link_item(link):
     return f'<li><a href="{html.escape(url)}"{data}{ext}>{title}</a></li>'
 
 
+def section_cover(sec, photos):
+    """Capa da seção no celular: a escolhida no painel ou a primeira foto que existir."""
+    return next((p for p in [sec.get("cover")] + photos if p and img_file(p)), None)
+
+
+def mobile_home(index_cols, big, entries):
+    """Home no celular: miniaturas com filtros. As colunas com vários projetos viram grades (e filtros);
+    listas grandes e colunas só de links (Video) viram uma miniatura que leva à página da seção."""
+    grids, filters, rest = [], [], []
+    for sec in index_cols:
+        items, links = entries(sec), sec.get("links") or []
+        title = sec.get("title", "")
+        key = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")
+        cells = []
+        for slug, page in items:
+            t = page.get("thumbnail") or first_photo(page)
+            if t and ok(t):
+                cells.append(thumb_tile(f"/{slug}/", t, page.get("title", ""), [key]))
+        cover = section_cover(sec, [l.get("image") for l in links])
+        if links and cover:
+            href = f"/{sec['slug']}/" if sec.get("slug") else links[0].get("url", "/")
+            cells.append(thumb_tile(href, cover, title, [key]))
+        if len(items) > 1:
+            grids.append(thumb_wrap(cells))
+            filters.append((key, title))
+        else:
+            rest += cells
+    for sec in big:
+        cover = section_cover(sec, [p.get("hover_image") or p.get("thumbnail") for _, p in entries(sec)])
+        if cover and sec.get("slug"):
+            rest.append(thumb_tile(f"/{sec['slug']}/", cover, sec.get("title", "")))
+    if rest:
+        grids.append(thumb_wrap(rest))
+    links = '<a href="#" data-filter="" class="on">All</a>' + "".join(
+        f'<a href="#{k}" data-filter="{k}">{html.escape(t)}</a>' for k, t in filters)
+    nav = f'<nav class="filters" aria-label="Filter projects">{links}</nav>' if filters else ""
+    return f'<div class="m-home">{nav}{"".join(grids)}</div>\n'
+
+
 def home_index(index_cols, big, entries, coming_next):
-    out = ""
+    out = mobile_home(index_cols, big, entries)
     if index_cols:
         cols = "".join(
             f'<div><small>{html.escape(sec.get("title", ""))}</small><ul>'

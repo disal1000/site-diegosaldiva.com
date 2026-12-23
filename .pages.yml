@@ -53,6 +53,10 @@ content:
               multiple: true
               label: "{fields.title}"
               search: title
+          - name: cover
+            label: Capa no celular (opcional)
+            description: Só para listas grandes e colunas de links (como Video), que no celular viram uma única miniatura.
+            type: image
           - name: links
             label: Links soltos (opcional)
             description: Itens que não são páginas do site, como cada vídeo da página Video ou um link externo. Aparecem depois dos projetos, na mesma coluna.
