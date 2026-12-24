@@ -222,9 +222,9 @@ img[data-zoom] { cursor: zoom-in; }
 
 /* ---------- filtros da home (All / Personal / Assignments) */
 .filters { display: flex; gap: 2.4rem; margin: 6rem 0 -1rem; font-family: var(--sans); font-size: 1.6rem; }
-.filters a { color: var(--ink-3); text-decoration: none; padding-bottom: .2rem; border-bottom: 1px solid transparent; transition: color .2s; }
+.filters a { color: var(--ink-3); text-decoration: none; padding-top: .4rem; border-top: 1px solid transparent; transition: color .2s; }
 .filters a:hover { color: var(--ink); text-decoration: none; }
-.filters a.on { color: var(--ink); border-bottom-color: var(--ink); }
+.filters a.on { color: var(--ink); border-top-color: var(--ink); }
 .t-hidden { display: none !important; }
 @media (max-width: 700px) { .filters { justify-content: center; margin-top: 3rem; font-size: 1.8rem; } }
 
