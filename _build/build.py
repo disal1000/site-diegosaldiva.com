@@ -560,7 +560,7 @@ def main():
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
     write("index.html", page_html("", home_body, cls="home home-index"))
-    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, entries), cls="page-scroll"))
+    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, entries), cls="page-scroll", body_attrs=" data-no-collapse"))
 
     for old, new in REDIRECTS.items():
         if new in pages:
