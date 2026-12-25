@@ -1,0 +1,29 @@
+/* Página de teste /scroll/: uma foto por vez no centro, a lista acompanha a rolagem */
+html:has(.page-scroll) { scroll-snap-type: y mandatory; }
+.page-scroll .page-content { padding: 0; }
+.page-scroll .site-footer { display: none; }
+.page-scroll .site-header { position: fixed; left: 0; right: 0; }
+.sc-step { height: 60vh; scroll-snap-align: start; }
+.sc-step.last { height: 100vh; }
+.sc-stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+.sc-photo { position: absolute; left: 50%; top: 45vh; will-change: transform, opacity; }
+.sc-photo img { display: block; width: auto; height: auto; max-width: 50vw; max-height: 56vh; }
+.sc-photo.on { pointer-events: auto; }
+/* "difference": o texto fica escuro sobre o papel e claro sobre as fotos escuras */
+.sc-list, .sc-now { color: #fff; mix-blend-mode: difference; font-family: var(--sans); }
+.sc-list { position: absolute; left: 0; right: 0; top: 45vh; margin: 0; padding: 0; list-style: none; font-size: 13.4px; font-weight: 500; line-height: 24px; will-change: transform; }
+.sc-list a { display: grid; grid-template-columns: 1.6rem 4.5rem 1fr 14rem 9rem; padding: 0 2rem; pointer-events: auto; }
+.sc-list a::before { content: ""; align-self: center; border: 3.5px solid transparent; border-left: 5px solid #fff; border-right: 0; width: 0; opacity: 0; }
+.sc-list a.on::before { opacity: 1; }
+.page-scroll main .sc-list a:hover { text-decoration: none; opacity: 1 !important; }
+.sc-list span:last-child { text-align: right; }
+.sc-now { position: absolute; left: 10vw; right: 10vw; top: 75vh; text-align: center; }
+.sc-now h1 { margin: 0; font: 400 clamp(26px, 3vw, 46px)/1.1 var(--serif); color: inherit; text-wrap: balance; }
+.page-scroll .page-content .sc-now h1 { font-family: var(--serif); }
+.sc-now p { margin: .5rem 0 0; font-size: 13.4px; font-weight: 500; }
+.sc-now.swap { opacity: 0; } .sc-now { transition: opacity .18s; }
+@media (max-width: 700px) {
+  .sc-list { display: none; }
+  .sc-photo img { max-width: 82vw; max-height: 50vh; }
+  .sc-now { left: 6vw; right: 6vw; top: 73vh; }
+}

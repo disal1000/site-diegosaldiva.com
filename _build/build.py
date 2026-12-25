@@ -23,7 +23,7 @@ MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
 TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
 REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1"}
-STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts"]
+STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js"]
 
 
 def load(path):
@@ -393,6 +393,28 @@ def mobile_home(index_cols, big, entries):
     return f'<div class="m-home">{nav}{"".join(grids)}</div>\n'
 
 
+def scroll_page(index_cols, entries):
+    """Teste /scroll/: uma foto grande por vez; a lista de projetos acompanha a rolagem."""
+    photos, rows = [], []
+    for sec in index_cols:
+        cat = sec.get("title", "")
+        for slug, page in entries(sec):
+            img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
+            if not (img and img_file(img)):
+                continue
+            w, h = dims(img)
+            title, count = html.escape(page.get("title", slug)), len(set(all_photos(page)))
+            photos.append(f'<a class="sc-photo" href="/{slug}/" aria-hidden="true"><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
+            rows.append(f'<li><a href="/{slug}/" data-title="{title}" data-cat="{html.escape(cat)}">'
+                        f'<span>{len(rows) + 1:02d}</span><span>{title}</span><span>{html.escape(cat)}</span>'
+                        f'<span>{count} photo{"" if count == 1 else "s"}</span></a></li>')
+    return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
+            + '<div class="sc-step"></div>' * (len(rows) - 1) + '<div class="sc-step last"></div>'
+            + f'<div class="sc-stage">{"".join(photos)}<ul class="sc-list">{"".join(rows)}</ul>'
+              '<div class="sc-now" aria-live="polite"><h1></h1><p></p></div></div>'
+            + f'<script src="/scroll.js?v={asset_version("scroll.js")}" defer></script>')
+
+
 def home_index(index_cols, big, entries, coming_next):
     out = mobile_home(index_cols, big, entries)
     if index_cols:
@@ -538,6 +560,7 @@ def main():
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
     write("index.html", page_html("", home_body, cls="home home-index"))
+    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, entries), cls="page-scroll"))
 
     for old, new in REDIRECTS.items():
         if new in pages:
