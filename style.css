@@ -246,3 +246,6 @@ img[data-zoom] { cursor: zoom-in; }
 .page-tabula-musica .c-i { margin-bottom: 5rem; }
 .page-tabula-musica .c-i figcaption { margin-top: 1.6rem; }
 @media (max-width: 700px) { .page-tabula-musica .g-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } .page-tabula-musica .c-i { margin-bottom: 3rem; } }
+
+/* trechos em Switzer dentro do texto (ex.: link Contact no About) */
+.page-content .sans { font-family: var(--sans); }
