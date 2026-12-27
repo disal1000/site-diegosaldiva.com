@@ -2,7 +2,7 @@ title: About
 collapse_text: false
 thumbnail: /img/atelier9.jpg
 content: |
-  <columns><column><h2 style="color: rgba(21, 21, 21, 0.85);">Most people were jumping outside.<br>
+  <columns><column><h2 class="serif" style="color: rgba(21, 21, 21, 0.85);">Most people were jumping outside.<br>
   It was Sunday, and it was Carnaval. <br>
   Some were drunk, some were sleeping.<br>
   Some did not care and drove somewhere else. <br>
@@ -20,7 +20,6 @@ content: |
   </column></columns>
 
   <div><div><div><div><span style="color: rgba(21, 21, 21, 0.85);"><span class="title"><b>Exhibitions<br>
-  <br>
   </b></span>2026 Pool Collective Screening - Pyxis, Lausanne (CH) <br>
   2026 ENTRE CHIEN ET LOUP  - Galerie BAART, Geneva (CH)<br>
   2025 Ce qui nous regarde encore - Galerie POLOMARCO, Geneva (CH)<br>
@@ -38,7 +37,6 @@ content: |
   <br>
   <br>
   </span><span style="color: rgba(21, 21, 21, 0.85);"></span><div><div><div><div><span style="color: rgba(21, 21, 21, 0.85);"><div><div><div><div><b><span class="title">What They Say<br>
-  <br>
   </span></b><a href="https://www.lemonde.fr/en/m-le-mag/article/2022/05/04/street-beefs-an-american-fight-club-where-you-can-settle-your-scores_5982412_117.html">Le Monde</a><br>
   <a href="https://www.itsnicethat.com/articles/diego-saldiva-photography-090522" target="_blank">It’s Nice That</a><br>
   <a href="https://www.lensculture.com/articles/diego-saldiva-gigantes">LensCulture</a><br>

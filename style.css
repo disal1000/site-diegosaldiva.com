@@ -247,5 +247,17 @@ img[data-zoom] { cursor: zoom-in; }
 .page-tabula-musica .c-i figcaption { margin-top: 1.6rem; }
 @media (max-width: 700px) { .page-tabula-musica .g-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; } .page-tabula-musica .c-i { margin-bottom: 3rem; } }
 
-/* trechos em Switzer dentro do texto (ex.: link Contact no About) */
+/* About: listas (texto corrido) em Switzer; títulos (Exhibitions, Awards…) e poema em Gambetta;
+   texto sob a foto em Switzer, alinhado à esquerda */
+.page-about .page-content { font-family: var(--sans); }
+.page-about .page-content .title, .page-content h2.serif { font-family: var(--serif); }
 .page-content .sans { font-family: var(--sans); }
+.page-about .page-content .sans { display: block; text-align: left; }
+/* About: foto alinhada à esquerda e o bloco da direita mais afastado do poema */
+.page-about .page-content .cols > .col + .col { padding-left: 8rem; }
+.page-about .page-content .cols > .col + .col .mi,
+.page-about .page-content .cols > .col + .col .mi img { margin-left: 0; margin-right: auto; }
+@media (max-width: 700px) { .page-about .page-content .cols > .col + .col { padding-left: 0; } }
+/* About: títulos das listas menores, em itálico, sem negrito */
+.page-about .page-content .title { font-size: 1.7rem; font-style: italic; font-weight: 400; }
+.page-about .page-content .title b { font-weight: 400; }
