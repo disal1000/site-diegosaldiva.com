@@ -76,8 +76,8 @@ sections:
     style: index
     show_on_home: true
     projects:
-      - content/pages/smash.yml
-  - title: Some Portraits
+      - content/pages/reveries.yml
+  - title: Single Portraits
     slug: portraits
     style: big
     show_on_home: true

@@ -22,7 +22,7 @@ INSTAGRAM = "https://www.instagram.com/diego_saldiva/"
 MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
 TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
-REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1"}
+REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1", "smash": "reveries"}
 STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js", "scroll-glass.js"]
 
 
@@ -419,10 +419,11 @@ NO_COVER = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
             "height='900' fill='%23cfcbc2'/%3E%3C/svg%3E")
 
 
-def scroll_page(index_cols, entries, pages):
+def scroll_page(index_cols, big, entries, pages):
     """Página /scroll/: uma foto grande por vez, com a lista de projetos e filtros.
-    Colunas só de links (Video) não entram na lista principal: aparecem apenas pelo próprio filtro."""
-    photos, rows, filters, main_count = [], [], [], 0
+    Links soltos (Video) e listas grandes (Single Portraits) não entram na lista principal:
+    aparecem apenas pelo próprio filtro."""
+    photos, rows, filters, main_count, solo_counts = [], [], [], 0, [0]
 
     def add(href, title, img, cat, tag, solo, embed=""):
         w, h = (1600, 900) if img == NO_COVER else dims(img)
@@ -434,7 +435,8 @@ def scroll_page(index_cols, entries, pages):
         rows.append(f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}{blank}>'
                     f'<span>{main_count + 1:02d}</span><span>{title}</span></a></li>')
 
-    for sec in index_cols:
+    for sec in index_cols + big:
+        solo, before = sec in big, len(rows)
         cat, items, links = sec.get("title", ""), entries(sec), sec.get("links") or []
         tag = re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
         if len(items) > 1 or len(links) > 1:
@@ -442,14 +444,15 @@ def scroll_page(index_cols, entries, pages):
         for slug, page in items:
             img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
             if img and img_file(img):
-                add(f"/{slug}/", page.get("title", slug), img, cat, tag, False)
-                main_count += 1
+                add(f"/{slug}/", page.get("title", slug), img, cat, tag, solo)
+                main_count += not solo
         for l in links:
             if l.get("url"):
                 img = l.get("image")
                 add(l["url"], l.get("title") or l["url"], img if img and img_file(img) else NO_COVER, cat, tag, True,
                     video_embed(l["url"], pages))
-    steps = max(main_count, len(rows) - main_count)
+        solo_counts.append(len(rows) - before)
+    steps = max(main_count, *solo_counts)   # a maior lista que pode aparecer de uma vez
     return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
             + '<div class="sc-step"></div>' * (steps - 1) + '<div class="sc-step last"></div>'
             + f'<div class="sc-stage">{"".join(photos)}<div class="sc-side" style="--count:{steps}">'
@@ -605,7 +608,7 @@ def main():
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
     write("index.html", page_html("", home_body, cls="home home-index"))
-    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, entries, pages), cls="page-scroll", body_attrs=" data-no-collapse"))
+    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, big, entries, pages), cls="page-scroll", body_attrs=" data-no-collapse"))
 
     for old, new in REDIRECTS.items():
         if new in pages:

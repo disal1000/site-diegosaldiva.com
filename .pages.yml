@@ -38,7 +38,7 @@ content:
             default: true
           - name: style
             label: Estilo na home
-            description: "**Coluna**: lista pequena, nas colunas do topo. **Lista grande**: nomes grandes em duas colunas, embaixo (como Some Portraits)."
+            description: "**Coluna**: lista pequena, nas colunas do topo. **Lista grande**: nomes grandes em duas colunas, embaixo (como Single Portraits)."
             type: select
             default: index
             options:
