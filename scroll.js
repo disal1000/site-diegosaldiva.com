@@ -45,9 +45,30 @@
       p.style.visibility = Math.abs(d) > 1.7 ? 'hidden' : 'visible';
     });
     mark.style.transform = 'translateY(' + pos * mark.offsetHeight + 'px)';
+    if (playing >= 0 && Math.abs(pos - playing) > .25) stop();
     var i = Math.round(pos); if (i !== active) setActive(i);
   }
+  // vídeo tocando no lugar da capa; para sozinho ao rolar, filtrar, fechar no × ou apertar Esc
+  var player = null, playing = -1;
+  function stop() { if (player) { player.remove(); player = null; playing = -1; stage.classList.remove('is-playing'); } }
+  function play(i) {
+    var p = items[i].photo, img = p.querySelector('img'), w = img.offsetWidth;
+    stop();
+    player = document.createElement('div'); player.className = 'sc-player'; player.style.width = w + 'px';
+    var f = document.createElement('iframe');
+    f.src = p.dataset.embed; f.title = items[i].row.dataset.title; f.allowFullscreen = true;
+    f.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin';
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Close video'); x.onclick = stop;
+    player.appendChild(f); player.appendChild(x); stage.appendChild(player);
+    playing = i; stage.classList.add('is-playing');
+  }
+  function plays(e, i) {   // true se o clique virou vídeo; com Ctrl/Cmd/Shift o link abre normalmente
+    if (i !== active || !items[i].photo.dataset.embed || e.metaKey || e.ctrlKey || e.shiftKey) return false;
+    e.preventDefault(); play(i); return true;
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
   function filter(tag) {
+    stop();
     var keep = items[active];
     // "solo" (vídeos): fora da lista principal, só aparece pelo próprio filtro
     function pick(t) { return all.filter(function (it) { return t ? it.tag === t : !it.solo; }); }
@@ -73,11 +94,13 @@
   all.forEach(function (it) {
     it.row.addEventListener('click', function (e) {
       var i = items.indexOf(it);
+      if (plays(e, i)) return;
       if (i === active || e.metaKey || e.ctrlKey || e.shiftKey) return;   // linha ativa: abre o projeto
       e.preventDefault();
       window.scrollTo({ top: i * stepH(), behavior: still ? 'auto' : 'smooth' });
     });
   });
+  all.forEach(function (it) { it.photo.addEventListener('click', function (e) { plays(e, items.indexOf(it)); }); });
   // site.js marca o filtro ativo e guarda no endereço (#assignments); aqui só se refaz a lista
   if (bar) bar.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) filter(a.dataset.filter); });
   function fromHash() { filter(decodeURIComponent(location.hash.slice(1))); }

@@ -393,21 +393,37 @@ def mobile_home(index_cols, big, entries):
     return f'<div class="m-home">{nav}{"".join(grids)}</div>\n'
 
 
-# capa para vídeos sem imagem: retângulo neutro com o símbolo de play
+def video_embed(url, pages):
+    """Endereço para tocar o vídeo dentro da página (YouTube ou Vimeo), ou "" se não houver.
+    Aceita o endereço do próprio vídeo ou o de um trecho da página de vídeos (/video-1/#v-3)."""
+    text = url
+    m = re.fullmatch(r"/([\w-]+)/#([\w-]+)", url)
+    if m:
+        parts = (pages.get(m.group(1), {}).get("content") or "").split(f'id="{m.group(2)}"', 1)
+        text = re.split(r'<span id="', parts[1], maxsplit=1)[0] if len(parts) == 2 else ""
+    yt = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?(?:[^\s\"']*&(?:amp;)?)?v=)|youtu\.be/)([\w-]{11})", text)
+    if yt:
+        return f"https://www.youtube-nocookie.com/embed/{yt.group(1)}?autoplay=1&rel=0&playsinline=1"
+    vm = re.search(r"vimeo\.com/(?:video/)?(\d+)", text)
+    return f"https://player.vimeo.com/video/{vm.group(1)}?autoplay=1&dnt=1" if vm else ""
+
+
+# capa para vídeos sem imagem: retângulo neutro (o símbolo de play vem do CSS)
 NO_COVER = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' "
-            "height='900' fill='%23cfcbc2'/%3E%3Cpath d='M740 370v160l140-80z' fill='%236e6c67'/%3E%3C/svg%3E")
+            "height='900' fill='%23cfcbc2'/%3E%3C/svg%3E")
 
 
-def scroll_page(index_cols, entries):
+def scroll_page(index_cols, entries, pages):
     """Página /scroll/: uma foto grande por vez, com a lista de projetos e filtros.
     Colunas só de links (Video) não entram na lista principal: aparecem apenas pelo próprio filtro."""
     photos, rows, filters, main_count = [], [], [], 0
 
-    def add(href, title, img, cat, tag, solo):
+    def add(href, title, img, cat, tag, solo, embed=""):
         w, h = (1600, 900) if img == NO_COVER else dims(img)
         off = " hidden" if solo else ""
         title = html.escape(title)
-        photos.append(f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
+        play = f' data-embed="{html.escape(embed)}"' if embed else ""
+        photos.append(f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
         rows.append(f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}>'
                     f'<span>{main_count + 1:02d}</span><span>{title}</span></a></li>')
 
@@ -424,7 +440,8 @@ def scroll_page(index_cols, entries):
         for l in links:
             if l.get("url"):
                 img = l.get("image")
-                add(l["url"], l.get("title") or l["url"], img if img and img_file(img) else NO_COVER, cat, tag, True)
+                add(l["url"], l.get("title") or l["url"], img if img and img_file(img) else NO_COVER, cat, tag, True,
+                    video_embed(l["url"], pages))
     steps = max(main_count, len(rows) - main_count)
     return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
             + '<div class="sc-step"></div>' * (steps - 1) + '<div class="sc-step last"></div>'
@@ -581,7 +598,7 @@ def main():
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
     write("index.html", page_html("", home_body, cls="home home-index"))
-    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, entries), cls="page-scroll", body_attrs=" data-no-collapse"))
+    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, entries, pages), cls="page-scroll", body_attrs=" data-no-collapse"))
 
     for old, new in REDIRECTS.items():
         if new in pages:
