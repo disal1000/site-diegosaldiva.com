@@ -6,7 +6,7 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
 .sc-step { height: 60vh; scroll-snap-align: start; }
 .sc-step.last { height: 100vh; }
 .sc-stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
-.sc-photo { position: absolute; left: 50%; top: 45vh; will-change: transform, opacity; }
+.sc-photo { position: absolute; left: 50%; top: 45vh; will-change: transform, opacity, filter; }
 .sc-photo img { display: block; width: auto; height: auto; max-width: 50vw; max-height: 56vh; }
 .sc-photo.on { pointer-events: auto; }
 /* "difference": o texto fica escuro sobre o papel e claro sobre as fotos escuras */

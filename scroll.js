@@ -6,6 +6,8 @@
   var list = stage.querySelector('.sc-list'), now = stage.querySelector('.sc-now'), h1 = now.querySelector('h1'), sub = now.querySelector('p');
   var steps = document.querySelectorAll('.sc-step'), n = photos.length, pos = -1, active = -1, timer;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var GAP = .67;      // distância entre as fotos (fração da altura da tela)
+  var MAX_BLUR = 22;  // desfoque, em px, das fotos vizinhas
   function target() { return Math.max(0, Math.min(n - 1, window.scrollY / steps[0].offsetHeight)); }
   function load(i) {
     var img = photos[i] && photos[i].querySelector('img');
@@ -24,12 +26,15 @@
     }, still ? 0 : 160);
   }
   function draw() {
-    var gap = innerHeight * 0.76;
+    var gap = innerHeight * GAP;
     photos.forEach(function (p, k) {
       var d = k - pos;
       p.style.transform = 'translate(-50%, -50%) translateY(' + d * gap + 'px)';
-      p.style.opacity = Math.max(.3, 1 - Math.abs(d) * .7);
-      p.style.visibility = Math.abs(d) > 2 ? 'hidden' : 'visible';
+      // nítida no centro; desfoca conforme se afasta, com uma folga para a foto parada ficar perfeita
+      var out = Math.min(1, Math.max(0, (Math.abs(d) - .06) / .94));
+      p.style.filter = out ? 'blur(' + (out * MAX_BLUR).toFixed(1) + 'px)' : 'none';
+      p.style.opacity = 1 - out * .25;
+      p.style.visibility = Math.abs(d) > 1.7 ? 'hidden' : 'visible';
     });
     list.style.transform = 'translateY(' + (-12 - pos * 24) + 'px)';
     rows.forEach(function (r, k) { var d = Math.abs(k - pos); r.style.opacity = d < .5 ? 1 : Math.max(.12, .62 - d * .07); });
