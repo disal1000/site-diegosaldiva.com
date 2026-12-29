@@ -393,6 +393,10 @@ def mobile_home(index_cols, big, entries):
     return f'<div class="m-home">{nav}{"".join(grids)}</div>\n'
 
 
+# vídeos cujo dono não deixa tocar fora do YouTube: o clique abre a página de vídeos
+NO_EMBED = {"HSjqH0He5ho"}   # Il Postiglione
+
+
 def video_embed(url, pages):
     """Endereço para tocar o vídeo dentro da página (YouTube ou Vimeo), ou "" se não houver.
     Aceita o endereço do próprio vídeo ou o de um trecho da página de vídeos (/video-1/#v-3)."""
@@ -402,6 +406,8 @@ def video_embed(url, pages):
         parts = (pages.get(m.group(1), {}).get("content") or "").split(f'id="{m.group(2)}"', 1)
         text = re.split(r'<span id="', parts[1], maxsplit=1)[0] if len(parts) == 2 else ""
     yt = re.search(r"(?:youtube(?:-nocookie)?\.com/(?:embed/|watch\?(?:[^\s\"']*&(?:amp;)?)?v=)|youtu\.be/)([\w-]{11})", text)
+    if yt and yt.group(1) in NO_EMBED:
+        return ""
     if yt:
         return f"https://www.youtube-nocookie.com/embed/{yt.group(1)}?autoplay=1&rel=0&playsinline=1"
     vm = re.search(r"vimeo\.com/(?:video/)?(\d+)", text)

@@ -353,3 +353,6 @@ html { background: var(--bg); }
   }
   .site-header nav { gap: 2.4rem; }
 }
+
+/* celular: o cabeçalho fixo é mais alto, então o ponto de chegada dos links desce junto */
+@media (max-width: 700px) { .anchor { scroll-margin-top: 110px; } }

@@ -12,7 +12,21 @@ content: |
   </column><column>
 
   <div><div><u></u></div></div></column></columns><br>
-  </div><hr /><span id="v-2" class="anchor"></span>
+  </div><hr /><span id="v-12" class="anchor"></span>
+
+  <columns><column>
+
+  <div style="text-align: right"><small>UEFA Champions League Anthem<br>LGT Young Soloists</small></div>
+
+  </column><column>
+
+  <div style="text-align: right"><photo src="/img/LGT-Young-Soloists-Champions-League-Anthem.jpg" zoom></photo></div>
+
+  </column><column>
+
+  <iframe allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="" class="inside-range" frameborder="0" height="315" src="https://www.youtube.com/embed/Za3Z5toxvgg" width="560"></iframe>
+
+  </column></columns><hr /><span id="v-2" class="anchor"></span>
 
   <columns><column>
 
@@ -117,6 +131,8 @@ content: |
   </small></div>
 
   </column><column>
+
+  <div style="text-align: right"><photo src="/img/Bernvocal-Adoramus-te.jpg" zoom></photo></div>
 
   </column><column>
 
