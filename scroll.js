@@ -7,7 +7,7 @@
   var steps = document.querySelectorAll('.sc-step'), n = photos.length, pos = -1, active = -1, timer;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var GAP = .67;      // distância entre as fotos (fração da altura da tela)
-  var MAX_BLUR = 22;  // desfoque, em px, das fotos vizinhas
+  var MAX_BLUR = 13;  // desfoque, em px, das fotos vizinhas
   function target() { return Math.max(0, Math.min(n - 1, window.scrollY / steps[0].offsetHeight)); }
   function load(i) {
     var img = photos[i] && photos[i].querySelector('img');
