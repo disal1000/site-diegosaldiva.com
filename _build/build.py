@@ -393,26 +393,42 @@ def mobile_home(index_cols, big, entries):
     return f'<div class="m-home">{nav}{"".join(grids)}</div>\n'
 
 
+# capa para vídeos sem imagem: retângulo neutro com o símbolo de play
+NO_COVER = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'%3E%3Crect width='1600' "
+            "height='900' fill='%23cfcbc2'/%3E%3Cpath d='M740 370v160l140-80z' fill='%236e6c67'/%3E%3C/svg%3E")
+
+
 def scroll_page(index_cols, entries):
-    """Teste /scroll/: uma foto grande por vez; a lista de projetos acompanha a rolagem."""
-    photos, rows, filters = [], [], []
+    """Página /scroll/: uma foto grande por vez, com a lista de projetos e filtros.
+    Colunas só de links (Video) não entram na lista principal: aparecem apenas pelo próprio filtro."""
+    photos, rows, filters, main_count = [], [], [], 0
+
+    def add(href, title, img, cat, tag, solo):
+        w, h = (1600, 900) if img == NO_COVER else dims(img)
+        off = " hidden" if solo else ""
+        title = html.escape(title)
+        photos.append(f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
+        rows.append(f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}>'
+                    f'<span>{main_count + 1:02d}</span><span>{title}</span></a></li>')
+
     for sec in index_cols:
-        cat, items = sec.get("title", ""), entries(sec)
+        cat, items, links = sec.get("title", ""), entries(sec), sec.get("links") or []
         tag = re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
-        if len(items) > 1:
+        if len(items) > 1 or len(links) > 1:
             filters.append(f'<a href="#{tag}" data-filter="{tag}">{html.escape(cat)}</a>')
         for slug, page in items:
             img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
-            if not (img and img_file(img)):
-                continue
-            w, h = dims(img)
-            title = html.escape(page.get("title", slug))
-            photos.append(f'<a class="sc-photo" href="/{slug}/" aria-hidden="true"><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
-            rows.append(f'<li><a href="/{slug}/" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}">'
-                        f'<span>{len(rows) + 1:02d}</span><span>{title}</span></a></li>')
+            if img and img_file(img):
+                add(f"/{slug}/", page.get("title", slug), img, cat, tag, False)
+                main_count += 1
+        for l in links:
+            if l.get("url"):
+                img = l.get("image")
+                add(l["url"], l.get("title") or l["url"], img if img and img_file(img) else NO_COVER, cat, tag, True)
+    steps = max(main_count, len(rows) - main_count)
     return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
-            + '<div class="sc-step"></div>' * (len(rows) - 1) + '<div class="sc-step last"></div>'
-            + f'<div class="sc-stage">{"".join(photos)}<div class="sc-side" style="--count:{len(rows)}">'
+            + '<div class="sc-step"></div>' * (steps - 1) + '<div class="sc-step last"></div>'
+            + f'<div class="sc-stage">{"".join(photos)}<div class="sc-side" style="--count:{steps}">'
               f'<nav class="filters" aria-label="Filter projects"><a href="#" data-filter="" class="on">All</a>{"".join(filters)}</nav>'
               f'<div class="sc-wrap"><span class="sc-mark" aria-hidden="true"></span><ul class="sc-list">{"".join(rows)}</ul></div></div>'
               '<div class="sc-now" aria-live="polite"><h1></h1><p></p></div></div>'

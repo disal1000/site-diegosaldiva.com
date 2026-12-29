@@ -4,7 +4,7 @@
   var stage = document.querySelector('.sc-stage');
   if (!stage) return;
   var all = [].map.call(stage.querySelectorAll('.sc-list a'), function (r, i) {
-    return { row: r, li: r.parentNode, photo: stage.querySelectorAll('.sc-photo')[i], tag: r.dataset.tag };
+    return { row: r, li: r.parentNode, photo: stage.querySelectorAll('.sc-photo')[i], tag: r.dataset.tag, solo: 'solo' in r.dataset };
   });
   var items = all, photos = [], pos = -1, active = -1, timer, last = 0;
   var list = stage.querySelector('.sc-list'), mark = stage.querySelector('.sc-mark'), bar = stage.querySelector('.filters');
@@ -49,8 +49,9 @@
   }
   function filter(tag) {
     var keep = items[active];
-    items = all.filter(function (it) { return !tag || it.tag === tag; });
-    if (!items.length) { items = all; tag = ''; }
+    // "solo" (vídeos): fora da lista principal, só aparece pelo próprio filtro
+    function pick(t) { return all.filter(function (it) { return t ? it.tag === t : !it.solo; }); }
+    items = pick(tag); if (!items.length) items = pick('');
     photos = items.map(function (it) { return it.photo; });
     all.forEach(function (it) {
       var k = items.indexOf(it);
@@ -58,7 +59,7 @@
       it.photo.classList.remove('on'); it.row.classList.remove('on');
       if (k >= 0) it.row.firstElementChild.textContent = (k < 9 ? '0' : '') + (k + 1);
     });
-    steps.forEach(function (s, i) { s.hidden = i < all.length - items.length; });   // a última etapa fica sempre
+    steps.forEach(function (s, i) { s.hidden = i < steps.length - items.length; });   // a última etapa fica sempre
     active = -1; pos = Math.max(0, items.indexOf(keep));   // continua no mesmo projeto, se ele ainda estiver na lista
     window.scrollTo({ top: pos * stepH(), behavior: 'instant' });
     draw();
