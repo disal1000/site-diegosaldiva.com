@@ -1,4 +1,4 @@
-// Variante de teste /scroll/?vidro : borda de vidro e franjas coloridas nas fotos fora do centro (WebGL2).
+// Página /scroll/: borda de vidro e franjas coloridas nas fotos fora do centro (WebGL2).
 // A foto parada no centro continua sendo a imagem original, sem nenhum efeito.
 window.scrollGlass = function (stage, photos) {
   var RIM = 30, BEND = 44, FRINGE = 15, BLUR = 6.5, PAD = 40;   // em px: largura do vidro, curvatura, franja, desfoque

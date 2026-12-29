@@ -27,8 +27,8 @@
   }
   // nítida no centro; o efeito cresce conforme se afasta, com uma folga para a foto parada ficar perfeita
   function amount(d) { return Math.min(1, Math.max(0, (Math.abs(d) - .06) / .94)); }
-  var glass = null;
-  if (/[?&]vidro/.test(location.search) && window.scrollGlass) { try { glass = window.scrollGlass(stage, photos); } catch (e) { console.warn(e); } }
+  var glass = null;   // sem WebGL2, fica só o desfoque comum
+  if (window.scrollGlass) { try { glass = window.scrollGlass(stage, photos); } catch (e) { console.warn(e); } }
   function draw() {
     var gap = innerHeight * GAP;
     if (glass && !glass(pos, gap, amount)) { glass = null; photos.forEach(function (p) { p.querySelector('img').style.opacity = 1; }); }
