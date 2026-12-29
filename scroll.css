@@ -10,21 +10,31 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
 .sc-photo img { display: block; width: auto; height: auto; max-width: 50vw; max-height: 56vh; }
 .sc-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sc-photo.on { pointer-events: auto; }
-/* "difference": o texto fica escuro sobre o papel e claro sobre as fotos escuras */
-.sc-list, .sc-now { color: #fff; mix-blend-mode: difference; font-family: var(--sans); }
-.sc-list { position: absolute; left: 0; right: 0; top: 45vh; margin: 0; padding: 0; list-style: none; font-size: 13.4px; font-weight: 500; line-height: 24px; will-change: transform; }
-.sc-list a { display: grid; grid-template-columns: 1.6rem 4.5rem 1fr 14rem 9rem; padding: 0 2rem; pointer-events: auto; }
-.sc-list a::before { content: ""; align-self: center; border: 3.5px solid transparent; border-left: 5px solid #fff; border-right: 0; width: 0; opacity: 0; }
-.sc-list a.on::before { opacity: 1; }
-.page-scroll main .sc-list a:hover { text-decoration: none; opacity: 1 !important; }
-.sc-list span:last-child { text-align: right; }
+/* "difference": o texto fica escuro sobre o papel e claro sobre as fotos escuras.
+   #fff vira quase preto no papel; #838383 vira o cinza #6e6c67 (legível, mas claramente inativo) */
+.sc-side, .sc-now { color: #fff; mix-blend-mode: difference; font-family: var(--sans); }
+.sc-side { --row: min(24px, calc((73vh - 126px) / var(--count))); position: absolute; left: 0; right: 0; top: max(76px, calc(45vh - 36px - var(--row) * var(--count) / 2)); }
+.page-scroll .filters { margin: 0 0 20px; padding: 0 2rem 0 3.6rem; font-size: 13.4px; font-weight: 500; gap: 1.6em; }
+.page-scroll .filters a { color: #838383; padding-top: 5px; pointer-events: auto; }
+.page-scroll main .filters a:hover, .page-scroll .filters a.on { color: #fff; opacity: 1; text-decoration: none; }
+.page-scroll .filters a.on { border-top-color: #fff; }
+.sc-wrap { position: relative; }
+.sc-list { margin: 0; padding: 0; list-style: none; font-size: 13.4px; font-weight: 500; line-height: var(--row); }
+.sc-list a { display: grid; grid-template-columns: 4.5rem 1fr 14rem 9rem; padding: 0 2rem 0 3.6rem; color: #838383; pointer-events: auto; transition: color .2s; }
+.page-scroll main .sc-list a:hover, .sc-list a.on { color: #fff; text-decoration: none; opacity: 1; }
+.sc-list a > :last-child { text-align: right; }
+.sc-mark { position: absolute; left: 2rem; top: 0; height: var(--row); display: flex; align-items: center; will-change: transform; }
+.sc-mark::before { content: ""; border: 3.5px solid transparent; border-left: 5px solid #fff; border-right: 0; }
+.page-scroll [hidden] { display: none; }
 .sc-now { position: absolute; left: 10vw; right: 10vw; top: 75vh; text-align: center; }
 .sc-now h1 { margin: 0; font: 400 clamp(26px, 3vw, 46px)/1.1 var(--serif); color: inherit; text-wrap: balance; }
 .page-scroll .page-content .sc-now h1 { font-family: var(--serif); }
 .sc-now p { margin: .5rem 0 0; font-size: 13.4px; font-weight: 500; }
 .sc-now.swap { opacity: 0; } .sc-now { transition: opacity .18s; }
 @media (max-width: 700px) {
-  .sc-list { display: none; }
+  .sc-wrap { display: none; }
+  .sc-side { top: 100px; }
+  .page-scroll .filters { padding: 0; font-size: 15px; }
   .sc-photo img { max-width: 82vw; max-height: 50vh; }
   .sc-now { left: 6vw; right: 6vw; top: 73vh; }
 }

@@ -1,6 +1,6 @@
 // Página /scroll/: borda de vidro e franjas coloridas nas fotos fora do centro (WebGL2).
 // A foto parada no centro continua sendo a imagem original, sem nenhum efeito.
-window.scrollGlass = function (stage, photos) {
+window.scrollGlass = function (stage) {
   var RIM = 30, BEND = 44, FRINGE = 15, BLUR = 6.5, PAD = 40;   // em px: largura do vidro, curvatura, franja, desfoque
   var canvas = document.createElement('canvas');
   var gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
@@ -37,11 +37,11 @@ window.scrollGlass = function (stage, photos) {
   var q = gl.getAttribLocation(pr, 'q'); gl.enableVertexAttribArray(q); gl.vertexAttribPointer(q, 2, gl.FLOAT, false, 0, 0);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   gl.uniform3f(U.paper, 241 / 255, 239 / 255, 234 / 255);
-  var tex = {}, lost = false;
+  var tex = new Map(), lost = false;   // uma textura por foto próxima do centro
   canvas.addEventListener('webglcontextlost', function () { lost = true; canvas.remove(); });
-  function drop(k) { if (tex[k]) { gl.deleteTexture(tex[k].t); delete tex[k]; } }
+  function drop(k) { if (tex.has(k)) { gl.deleteTexture(tex.get(k).t); tex.delete(k); } }
   function texture(k, img, w, h) {   // reduz ao tamanho em que aparece, para não ocupar memória à toa
-    if (tex[k] && tex[k].w === w) return tex[k].t;
+    if (tex.has(k) && tex.get(k).w === w) return tex.get(k).t;
     drop(k);
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(img, 0, 0, w, h);
@@ -49,23 +49,24 @@ window.scrollGlass = function (stage, photos) {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    tex[k] = { t: t, w: w }; return t;
+    tex.set(k, { t: t, w: w }); return t;
   }
-  return function (pos, gap, amount) {   // desenha; devolve false se a placa de vídeo falhou
+  return function (photos, pos, gap, amount) {   // desenha; devolve false se a placa de vídeo falhou
     if (lost) return false;
     var W = stage.clientWidth, H = stage.clientHeight, R = Math.min(window.devicePixelRatio || 1, 2), small = W < 700 ? .6 : 1;
     if (canvas.width !== Math.round(W * R) || canvas.height !== Math.round(H * R)) { canvas.width = Math.round(W * R); canvas.height = Math.round(H * R); }
     gl.viewport(0, 0, canvas.width, canvas.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.view, W, H); gl.uniform1f(U.pad, PAD); gl.uniform1f(U.rim, RIM * small); gl.uniform1f(U.bend, BEND * small);
     gl.uniform1f(U.fringe, FRINGE * small); gl.uniform1f(U.blur, BLUR * small); gl.uniform1f(U.lod, 1.6 + Math.log2(R));
+    tex.forEach(function (v, p) { if (photos.indexOf(p) < 0) drop(p); });
     photos.forEach(function (p, k) {
       var d = k - pos, img = p.querySelector('img'), a = amount(d);
-      if (Math.abs(d) > 4) drop(k);
+      if (Math.abs(d) > 4) drop(p);
       var ready = Math.abs(d) <= 1.7 && img.complete && img.naturalWidth > 0;
       img.style.opacity = ready && a > 0 ? 0 : 1;
       if (!ready || !a) return;
       var w = img.offsetWidth, h = img.offsetHeight;
-      gl.bindTexture(gl.TEXTURE_2D, texture(k, img, Math.round(w * R), Math.round(h * R)));
+      gl.bindTexture(gl.TEXTURE_2D, texture(p, img, Math.round(w * R), Math.round(h * R)));
       gl.uniform2f(U.center, W / 2, p.offsetTop + d * gap); gl.uniform2f(U.size_, w, h); gl.uniform1f(U.amt, a); gl.uniform1f(U.side, d < 0 ? -1 : 1);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     });

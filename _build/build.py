@@ -395,22 +395,27 @@ def mobile_home(index_cols, big, entries):
 
 def scroll_page(index_cols, entries):
     """Teste /scroll/: uma foto grande por vez; a lista de projetos acompanha a rolagem."""
-    photos, rows = [], []
+    photos, rows, filters = [], [], []
     for sec in index_cols:
-        cat = sec.get("title", "")
-        for slug, page in entries(sec):
+        cat, items = sec.get("title", ""), entries(sec)
+        tag = re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
+        if len(items) > 1:
+            filters.append(f'<a href="#{tag}" data-filter="{tag}">{html.escape(cat)}</a>')
+        for slug, page in items:
             img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
             if not (img and img_file(img)):
                 continue
             w, h = dims(img)
             title, count = html.escape(page.get("title", slug)), len(set(all_photos(page)))
             photos.append(f'<a class="sc-photo" href="/{slug}/" aria-hidden="true"><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
-            rows.append(f'<li><a href="/{slug}/" data-title="{title}" data-cat="{html.escape(cat)}">'
+            rows.append(f'<li><a href="/{slug}/" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}">'
                         f'<span>{len(rows) + 1:02d}</span><span>{title}</span><span>{html.escape(cat)}</span>'
                         f'<span>{count} photo{"" if count == 1 else "s"}</span></a></li>')
     return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
             + '<div class="sc-step"></div>' * (len(rows) - 1) + '<div class="sc-step last"></div>'
-            + f'<div class="sc-stage">{"".join(photos)}<ul class="sc-list">{"".join(rows)}</ul>'
+            + f'<div class="sc-stage">{"".join(photos)}<div class="sc-side" style="--count:{len(rows)}">'
+              f'<nav class="filters" aria-label="Filter projects"><a href="#" data-filter="" class="on">All</a>{"".join(filters)}</nav>'
+              f'<div class="sc-wrap"><span class="sc-mark" aria-hidden="true"></span><ul class="sc-list">{"".join(rows)}</ul></div></div>'
               '<div class="sc-now" aria-live="polite"><h1></h1><p></p></div></div>'
             + f'<script src="/scroll-glass.js?v={asset_version("scroll-glass.js")}" defer></script>'
               f'<script src="/scroll.js?v={asset_version("scroll.js")}" defer></script>')
