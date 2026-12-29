@@ -20,9 +20,9 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
 .page-scroll .filters a.on { border-top-color: #fff; }
 .sc-wrap { position: relative; }
 .sc-list { margin: 0; padding: 0; list-style: none; font-size: 13.4px; font-weight: 500; line-height: var(--row); }
-.sc-list a { display: grid; grid-template-columns: 4.5rem 1fr 14rem 9rem; padding: 0 2rem 0 3.6rem; color: #838383; pointer-events: auto; transition: color .2s; }
+/* só a largura do texto: assim a linha não cobre a foto nem rouba o clique dela */
+.sc-list a { display: grid; grid-template-columns: 4.5rem auto; width: max-content; margin-left: 3.6rem; color: #838383; pointer-events: auto; transition: color .2s; }
 .page-scroll main .sc-list a:hover, .sc-list a.on { color: #fff; text-decoration: none; opacity: 1; }
-.sc-list a > :last-child { text-align: right; }
 .sc-mark { position: absolute; left: 2rem; top: 0; height: var(--row); display: flex; align-items: center; will-change: transform; }
 .sc-mark::before { content: ""; border: 3.5px solid transparent; border-left: 5px solid #fff; border-right: 0; }
 .page-scroll [hidden] { display: none; }

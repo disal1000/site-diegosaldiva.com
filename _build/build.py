@@ -406,11 +406,10 @@ def scroll_page(index_cols, entries):
             if not (img and img_file(img)):
                 continue
             w, h = dims(img)
-            title, count = html.escape(page.get("title", slug)), len(set(all_photos(page)))
+            title = html.escape(page.get("title", slug))
             photos.append(f'<a class="sc-photo" href="/{slug}/" aria-hidden="true"><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
             rows.append(f'<li><a href="/{slug}/" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}">'
-                        f'<span>{len(rows) + 1:02d}</span><span>{title}</span><span>{html.escape(cat)}</span>'
-                        f'<span>{count} photo{"" if count == 1 else "s"}</span></a></li>')
+                        f'<span>{len(rows) + 1:02d}</span><span>{title}</span></a></li>')
     return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
             + '<div class="sc-step"></div>' * (len(rows) - 1) + '<div class="sc-step last"></div>'
             + f'<div class="sc-stage">{"".join(photos)}<div class="sc-side" style="--count:{len(rows)}">'
