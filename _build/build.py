@@ -23,7 +23,7 @@ MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
 TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
 REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1"}
-STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js"]
+STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js", "scroll-glass.js"]
 
 
 def load(path):
@@ -412,7 +412,8 @@ def scroll_page(index_cols, entries):
             + '<div class="sc-step"></div>' * (len(rows) - 1) + '<div class="sc-step last"></div>'
             + f'<div class="sc-stage">{"".join(photos)}<ul class="sc-list">{"".join(rows)}</ul>'
               '<div class="sc-now" aria-live="polite"><h1></h1><p></p></div></div>'
-            + f'<script src="/scroll.js?v={asset_version("scroll.js")}" defer></script>')
+            + f'<script src="/scroll-glass.js?v={asset_version("scroll-glass.js")}" defer></script>'
+              f'<script src="/scroll.js?v={asset_version("scroll.js")}" defer></script>')
 
 
 def home_index(index_cols, big, entries, coming_next):

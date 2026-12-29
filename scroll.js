@@ -7,11 +7,11 @@
   var steps = document.querySelectorAll('.sc-step'), n = photos.length, pos = -1, active = -1, timer;
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var GAP = .67;      // distância entre as fotos (fração da altura da tela)
-  var MAX_BLUR = 13;  // desfoque, em px, das fotos vizinhas
+  var MAX_BLUR = 8;   // desfoque, em px, das fotos vizinhas
   function target() { return Math.max(0, Math.min(n - 1, window.scrollY / steps[0].offsetHeight)); }
   function load(i) {
     var img = photos[i] && photos[i].querySelector('img');
-    if (img && !img.getAttribute('src')) img.src = img.getAttribute('data-img');
+    if (img && !img.getAttribute('src')) { img.onload = function () { if (glass) draw(); }; img.src = img.getAttribute('data-img'); }
   }
   function setActive(i) {
     active = i;
@@ -25,13 +25,17 @@
       now.classList.remove('swap');
     }, still ? 0 : 160);
   }
+  // nítida no centro; o efeito cresce conforme se afasta, com uma folga para a foto parada ficar perfeita
+  function amount(d) { return Math.min(1, Math.max(0, (Math.abs(d) - .06) / .94)); }
+  var glass = null;
+  if (/[?&]vidro/.test(location.search) && window.scrollGlass) { try { glass = window.scrollGlass(stage, photos); } catch (e) { console.warn(e); } }
   function draw() {
     var gap = innerHeight * GAP;
+    if (glass && !glass(pos, gap, amount)) { glass = null; photos.forEach(function (p) { p.querySelector('img').style.opacity = 1; }); }
     photos.forEach(function (p, k) {
       var d = k - pos;
       p.style.transform = 'translate(-50%, -50%) translateY(' + d * gap + 'px)';
-      // nítida no centro; desfoca conforme se afasta, com uma folga para a foto parada ficar perfeita
-      var out = Math.min(1, Math.max(0, (Math.abs(d) - .06) / .94));
+      var out = glass ? 0 : amount(d);   // com o vidro, o desfoque já vem da placa de vídeo
       p.style.filter = out ? 'blur(' + (out * MAX_BLUR).toFixed(1) + 'px)' : 'none';
       p.style.opacity = 1 - out * .25;
       p.style.visibility = Math.abs(d) > 1.7 ? 'hidden' : 'visible';

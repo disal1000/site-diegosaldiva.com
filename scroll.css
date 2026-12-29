@@ -8,6 +8,7 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
 .sc-stage { position: fixed; inset: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
 .sc-photo { position: absolute; left: 50%; top: 45vh; will-change: transform, opacity, filter; }
 .sc-photo img { display: block; width: auto; height: auto; max-width: 50vw; max-height: 56vh; }
+.sc-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sc-photo.on { pointer-events: auto; }
 /* "difference": o texto fica escuro sobre o papel e claro sobre as fotos escuras */
 .sc-list, .sc-now { color: #fff; mix-blend-mode: difference; font-family: var(--sans); }
