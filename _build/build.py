@@ -393,7 +393,7 @@ def mobile_home(index_cols, big, entries):
     return f'<div class="m-home">{nav}{"".join(grids)}</div>\n'
 
 
-# vídeos cujo dono não deixa tocar fora do YouTube: o clique abre a página de vídeos
+# vídeos cujo dono não deixa tocar fora do YouTube: o clique segue o link normal (na home, o próprio YouTube)
 NO_EMBED = {"HSjqH0He5ho"}   # Il Postiglione
 
 
@@ -429,8 +429,9 @@ def scroll_page(index_cols, entries, pages):
         off = " hidden" if solo else ""
         title = html.escape(title)
         play = f' data-embed="{html.escape(embed)}"' if embed else ""
-        photos.append(f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
-        rows.append(f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}>'
+        blank = ' target="_blank" rel="noopener"' if href.startswith("http") else ""   # links externos abrem em outra aba
+        photos.append(f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}{blank}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
+        rows.append(f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}{blank}>'
                     f'<span>{main_count + 1:02d}</span><span>{title}</span></a></li>')
 
     for sec in index_cols:
