@@ -1,7 +1,7 @@
 title: Fritz
 tags:
   - portraits
-thumbnail: /img/Fritz--53.jpg
+thumbnail: /img/Fritz--56-2.jpg
 hover_image: /img/Fritz--56-2.jpg
 content: |
   <h1>Fritz</h1>
@@ -10,7 +10,7 @@ content: |
 galleries:
   - type: grid
     photos:
-      - /img/Fritz--53.jpg
+      - /img/Fritz--56-2.jpg
     options:
       columns: 1
 narrow: true

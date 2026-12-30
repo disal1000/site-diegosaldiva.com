@@ -6,6 +6,8 @@ thumbnail: /img/Rema-Say--641.jpg
 content: |
   <columns><column><h2>Rema Say</h2></column><column><span class="caption"></span></column></columns><br>
   <br>
+  <photo src="/img/Rema-Say--520.jpg" width="38%" zoom></photo><br>
+  <br>
   <div data-gallery="1"></div>
 galleries:
 - type: freeform

@@ -21,7 +21,6 @@ include:
   - content/pages/bastian-baker.yml
 include_style: gallery
 include_skip:
-  - /img/Fritz--53.jpg
   - /img/Rema-Say--236.jpg
   - /img/Rema-Say--494.jpg
   - /img/Rema-Say--605.jpg

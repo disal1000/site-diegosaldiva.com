@@ -75,8 +75,8 @@ sections:
     style: big
     show_on_home: true
     projects:
-      - content/pages/fritz.yml
       - content/pages/mildred.yml
+      - content/pages/fritz.yml
       - content/pages/estelle.yml
       - content/pages/artlu-bubble-the-dead-animal-gang.yml
       - content/pages/elea-nick.yml

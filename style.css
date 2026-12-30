@@ -361,3 +361,6 @@ html { background: var(--bg); }
 .inc { margin-top: 5rem; padding-top: 3rem; border-top: 1px solid currentColor; }
 .inc-gallery .g-justify { gap: 4rem 2.4rem; margin-top: 3rem; }
 .inc-gallery .caption { margin-top: .9rem; font-family: var(--sans); font-size: 1.35rem; }
+
+/* celular: a foto de abertura da Rema Say ocupa a largura toda, como as da galeria */
+@media (max-width: 700px) { .page-rema-say .page-content > .mi { width: 100% !important; } }
