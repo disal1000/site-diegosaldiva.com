@@ -298,11 +298,12 @@ def render_group(page, pages):
     if page.get("include_style") != "gallery":   # uma página embaixo da outra
         return render(page) + "".join(f'<section class="inc" id="{s}">{render(p)}</section>' for s, p in subs)
     # uma galeria só, com o nome de cada trabalho na legenda
+    skip = page.get("include_skip") or []
     photos, caps, own = [], [], [p for g in page.get("galleries") or [] for p in g.get("photos") or []]
     for title, group in [("", own)] + [
             (p.get("title", s), [p.get("hover_image")] + all_photos(p)) for s, p in subs]:   # abre com a foto escolhida para a home
         for ph in group:
-            if ph and ph not in photos and ok(ph) and not ph.endswith(".svg"):
+            if ph and ph not in photos and ph not in skip and ok(ph) and not ph.endswith(".svg"):
                 photos.append(ph)
                 caps.append({"image": ph, "text": title})
     head = re.sub(r'<div data-gallery="\d+">\s*</div>', "", page.get("content") or "")

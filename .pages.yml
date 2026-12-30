@@ -201,6 +201,12 @@ content:
           values:
             - { value: pages, label: "Uma página embaixo da outra" }
             - { value: gallery, label: "Uma galeria só, com o nome na legenda" }
+      - name: include_skip
+        label: Fotos que não entram aqui (só na galeria reunida)
+        description: Continuam na página de origem; só não aparecem nesta.
+        type: image
+        options:
+          multiple: true
       - name: form_key
         label: Formulário de contato (chave do Web3Forms)
         description: >-
