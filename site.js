@@ -287,3 +287,29 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
   figs.forEach(function (f) { f.classList.add("reveal"); io.observe(f); });
 })();
+
+// Menu do celular: abre e fecha o painel; se a página tem o filtro escolhido, usa o filtro em vez de sair dela.
+(function () {
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'), root = document.documentElement;
+  if (!btn || !menu) return;
+  function set(open) {
+    root.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    menu.inert = !open;
+  }
+  btn.addEventListener('click', function () { set(!root.classList.contains('menu-open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  menu.querySelectorAll('a').forEach(function (a) {
+    if (a.host === location.host && a.pathname === location.pathname) a.setAttribute('aria-current', 'page');
+    a.addEventListener('click', function (e) {
+      var f = a.dataset.tag && document.querySelector('.filters a[data-filter="' + a.dataset.tag + '"]');
+      if (f && !e.metaKey && !e.ctrlKey) {
+        e.preventDefault(); f.click();
+        if (!document.querySelector('.sc-stage')) window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      set(false);
+    });
+  });
+  window.matchMedia('(min-width: 701px)').addEventListener('change', function () { set(false); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) set(false); });   // voltar no navegador
+})();

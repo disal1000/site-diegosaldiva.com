@@ -535,7 +535,30 @@ HEADER = f"""<header class="site-header">
   <a class="h-info" href="/about/">About</a>
   <a class="brand" href="/">Diego Saldiva</a>
   <nav><a href="/contact/">Contact</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></nav>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
 </header>"""
+
+MENU = ""   # menu do celular; montado a partir das seções da home (main)
+
+
+def build_menu(home):
+    """Menu de tela cheia do celular: uma linha por seção visível da home, mais About, Contact e Instagram.
+    data-tag deixa o menu usar o filtro da própria página, quando ela tem um."""
+    rows = []
+    for sec in home.get("sections") or []:
+        if not sec.get("show_on_home", True) or not sec.get("slug"):
+            continue
+        title, refs = sec.get("title", ""), sec.get("projects") or []
+        tag, href = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), f"/{sec['slug']}/"
+        if len(refs) == 1 and not sec.get("links"):   # seção de um projeto só: vai direto a ele, com o nome dele
+            slug = os.path.splitext(os.path.basename(str(refs[0])))[0]
+            title, href = load(os.path.join(ROOT, "content", "pages", f"{slug}.yml")).get("title", title), f"/{slug}/"
+        rows.append((sec.get("style") != "big", f'<li><a href="{href}" data-tag="{tag}">{html.escape(title)}</a></li>'))
+    if len(rows) > 1:   # Portraits (lista grande) logo depois da primeira seção
+        rows = rows[:1] + sorted(rows[1:], key=lambda r: r[0])
+    return ('<nav class="menu" id="menu" aria-label="Menu" inert><div class="menu-in"><ul>' + "".join(r[1] for r in rows)
+            + '</ul><ul><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li>'
+              f'<li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li></ul></div></nav>')
 
 
 def text_of(c, n=160):
@@ -572,6 +595,7 @@ def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
 </head>
 <body class="{cls}"{body_attrs}>
 {HEADER}
+{MENU}
 <main class="page-content">
 {body}
 </main>
@@ -614,6 +638,8 @@ def main():
         if f.endswith((".yml", ".yaml")):
             pages[os.path.splitext(f)[0]] = load(os.path.join(pdir, f))
     home = load(os.path.join(ROOT, "content", "home.yml"))
+    global MENU
+    MENU = build_menu(home)
 
     urls = ["/"]
     for slug, page in pages.items():

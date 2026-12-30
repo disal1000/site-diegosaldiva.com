@@ -42,7 +42,7 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
 .sc-now.swap { opacity: 0; } .sc-now { transition: opacity .18s; }
 @media (max-width: 700px) {
   .sc-wrap { display: none; }
-  .sc-side { top: 100px; }
+  .sc-side { top: 74px; }
   .page-scroll .filters { padding: 0 10px; font-size: clamp(11.5px, 3.45vw, 15px); gap: 1em; justify-content: center; }
   .sc-photo img { max-width: 82vw; max-height: 50vh; }
   .sc-now { left: 6vw; right: 6vw; top: 73vh; }
