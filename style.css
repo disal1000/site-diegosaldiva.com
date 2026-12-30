@@ -375,6 +375,9 @@ html.menu-open { overflow: hidden; }
 .inc-bar { position: sticky; top: 36px; z-index: 2000; display: flex; align-items: baseline; gap: 3.2rem; margin: -4rem 0 0; padding: 1.4rem 0; background: var(--bg); font-family: var(--sans); font-size: 1.6rem; }
 .inc-bar h1 { margin: 0; font-size: inherit; line-height: inherit; font-weight: 600; }
 .inc-bar .filters { margin: 0; font-size: inherit; }
+.inc-bar .filters a { display: inline-grid; }   /* a largura já conta com o negrito: os nomes não pulam ao trocar */
+.inc-bar .filters a::after { content: attr(data-name); height: 0; overflow: hidden; visibility: hidden; font-weight: 600; }
+.inc-bar .filters a.on { font-weight: 600; }
 .page-content .inc-bar .filters a:hover { opacity: 1; text-decoration: none; }
 .inc-bar .inc-site { margin-left: auto; color: var(--ink); }
 .inc { padding-top: 2rem; }

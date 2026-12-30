@@ -301,8 +301,11 @@ def render_group(page, pages):
         for s, p in subs:   # filtro com o nome curto: "Mey x MAR", dentro de MAR, vira "Mey"
             name = re.sub(r"\s+x\s+" + re.escape(page.get("title") or "") + r"\s*$", "", p.get("title", s), flags=re.I)
             key = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or s
-            links.append(f'<a href="#{key}" data-filter="{key}"{"" if secs else ' class="on"'}>{html.escape(name)}</a>')
-            secs.append(f'<section class="inc{" t-hidden" if secs else ""}" data-tags="{key}">{render(p)}</section>')
+            links.append(f'<a href="#{key}" data-filter="{key}"{"" if secs else ' class="on"'} data-name="{html.escape(name)}">{html.escape(name)}</a>')
+            # o nome já está na barra: aqui sai o título de mesmo nome (na página própria ele continua)
+            body = re.sub(r"<h2>\s*(?:<b>)?\s*" + re.escape(html.escape(name)) + r"\s*(?:</b>)?\s*(?:<br>\s*)?(</h2>\s*(?:<br>)?)?",
+                          lambda m: "" if m.group(1) else "<h2>", render(p), count=1) if len(subs) > 1 else render(p)
+            secs.append(f'<section class="inc{" t-hidden" if secs else ""}" data-tags="{key}">{body}</section>')
         # barra fixa: título, um nome por trabalho (abre no primeiro) e o site do cliente
         site = (page.get("include_link") or "").strip()
         site = (f'<a class="inc-site" href="{html.escape(site)}" target="_blank" rel="noopener">'
