@@ -6,6 +6,7 @@ hover_image: /img/MAR-Mey-805.jpg
 content: |
   <h1>MAR</h1>
 include:
+  - content/pages/nina-x-mar.yml
   - content/pages/mey-x-mar.yml
   - content/pages/maria-x-mar.yml
   - content/pages/edgar-x-mar.yml

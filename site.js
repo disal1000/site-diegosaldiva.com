@@ -178,7 +178,7 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
 (function () {
   var bar = document.querySelector('.filters');
   if (!bar) return;
-  var links = bar.querySelectorAll('a'), items = document.querySelectorAll('.g-thumbs .t-i');
+  var links = bar.querySelectorAll('a'), items = document.querySelectorAll('.g-thumbs .t-i, .inc[data-tags]');
   function apply() {
     var tag = decodeURIComponent(location.hash.slice(1));
     var known = Array.prototype.some.call(links, function (a) { return a.dataset.filter === tag; });
@@ -200,6 +200,12 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
     var tag = a.dataset.filter;
     history.replaceState(null, '', tag ? '#' + tag : location.pathname + location.search);
     apply();
+    // páginas reunidas (MAR): a linha de filtros é fixa, então a troca volta ao começo do trabalho escolhido
+    if (bar.classList.contains('inc-filters')) {
+      var first = document.querySelector('.inc:not(.t-hidden)');
+      var y = first.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - document.querySelector('.site-header').offsetHeight;
+      if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
+    }
   });
   window.addEventListener('hashchange', apply);
   apply();
