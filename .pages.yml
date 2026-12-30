@@ -38,7 +38,7 @@ content:
             default: true
           - name: style
             label: Estilo na home
-            description: "**Coluna**: lista pequena, nas colunas do topo. **Lista grande**: nomes grandes em duas colunas, embaixo (como Single Portraits)."
+            description: "**Coluna**: lista pequena, nas colunas do topo. **Lista grande**: nomes grandes em duas colunas, embaixo (como Portraits)."
             type: select
             default: index
             options:
@@ -67,6 +67,15 @@ content:
               - { name: title, label: Título, type: string, required: true }
               - { name: url, label: "Endereço (ex.: /video-1/#v-3 ou https://...)", type: string }
               - { name: image, label: Foto ao passar o mouse, type: image }
+      - name: featured
+        label: Primeiros da lista em All (página com rolagem)
+        description: Os trabalhos que abrem a lista, nesta ordem. Os outros vêm depois, na ordem das seções.
+        type: reference
+        options:
+          collection: pages
+          multiple: true
+          label: "{fields.title}"
+          search: title
       - name: coming_next
         label: Coming next (rodapé da home)
         description: "Texto curto que aparece no rodapé da home como COMING NEXT (ex.: a próxima exposição). Deixe vazio para não mostrar."
@@ -175,6 +184,23 @@ content:
         type: code
         options:
           format: html
+      - name: include
+        label: Reunir outras páginas (opcional)
+        description: Mostra aqui o conteúdo de outras páginas (ex. MAR reúne Mey, Maria e Edgar). Edite as fotos nas páginas de origem; aqui elas se atualizam sozinhas.
+        type: reference
+        options:
+          collection: pages
+          multiple: true
+          label: "{fields.title}"
+          search: title
+      - name: include_style
+        label: Como reunir
+        type: select
+        default: pages
+        options:
+          values:
+            - { value: pages, label: "Uma página embaixo da outra" }
+            - { value: gallery, label: "Uma galeria só, com o nome na legenda" }
       - name: form_key
         label: Formulário de contato (chave do Web3Forms)
         description: >-

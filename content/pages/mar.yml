@@ -1,0 +1,12 @@
+title: MAR
+tags:
+  - assignments
+thumbnail: /img/MAR-Mey-374.jpg
+hover_image: /img/MAR-Mey-805.jpg
+content: |
+  <h1>MAR</h1>
+include:
+  - content/pages/mey-x-mar.yml
+  - content/pages/maria-x-mar.yml
+  - content/pages/edgar-x-mar.yml
+include_style: pages

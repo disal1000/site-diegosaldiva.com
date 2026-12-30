@@ -4,7 +4,7 @@
   var stage = document.querySelector('.sc-stage');
   if (!stage) return;
   var all = [].map.call(stage.querySelectorAll('.sc-list a'), function (r, i) {
-    return { row: r, li: r.parentNode, photo: stage.querySelectorAll('.sc-photo')[i], tag: r.dataset.tag, solo: 'solo' in r.dataset };
+    return { row: r, li: r.parentNode, photo: stage.querySelectorAll('.sc-photo')[i], tag: r.dataset.tag, solo: 'solo' in r.dataset, cover: 'cover' in r.dataset };
   });
   var items = all, photos = [], pos = -1, active = -1, timer, last = 0;
   var list = stage.querySelector('.sc-list'), mark = stage.querySelector('.sc-mark'), bar = stage.querySelector('.filters');
@@ -71,7 +71,7 @@
     stop();
     var keep = items[active];
     // "solo" (vídeos): fora da lista principal, só aparece pelo próprio filtro
-    function pick(t) { return all.filter(function (it) { return t ? it.tag === t : !it.solo; }); }
+    function pick(t) { return all.filter(function (it) { return t ? it.tag === t && !it.cover : !it.solo; }); }
     items = pick(tag); if (!items.length) items = pick('');
     photos = items.map(function (it) { return it.photo; });
     all.forEach(function (it) {

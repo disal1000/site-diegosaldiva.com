@@ -22,7 +22,7 @@ INSTAGRAM = "https://www.instagram.com/diego_saldiva/"
 MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
 TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
-REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1", "smash": "reveries"}
+REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1", "smash": "reveries", "assigments": "commissions"}
 STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js", "scroll-glass.js"]
 
 
@@ -284,6 +284,32 @@ def contact_form(page):
 </form>"""
 
 
+def included(page, pages):
+    """Páginas que esta página reúne (campo "Reunir outras páginas"), na ordem do painel."""
+    slugs = [os.path.splitext(os.path.basename(str(r)))[0] for r in page.get("include") or []]
+    return [(s, pages[s]) for s in slugs if s in pages and pages[s] is not page]
+
+
+def render_group(page, pages):
+    """Página que reúne outras: as fotos continuam sendo editadas só nas páginas de origem."""
+    subs = included(page, pages)
+    if not subs:
+        return render(page)
+    if page.get("include_style") != "gallery":   # uma página embaixo da outra
+        return render(page) + "".join(f'<section class="inc" id="{s}">{render(p)}</section>' for s, p in subs)
+    # uma galeria só, com o nome de cada trabalho na legenda
+    photos, caps, own = [], [], [p for g in page.get("galleries") or [] for p in g.get("photos") or []]
+    for title, group in [("", own)] + [
+            (p.get("title", s), [p.get("hover_image")] + all_photos(p)) for s, p in subs]:   # abre com a foto escolhida para a home
+        for ph in group:
+            if ph and ph not in photos and ok(ph) and not ph.endswith(".svg"):
+                photos.append(ph)
+                caps.append({"image": ph, "text": title})
+    head = re.sub(r'<div data-gallery="\d+">\s*</div>', "", page.get("content") or "")
+    gallery = {"photos": photos, "captions": caps, "options": {"row_height": 34}}
+    return render({**page, "content": head, "galleries": []}) + f'<div class="inc-gallery">{g_justify(gallery)}</div>'
+
+
 def render(page):
     c = page.get("content") or ""
     gals = page.get("galleries") or []
@@ -419,28 +445,39 @@ NO_COVER = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
             "height='900' fill='%23cfcbc2'/%3E%3C/svg%3E")
 
 
-def scroll_page(index_cols, big, entries, pages):
+def scroll_page(index_cols, big, entries, pages, featured=()):
     """Página /scroll/: uma foto grande por vez, com a lista de projetos e filtros.
-    Links soltos (Video) e listas grandes (Single Portraits) não entram na lista principal:
-    aparecem apenas pelo próprio filtro."""
-    photos, rows, filters, main_count, solo_counts = [], [], [], 0, [0]
+    Links soltos (Video) e listas grandes (Portraits) não entram na lista principal: aparecem apenas
+    pelo próprio filtro. Se a lista grande tiver uma página com o mesmo endereço (/portraits/),
+    essa página a representa em All. "featured" (painel) escolhe os primeiros da lista."""
+    rows, filters, main_count, solo_counts = [], [], 0, [0]
+    first = [f"/{os.path.splitext(os.path.basename(str(r)))[0]}/" for r in featured]
 
-    def add(href, title, img, cat, tag, solo, embed=""):
+    def add(href, title, img, cat, tag, solo, embed="", mark=""):
         w, h = (1600, 900) if img == NO_COVER else dims(img)
         off = " hidden" if solo else ""
         title = html.escape(title)
         play = f' data-embed="{html.escape(embed)}"' if embed else ""
         blank = ' target="_blank" rel="noopener"' if href.startswith("http") else ""   # links externos abrem em outra aba
-        photos.append(f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}{blank}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
-        rows.append(f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}{blank}>'
-                    f'<span>{main_count + 1:02d}</span><span>{title}</span></a></li>')
+        photo = (f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}{blank}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
+        row = (f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}{mark}{blank}>'
+               f'<span></span><span>{title}</span></a></li>')   # o número vem do scroll.js
+        rank = first.index(href) if href in first and not solo else len(first)
+        rows.append((rank, photo, row))
 
-    for sec in index_cols + big:
+    for sec in index_cols[:1] + big + index_cols[1:]:
         solo, before = sec in big, len(rows)
         cat, items, links = sec.get("title", ""), entries(sec), sec.get("links") or []
         tag = re.sub(r"[^a-z0-9]+", "-", cat.lower()).strip("-")
         if len(items) > 1 or len(links) > 1:
             filters.append(f'<a href="#{tag}" data-filter="{tag}">{html.escape(cat)}</a>')
+        cover = pages.get(sec.get("slug")) if solo else None
+        if cover:
+            img = cover.get("hover_image") or cover.get("thumbnail") or first_photo(cover)
+            if img and img_file(img):
+                add(f"/{sec['slug']}/", cover.get("title", cat), img, f"{len(items)} portraits", tag, False, mark=" data-cover")
+                main_count += 1
+                before += 1
         for slug, page in items:
             img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
             if img and img_file(img):
@@ -452,6 +489,8 @@ def scroll_page(index_cols, big, entries, pages):
                 add(l["url"], l.get("title") or l["url"], img if img and img_file(img) else NO_COVER, cat, tag, True,
                     video_embed(l["url"], pages))
         solo_counts.append(len(rows) - before)
+    rows.sort(key=lambda r: r[0])   # estável: depois dos destaques, vale a ordem das seções
+    photos, rows = [r[1] for r in rows], [r[2] for r in rows]
     steps = max(main_count, *solo_counts)   # a maior lista que pode aparecer de uma vez
     return (f'<link rel="stylesheet" href="/scroll.css?v={asset_version("scroll.css")}">'
             + '<div class="sc-step"></div>' * (steps - 1) + '<div class="sc-step last"></div>'
@@ -578,7 +617,7 @@ def main():
     urls = ["/"]
     for slug, page in pages.items():
         print("página:", slug)
-        body = render(page)
+        body = render_group(page, pages)
         thumb = page.get("thumbnail") or first_photo(page)
         write(f"{slug}/index.html", page_html(page.get("title", slug), body,
                                              desc=page.get("description") or text_of(page.get("content")),
@@ -599,7 +638,7 @@ def main():
 
     index_cols, big = [], []
     for sec in home.get("sections") or []:
-        if sec.get("slug"):
+        if sec.get("slug") and sec["slug"] not in pages:   # uma página com o mesmo endereço tem preferência
             write(f"{sec['slug']}/index.html", page_html(sec.get("title", ""),
                   f"<h1>{html.escape(sec.get('title', ''))}</h1>" + thumb_grid(entries(sec), cols=5)))
             urls.append(f"/{sec['slug']}/")
@@ -608,10 +647,10 @@ def main():
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
     write("index.html", page_html("", home_body, cls="home home-index"))
-    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, big, entries, pages), cls="page-scroll", body_attrs=" data-no-collapse"))
+    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, big, entries, pages, home.get("featured") or []), cls="page-scroll", body_attrs=" data-no-collapse"))
 
     for old, new in REDIRECTS.items():
-        if new in pages:
+        if os.path.exists(os.path.join(OUT, new, "index.html")):
             write(f"{old}/index.html", f'<!DOCTYPE html><meta http-equiv="refresh" content="0; url=/{new}/">'
                                        f'<link rel="canonical" href="/{new}/">')
     # 404 com links absolutos (é servido em qualquer endereço)

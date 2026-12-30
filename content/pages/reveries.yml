@@ -14,3 +14,7 @@ galleries:
     options:
       columns: 1
 narrow: true
+include:
+  - content/pages/flowers-for-the-distant.yml
+  - content/pages/flying-timber.yml
+include_style: gallery

@@ -11,20 +11,13 @@ sections:
       - content/pages/momentos-e-maculas.yml
       - content/pages/corrosive.yml
       - content/pages/bye-bye-brazil.yml
-      - content/pages/publications.yml
-      - content/pages/flying-timber.yml
-      - content/pages/flowers-for-the-distant.yml
-  - title: Assignments
-    slug: assigments
+  - title: Commissions
+    slug: commissions
     style: index
     show_on_home: true
     projects:
-      - content/pages/estelle.yml
+      - content/pages/mar.yml
       - content/pages/tabula-musica.yml
-      - content/pages/mey-x-mar.yml
-      - content/pages/rema-say.yml
-      - content/pages/maria-x-mar.yml
-      - content/pages/edgar-x-mar.yml
       - content/pages/music-portraits.yml
       - content/pages/zirkus-chnopf.yml
       - content/pages/corporate.yml
@@ -77,13 +70,14 @@ sections:
     show_on_home: true
     projects:
       - content/pages/reveries.yml
-  - title: Single Portraits
+  - title: Portraits
     slug: portraits
     style: big
     show_on_home: true
     projects:
       - content/pages/fritz.yml
       - content/pages/mildred.yml
+      - content/pages/estelle.yml
       - content/pages/artlu-bubble-the-dead-animal-gang.yml
       - content/pages/elea-nick.yml
       - content/pages/afi-sika.yml
@@ -100,4 +94,9 @@ sections:
     show_on_home: false
     projects:
       - content/pages/publications.yml
+featured:
+  - content/pages/everyone-has-a-plan-until-they-get-punched-in-the-mouth.yml
+  - content/pages/gigantes.yml
+  - content/pages/portraits.yml
+  - content/pages/mar.yml
 coming_next: ''
