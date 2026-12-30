@@ -201,6 +201,9 @@ content:
           values:
             - { value: pages, label: "Uma página embaixo da outra" }
             - { value: gallery, label: "Uma galeria só, com o nome na legenda" }
+      - name: include_link
+        label: Site do cliente (fica fixo no topo da página reunida)
+        type: string
       - name: include_skip
         label: Fotos que não entram aqui (só na galeria reunida)
         description: Continuam na página de origem; só não aparecem nesta.

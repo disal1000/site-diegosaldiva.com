@@ -6,6 +6,6 @@ galleries:
     layout: auto
     photos: []
 content: |
-  <columns><column><h2>Nina</h2></column><column><span class="caption">for MAR Design 2026</span></column></columns>
+  <h2><b>Nina</b></h2>
   <br>
   <div data-gallery="1"></div>

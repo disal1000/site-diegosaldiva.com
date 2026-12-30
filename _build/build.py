@@ -301,11 +301,15 @@ def render_group(page, pages):
         for s, p in subs:   # filtro com o nome curto: "Mey x MAR", dentro de MAR, vira "Mey"
             name = re.sub(r"\s+x\s+" + re.escape(page.get("title") or "") + r"\s*$", "", p.get("title", s), flags=re.I)
             key = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-") or s
-            links.append(f'<a href="#{key}" data-filter="{key}">{html.escape(name)}</a>')
-            secs.append(f'<section class="inc" data-tags="{key}">{render(p)}</section>')
-        nav = ('<nav class="filters inc-filters" aria-label="Filter"><a href="#" data-filter="" class="on">All</a>'
-               + "".join(links) + "</nav>") if len(subs) > 1 else ""
-        return render(page) + nav + "".join(secs)
+            links.append(f'<a href="#{key}" data-filter="{key}"{"" if secs else ' class="on"'}>{html.escape(name)}</a>')
+            secs.append(f'<section class="inc{" t-hidden" if secs else ""}" data-tags="{key}">{render(p)}</section>')
+        # barra fixa: título, um nome por trabalho (abre no primeiro) e o site do cliente
+        site = (page.get("include_link") or "").strip()
+        site = (f'<a class="inc-site" href="{html.escape(site)}" target="_blank" rel="noopener">'
+                f'{html.escape(re.sub(r"^https?://|/$", "", site))}</a>') if site else ""
+        nav = f'<nav class="filters" aria-label="Filter">{"".join(links)}</nav>' if len(subs) > 1 else ""
+        own = render({**page, "content": re.sub(r"<h1>.*?</h1>", "", page.get("content") or "", count=1, flags=re.S)})
+        return f'<div class="inc-bar"><h1>{html.escape(page.get("title", ""))}</h1>{nav}{site}</div>{own}{"".join(secs)}'
     # uma galeria só, com o nome de cada trabalho na legenda
     skip = page.get("include_skip") or []
     photos, caps, own = [], [], [p for g in page.get("galleries") or [] for p in g.get("photos") or []]

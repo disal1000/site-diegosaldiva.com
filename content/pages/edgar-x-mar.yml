@@ -4,15 +4,9 @@ tags:
   - assignments
 thumbnail: /img/MAR-Mey-56.jpg
 content: |
-  <columns><column><h2>Edgar<br>
-  <photo src="/img/MAR---Edgar-Cizero-47.jpg" width="30%" zoom></photo><br>
-  </h2></column><column><span class="caption">2018<br>
-  <br>
-
-  <sup><a href="http://www.mardesign.ch">www.mardesign.ch<br></a></sup>
-
-  <br>
-  </span></column></columns><br>
+  <h2><b>Edgar</b><br>
+  <photo src="/img/MAR---Edgar-Cizero-47.jpg" width="14.7%" zoom></photo><br>
+  </h2><br>
   <br>
   <div data-gallery="1"></div>
 galleries:

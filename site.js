@@ -182,7 +182,7 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
   function apply() {
     var tag = decodeURIComponent(location.hash.slice(1));
     var known = Array.prototype.some.call(links, function (a) { return a.dataset.filter === tag; });
-    if (!known) tag = '';
+    if (!known) tag = links[0].dataset.filter;   // All na home; o primeiro trabalho nas páginas reunidas
     links.forEach(function (a) { a.classList.toggle('on', a.dataset.filter === tag); });
     items.forEach(function (it) {
       var show = !tag || (' ' + it.dataset.tags + ' ').indexOf(' ' + tag + ' ') >= 0;
@@ -200,12 +200,7 @@ document.querySelectorAll('.g-slideshow').forEach(function (s) {
     var tag = a.dataset.filter;
     history.replaceState(null, '', tag ? '#' + tag : location.pathname + location.search);
     apply();
-    // páginas reunidas (MAR): a linha de filtros é fixa, então a troca volta ao começo do trabalho escolhido
-    if (bar.classList.contains('inc-filters')) {
-      var first = document.querySelector('.inc:not(.t-hidden)');
-      var y = first.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - document.querySelector('.site-header').offsetHeight;
-      if (window.scrollY > y) window.scrollTo({ top: y, behavior: 'instant' });
-    }
+    if (bar.closest('.inc-bar')) window.scrollTo({ top: 0, behavior: 'instant' });   // páginas reunidas (MAR)
   });
   window.addEventListener('hashchange', apply);
   apply();
