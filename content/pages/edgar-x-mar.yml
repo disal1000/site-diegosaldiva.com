@@ -5,7 +5,7 @@ tags:
 thumbnail: /img/MAR-Mey-56.jpg
 content: |
   <h2><b>Edgar</b><br>
-  <photo src="/img/MAR---Edgar-Cizero-47.jpg" width="30%" zoom></photo><br>
+  <photo src="/img/MAR---Edgar-Cizero-47.jpg" width="30%" zoom drag></photo><br>
   </h2><br>
   <br>
   <div data-gallery="1"></div>

@@ -5,7 +5,7 @@ thumbnail: /img/MAR---Maria-Guta-162.jpg
 content: |
   <h2><b>Maria</b></h2>
   <br>
-  <div data-gallery="1"></div><photo src="/img/MAR-Mey-36.jpg" zoom></photo><div data-gallery="2"></div><br>
+  <div data-gallery="1"></div><photo src="/img/MAR-Mey-36.jpg" zoom drag></photo><div data-gallery="2"></div><br>
   <br>
 galleries:
 - type: freeform
