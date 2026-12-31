@@ -47,3 +47,6 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
   .sc-photo img { max-width: 82vw; max-height: 50vh; }
   .sc-now { left: 6vw; right: 6vw; top: 73vh; }
 }
+
+.page-scroll .sc-all { margin-left: 1.2em; color: inherit; pointer-events: auto; }
+.page-scroll .sc-all:hover { text-decoration: underline; opacity: 1; }

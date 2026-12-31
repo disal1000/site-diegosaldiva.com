@@ -463,14 +463,14 @@ NO_COVER = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
 
 
 def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
-    """Página /scroll/: uma foto grande por vez, com a lista de projetos e filtros.
+    """Home "Rolagem": uma foto grande por vez, com a lista de projetos e filtros.
     Links soltos (Video) e listas grandes (Portraits) não entram na lista principal: aparecem apenas
     pelo próprio filtro. Se a lista grande tiver uma página com o mesmo endereço (/portraits/),
     essa página a representa em All. "featured" (painel) escolhe os primeiros da lista."""
     rows, filters, main_count, solo_counts = [], [], 0, [0]
     first = [f"/{os.path.splitext(os.path.basename(str(r)))[0]}/" for r in featured]
 
-    def add(href, title, img, cat, tag, solo, embed="", mark=""):
+    def add(href, title, img, cat, tag, solo, embed="", mark="", see_all=""):
         w, h = (1600, 900) if img == NO_COVER else dims(img)
         off = " hidden" if solo else ""
         title = html.escape(title)
@@ -482,6 +482,8 @@ def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
         sub = html.escape(" — ".join(x for x in [cat, f"{n} photos" if n > 1 else ""] if x))
         row = (f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-sub="{sub}" data-tag="{tag}"{" data-solo" if solo else ""}{mark}{blank}>'
                f'<span></span><span>{title}</span></a></li>')   # o número vem do scroll.js
+        if see_all:
+            row = row.replace(' data-tag=', f' data-all="{see_all}" data-tag=', 1)
         rank = first.index(href) if href in first and not solo else len(first)
         rows.append((rank, photo, row))
 
@@ -495,13 +497,13 @@ def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
         if cover:
             img = cover.get("hover_image") or cover.get("thumbnail") or first_photo(cover)
             if img and img_file(img):
-                add(f"/{sec['slug']}/", cover.get("title", cat), img, "", tag, False, mark=" data-cover")
+                add(f"/{sec['slug']}/", cover.get("title", cat), img, "", tag, False, mark=" data-cover", see_all=f"/{sec['slug']}/")
                 main_count += 1
                 before += 1
         for slug, page in items:
             img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
             if img and img_file(img):
-                add(f"/{slug}/", page.get("title", slug), img, cat, tag, solo)
+                add(f"/{slug}/", page.get("title", slug), img, cat, tag, solo, see_all=f"/{sec['slug']}/" if cover else "")
                 main_count += not solo
         for l in links:
             if l.get("url"):
@@ -517,7 +519,7 @@ def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
             + f'<div class="sc-stage">{"".join(photos)}<div class="sc-side" style="--count:{steps}">'
               f'<nav class="filters" aria-label="Filter projects"><a href="#" data-filter="" class="on">All</a>{"".join(filters)}</nav>'
               f'<div class="sc-wrap"><span class="sc-mark" aria-hidden="true"></span><ul class="sc-list">{"".join(rows)}</ul></div></div>'
-              '<div class="sc-now" aria-live="polite"><h1></h1><p></p></div></div>'
+              '<div class="sc-now" aria-live="polite"><h1></h1><p><span></span><a class="sc-all" hidden></a></p></div></div>'
             + f'<script src="/scroll-glass.js?v={asset_version("scroll-glass.js")}" defer></script>'
               f'<script src="/scroll.js?v={asset_version("scroll.js")}" defer></script>')
 
@@ -575,6 +577,8 @@ def build_menu(home):
         if len(refs) == 1 and not sec.get("links"):   # seção de um projeto só: vai direto a ele, com o nome dele
             slug = os.path.splitext(os.path.basename(str(refs[0])))[0]
             title, href = load(os.path.join(ROOT, "content", "pages", f"{slug}.yml")).get("title", title), f"/{slug}/"
+        elif sec.get("style") != "big":   # as outras abrem a home já filtrada
+            href = f"/#{tag}"
         rows.append((sec.get("style") != "big", f'<li><a href="{href}" data-tag="{tag}">{html.escape(title)}</a></li>'))
     if len(rows) > 1:   # Portraits (lista grande) logo depois da primeira seção
         rows = rows[:1] + sorted(rows[1:], key=lambda r: r[0])
@@ -631,7 +635,7 @@ def page_html(title, body, desc="", cls="", og_img=None, body_attrs=""):
 def relativize(path, content):
     """Links absolutos (/x) viram relativos: funciona no domínio e no endereço de teste."""
     pre = "../" * path.count("/") or "./"
-    content = re.sub(r'((?:href|src|data-zoom|data-img)=")/(?!/)', lambda m: m.group(1) + pre, content)
+    content = re.sub(r'((?:href|src|data-zoom|data-img|data-all)=")/(?!/)', lambda m: m.group(1) + pre, content)
     return content.replace("url=/", "url=" + pre)
 
 
@@ -696,8 +700,13 @@ def main():
             continue
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
-    write("index.html", page_html("", home_body, cls="home home-index"))
-    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, big, entries, pages, home.get("featured") or [], counts), cls="page-scroll", body_attrs=" data-no-collapse"))
+    # três desenhos de home já testados: Grade (site atual), Índice (texto) e Rolagem, que é a home daqui
+    write("index.html", page_html("", scroll_page(index_cols, big, entries, pages, home.get("featured") or [], counts),
+                                  cls="page-scroll", body_attrs=" data-no-collapse"))
+    write("indice/index.html", page_html("Index", home_body, cls="home home-index"))
+    write("scroll/index.html", '<!DOCTYPE html><title>Diego Saldiva</title><link rel="canonical" href="/">'
+                               '<script>location.replace("../" + location.hash)</script>'
+                               '<noscript><meta http-equiv="refresh" content="0; url=/"></noscript>')
 
     for old, new in REDIRECTS.items():
         if os.path.exists(os.path.join(OUT, new, "index.html")):

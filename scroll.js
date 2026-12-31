@@ -1,4 +1,4 @@
-// Página de teste /scroll/: a posição da rolagem escolhe a foto no centro, a linha ativa e o título.
+// Home "Rolagem": a posição da rolagem escolhe a foto no centro, a linha ativa e o título.
 // A lista fica parada e inteira; os filtros (All / Personal / Assignments) reduzem lista e fotos.
 (function () {
   var stage = document.querySelector('.sc-stage');
@@ -8,7 +8,7 @@
   });
   var items = all, photos = [], pos = -1, active = -1, timer, last = 0;
   var list = stage.querySelector('.sc-list'), mark = stage.querySelector('.sc-mark'), bar = stage.querySelector('.filters');
-  var now = stage.querySelector('.sc-now'), h1 = now.querySelector('h1'), sub = now.querySelector('p');
+  var now = stage.querySelector('.sc-now'), h1 = now.querySelector('h1'), sub = now.querySelector('p span'), seeAll = now.querySelector('.sc-all');
   var steps = document.querySelectorAll('.sc-step'), stepEl = steps[0];
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var GAP = .67;      // distância entre as fotos (fração da altura da tela)
@@ -27,6 +27,9 @@
     timer = setTimeout(function () {
       h1.textContent = items[i].row.dataset.title;
       sub.textContent = items[i].row.dataset.sub;
+      var all = items[i].row.dataset.all;   // retratos: atalho para a página com todos
+      seeAll.hidden = !all;
+      if (all) { seeAll.href = all; seeAll.textContent = 'See all portraits →'; }
       now.classList.remove('swap');
     }, still ? 0 : 160);
   }
