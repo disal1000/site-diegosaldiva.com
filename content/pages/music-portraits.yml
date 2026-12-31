@@ -14,20 +14,17 @@ content: |
   <br>
   <div data-gallery="2"></div><br>
   <hr /><br>
-  <columns><column><h2>Artlu Bubble and The Animal Gang</h2></column><column></column></columns><br>
+  <columns><column><h2>Coleton</h2></column><column></column></columns><br>
   <div data-gallery="3"></div><br>
   <hr /><br>
-  <columns><column><h2>Mildred Aubray</h2></column><column></column></columns><br>
+  <columns><column><h2>Mildred Aubry</h2></column><column></column></columns><br>
   <div data-gallery="4"></div><br>
   <hr /><br>
-  <columns><column><h2>Mildred Aubry</h2></column><column></column></columns><br>
+  <columns><column><h2>Afi Saki</h2></column><column></column></columns><br>
   <div data-gallery="5"></div><br>
   <hr /><br>
-  <columns><column><h2>Afi Saki</h2></column><column></column></columns><br>
-  <div data-gallery="6"></div><br>
-  <hr /><br>
   <columns><column><h2>Elea Nick</h2></column><column></column></columns><br>
-  <div data-gallery="7"></div>
+  <div data-gallery="6"></div>
 galleries:
 - type: justify
   photos:
@@ -51,14 +48,6 @@ galleries:
   - /img/COLETON---433.jpg
   - /img/COLETON---201.jpg
   - /img/COLETON---99.jpg
-  options:
-    row_height: 37.7
-- type: justify
-  photos:
-  - /img/horizontal.svg
-  - /img/vertical.svg
-  - /img/square.svg
-  - /img/vertical.svg
   options:
     row_height: 37.7
 - type: justify
