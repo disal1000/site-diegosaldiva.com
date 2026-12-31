@@ -10,6 +10,7 @@ include:
   - content/pages/fritz.yml
   - content/pages/estelle.yml
   - content/pages/artlu-bubble-the-dead-animal-gang.yml
+  - content/pages/coleton.yml
   - content/pages/elea-nick.yml
   - content/pages/afi-sika.yml
   - content/pages/rema-say.yml
@@ -21,6 +22,8 @@ include:
   - content/pages/bastian-baker.yml
 include_style: gallery
 include_skip:
+  - /img/COLETON---433.jpg
+  - /img/COLETON---201.jpg
   - /img/Rema-Say--236.jpg
   - /img/Rema-Say--494.jpg
   - /img/Rema-Say--605.jpg

@@ -1,0 +1,18 @@
+title: Coleton
+tags:
+  - portraits
+thumbnail: /img/COLETON---99.jpg
+hover_image: /img/COLETON---99.jpg
+content: |
+  <h1>Coleton</h1>
+  <br>
+  <div data-gallery="1"></div>
+galleries:
+  - type: grid
+    photos:
+      - /img/COLETON---99.jpg
+      - /img/COLETON---433.jpg
+      - /img/COLETON---201.jpg
+    options:
+      columns: 1
+narrow: true
