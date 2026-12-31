@@ -462,7 +462,7 @@ NO_COVER = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
             "height='900' fill='%23cfcbc2'/%3E%3C/svg%3E")
 
 
-def scroll_page(index_cols, big, entries, pages, featured=()):
+def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
     """Página /scroll/: uma foto grande por vez, com a lista de projetos e filtros.
     Links soltos (Video) e listas grandes (Portraits) não entram na lista principal: aparecem apenas
     pelo próprio filtro. Se a lista grande tiver uma página com o mesmo endereço (/portraits/),
@@ -477,7 +477,10 @@ def scroll_page(index_cols, big, entries, pages, featured=()):
         play = f' data-embed="{html.escape(embed)}"' if embed else ""
         blank = ' target="_blank" rel="noopener"' if href.startswith("http") else ""   # links externos abrem em outra aba
         photo = (f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}{blank}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
-        row = (f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-cat="{html.escape(cat)}" data-tag="{tag}"{" data-solo" if solo else ""}{mark}{blank}>'
+        # linha sob o título: categoria e número de fotos (só a categoria quando há uma foto só, e nos vídeos)
+        n = (counts or {}).get(href.strip("/"), 0)
+        sub = html.escape(" — ".join(x for x in [cat, f"{n} photos" if n > 1 else ""] if x))
+        row = (f'<li{off}><a href="{html.escape(href)}" data-title="{title}" data-sub="{sub}" data-tag="{tag}"{" data-solo" if solo else ""}{mark}{blank}>'
                f'<span></span><span>{title}</span></a></li>')   # o número vem do scroll.js
         rank = first.index(href) if href in first and not solo else len(first)
         rows.append((rank, photo, row))
@@ -492,7 +495,7 @@ def scroll_page(index_cols, big, entries, pages, featured=()):
         if cover:
             img = cover.get("hover_image") or cover.get("thumbnail") or first_photo(cover)
             if img and img_file(img):
-                add(f"/{sec['slug']}/", cover.get("title", cat), img, f"{len(items)} portraits", tag, False, mark=" data-cover")
+                add(f"/{sec['slug']}/", cover.get("title", cat), img, "", tag, False, mark=" data-cover")
                 main_count += 1
                 before += 1
         for slug, page in items:
@@ -657,10 +660,11 @@ def main():
     global MENU
     MENU = build_menu(home)
 
-    urls = ["/"]
+    urls, counts = ["/"], {}   # counts: quantas fotos cada página mostra de fato
     for slug, page in pages.items():
         print("página:", slug)
         body = render_group(page, pages)
+        counts[slug] = len(set(re.findall(r'<img src="(/img/[^"]+)"', body)) - set(re.findall(r'<img src="(/img/[^"]+\.svg)"', body)))
         thumb = page.get("thumbnail") or first_photo(page)
         write(f"{slug}/index.html", page_html(page.get("title", slug), body,
                                              desc=page.get("description") or text_of(page.get("content")),
@@ -690,7 +694,7 @@ def main():
         (big if sec.get("style") == "big" else index_cols).append(sec)
     home_body = home_index(index_cols, big, entries, home.get("coming_next"))
     write("index.html", page_html("", home_body, cls="home home-index"))
-    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, big, entries, pages, home.get("featured") or []), cls="page-scroll", body_attrs=" data-no-collapse"))
+    write("scroll/index.html", page_html("Scroll", scroll_page(index_cols, big, entries, pages, home.get("featured") or [], counts), cls="page-scroll", body_attrs=" data-no-collapse"))
 
     for old, new in REDIRECTS.items():
         if os.path.exists(os.path.join(OUT, new, "index.html")):

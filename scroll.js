@@ -26,7 +26,7 @@
     now.classList.add('swap'); clearTimeout(timer);
     timer = setTimeout(function () {
       h1.textContent = items[i].row.dataset.title;
-      sub.textContent = items[i].row.dataset.cat + ' — ' + (i + 1) + ' / ' + items.length;
+      sub.textContent = items[i].row.dataset.sub;
       now.classList.remove('swap');
     }, still ? 0 : 160);
   }
