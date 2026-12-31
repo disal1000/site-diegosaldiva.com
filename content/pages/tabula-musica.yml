@@ -3,9 +3,7 @@ tags:
   - assignments
 thumbnail: /img/Tabula-Musica-Noel_16-1.jpg
 content: |
-  <columns><column><h2>Tabula Musica</h2></column><column><span class="caption">
-  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas in tortor risus. Praesent rhoncus neque a nulla volutpat, sit amet molestie nisi luctus. Vivamus sit amet pellentesque tortor. Maecenas quis egestas urna. Morbi volutpat risus in lacinia volutpat. Nulla placerat faucibus erat ac tempor. Praesent et urna at arcu viverra vulputate eget hendrerit odio.<br>
-  </span></column></columns><br>
+  <columns><column><h2>Tabula Musica</h2></column><column></column></columns><br>
   <br>
   <div data-gallery="1"></div>
 galleries:
