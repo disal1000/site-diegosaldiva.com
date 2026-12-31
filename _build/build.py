@@ -536,7 +536,10 @@ def home_index(index_cols, big, entries, coming_next):
         half = (len(items) + 1) // 2
         lists = "".join("<ul>" + "".join(hover_link(slug, page, big=True) for slug, page in part) + "</ul>"
                         for part in (items[:half], items[half:]) if part)
-        out += (f'<hr class="hi-rule"><p class="hi-sub">{html.escape(sec.get("title", ""))}</p>'
+        name = html.escape(sec.get("title", ""))
+        if sec.get("slug"):
+            name = f'<a href="/{sec["slug"]}/">{name} →</a>'
+        out += (f'<hr class="hi-rule"><p class="hi-sub">{name}</p>'
                 f'<section class="hi-big">{lists}</section>\n')
     note = (coming_next or "").strip()
     if note:
