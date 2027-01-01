@@ -59,6 +59,6 @@ html.show-open { overflow: hidden; }
 .sc-show img { display: block; max-width: min(84vw, 1400px); max-height: calc(100vh - 170px); width: auto; height: auto; cursor: pointer; }
 .sc-show.one img { cursor: zoom-out; }
 .sc-x { position: absolute; right: -8px; bottom: 100%; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 28px/44px var(--sans); cursor: pointer; }
-.sc-show p { display: flex; justify-content: space-between; gap: 1.2em; margin: 0; padding: 11px 0 13px; font: 400 17px/1.3 var(--serif); color: var(--ink); }
+.sc-show p { display: flex; justify-content: space-between; gap: 1.2em; margin: 0; padding: 11px 0 13px; font: 400 14px/1.3 var(--serif); color: var(--ink); }
 .sc-show b { font-weight: 400; }
-@media (max-width: 700px) { .sc-show { padding-top: 60px; } .sc-show img { max-width: calc(94vw - 20px); max-height: calc(100vh - 260px); } .sc-frame { padding: 10px 10px 0; } .sc-show p { font-size: 18px; } }
+@media (max-width: 700px) { .sc-show { padding-top: 60px; } .sc-show img { max-width: calc(94vw - 20px); max-height: calc(100vh - 260px); } .sc-frame { padding: 10px 10px 0; } .sc-show p { font-size: 15px; } }
