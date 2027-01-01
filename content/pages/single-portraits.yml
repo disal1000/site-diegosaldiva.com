@@ -1,0 +1,12 @@
+title: Single Portraits
+tags:
+  - portraits
+thumbnail: /img/2016---Digri002.jpg
+hover_image: /img/2016---Digri002.jpg
+content: |
+  <h1>Single Portraits</h1>
+include:
+  - content/pages/digri.yml
+  - content/pages/elea-nick.yml
+  - content/pages/groom.yml
+include_style: gallery

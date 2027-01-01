@@ -80,15 +80,13 @@ sections:
       - content/pages/estelle.yml
       - content/pages/artlu-bubble-the-dead-animal-gang.yml
       - content/pages/coleton.yml
-      - content/pages/elea-nick.yml
       - content/pages/afi-sika.yml
       - content/pages/rema-say.yml
       - content/pages/daddy.yml
-      - content/pages/digri.yml
       - content/pages/mimi.yml
       - content/pages/twenties.yml
-      - content/pages/groom.yml
       - content/pages/bastian-baker.yml
+      - content/pages/single-portraits.yml
   - title: Publication
     slug: publication
     style: index

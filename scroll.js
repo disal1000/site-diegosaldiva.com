@@ -68,14 +68,13 @@
   // slideshow de uma pessoa (Portraits) por cima da home; fecha no ×, no fundo ou com Esc
   var show = null;
   function openShow(i) {
-    var list = items[i].photo.dataset.slides.split(' '), k = 0, x0 = null, back = document.activeElement;
+    var list = items[i].photo.dataset.slides.split(' '), names = (items[i].photo.dataset.names || '').split('|'), k = 0, x0 = null, back = document.activeElement;
     show = document.createElement('div'); show.className = 'sc-show'; show.tabIndex = -1;
     show.setAttribute('role', 'dialog'); show.setAttribute('aria-modal', 'true'); show.setAttribute('aria-label', items[i].row.dataset.title);
     show.innerHTML = '<div class="sc-frame"><img alt=""><button type="button" class="sc-x" aria-label="Close">×</button><p><b></b><span></span></p></div>';
     var img = show.querySelector('img');
-    show.querySelector('b').textContent = items[i].row.dataset.title;
     function go(n) {
-      k = (n + list.length) % list.length; img.src = list[k];
+      k = (n + list.length) % list.length; img.src = list[k]; show.querySelector('b').textContent = names[k] || items[i].row.dataset.title;
       show.querySelector('span').textContent = list.length > 1 ? (k + 1) + ' / ' + list.length : '';
       if (list.length > 1) new Image().src = list[(k + 1) % list.length];
     }

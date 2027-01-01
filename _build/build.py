@@ -260,6 +260,21 @@ def all_photos(page):
     for g in page.get("galleries") or []:
         out += [p for p in g.get("photos") or [] if p]
     out += re.findall(r'<photo[^>]*src="([^"]+)"', page.get("content") or "")
+    for _, ph in named_photos(page) if page.get("include") else []:
+        out.append(ph)
+    return out
+
+
+PAGES = {}   # todas as páginas, preenchido em main()
+
+
+def named_photos(page):
+    """(nome, foto) de cada foto das páginas reunidas, começando pela foto de capa de cada uma.
+    Um grupo dentro de outro (Single Portraits em Portraits) mantém o nome de cada pessoa."""
+    out = []
+    for s, p in included(page, PAGES):
+        out += named_photos(p) if p.get("include") else [
+            (p.get("title", s), ph) for ph in dict.fromkeys([p.get("hover_image")] + all_photos(p)) if ph]
     return out
 
 
@@ -316,12 +331,10 @@ def render_group(page, pages):
     # uma galeria só, com o nome de cada trabalho na legenda
     skip = page.get("include_skip") or []
     photos, caps, own = [], [], [p for g in page.get("galleries") or [] for p in g.get("photos") or []]
-    for title, group in [("", own)] + [
-            (p.get("title", s), [p.get("hover_image")] + all_photos(p)) for s, p in subs]:   # abre com a foto escolhida para a home
-        for ph in group:
-            if ph and ph not in photos and ph not in skip and ok(ph) and not ph.endswith(".svg"):
-                photos.append(ph)
-                caps.append({"image": ph, "text": title})
+    for title, ph in [("", p) for p in own] + named_photos(page):
+        if ph not in photos and ph not in skip and ok(ph) and not ph.endswith(".svg"):
+            photos.append(ph)
+            caps.append({"image": ph, "text": title})
     head = re.sub(r'<div data-gallery="\d+">\s*</div>', "", page.get("content") or "")
     gallery = {"photos": photos, "captions": caps, "options": {"row_height": 34}}
     return render({**page, "content": head, "galleries": []}) + f'<div class="inc-gallery">{g_justify(gallery)}</div>'
@@ -478,6 +491,9 @@ def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
         blank = ' target="_blank" rel="noopener"' if href.startswith("http") else ""   # links externos abrem em outra aba
         if slides:   # abre as fotos aqui mesmo, sem sair da home (caminhos sem a barra inicial: a home fica na raiz)
             play = f' data-slides="{html.escape(" ".join(urllib.parse.quote(p.lstrip("/")) for p in slides))}"'
+            names = dict((ph, t) for t, ph in named_photos(PAGES.get(href.strip("/"), {})))
+            if names:   # grupo: a legenda muda com a foto
+                play += f' data-names="{html.escape("|".join(names.get(p, "") for p in slides))}"'
         photo = (f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}{blank}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
         # linha sob o título: categoria e número de fotos (só a categoria quando há uma foto só, e nos vídeos)
         n = (counts or {}).get(href.strip("/"), 0)
@@ -666,6 +682,7 @@ def main():
     for f in sorted(os.listdir(pdir)):
         if f.endswith((".yml", ".yaml")):
             pages[os.path.splitext(f)[0]] = load(os.path.join(pdir, f))
+    PAGES.update(pages)
     home = load(os.path.join(ROOT, "content", "home.yml"))
     global MENU
     MENU = build_menu(home)

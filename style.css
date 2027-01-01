@@ -387,7 +387,7 @@ html.menu-open { overflow: hidden; }
   .inc-bar .filters { order: 1; flex: 0 0 100%; justify-content: flex-start; font-size: 17px; }
 }
 .inc-gallery .g-justify { gap: 4rem 2.4rem; margin-top: 3rem; }
-.inc-gallery .caption { margin-top: .9rem; font-family: var(--sans); font-size: 1.35rem; }
+.inc-gallery .caption { margin-top: .9rem; font-family: var(--serif); font-size: 1.65rem; line-height: 1.3; }
 
 /* celular: a foto de abertura da Rema Say ocupa a largura toda, como as da galeria */
 @media (max-width: 700px) { .page-rema-say .page-content > .mi { width: 100% !important; } }
