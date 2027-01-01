@@ -71,7 +71,7 @@
     var list = items[i].photo.dataset.slides.split(' '), k = 0, x0 = null, back = document.activeElement;
     show = document.createElement('div'); show.className = 'sc-show'; show.tabIndex = -1;
     show.setAttribute('role', 'dialog'); show.setAttribute('aria-modal', 'true'); show.setAttribute('aria-label', items[i].row.dataset.title);
-    show.innerHTML = '<div class="sc-frame"><img alt=""><button type="button" class="sc-x" aria-label="Close">×</button></div><p><b></b><span></span></p>';
+    show.innerHTML = '<div class="sc-frame"><img alt=""><button type="button" class="sc-x" aria-label="Close">×</button><p><b></b><span></span></p></div>';
     var img = show.querySelector('img');
     show.querySelector('b').textContent = items[i].row.dataset.title;
     function go(n) {

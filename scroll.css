@@ -51,13 +51,14 @@ html:has(.page-scroll) { scroll-snap-type: y mandatory; }
 .page-scroll .sc-all { margin-left: 1.2em; color: inherit; pointer-events: auto; }
 .page-scroll .sc-all:hover { text-decoration: underline; opacity: 1; }
 
-/* slideshow por cima da home (retratos) */
+/* slideshow por cima da home (retratos): a página continua à vista em volta; nome e contagem ficam na borda branca */
 html.show-open { overflow: hidden; }
-.sc-show { position: fixed; inset: 0; z-index: 3500; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(241, 239, 234, .97); outline: 0; }
-.sc-frame { position: relative; line-height: 0; }
-.sc-show img { max-width: min(86vw, 1400px); max-height: calc(100vh - 150px); width: auto; height: auto; border: 16px solid #fff; box-sizing: border-box; cursor: pointer; }
+.show-open .sc-now, .show-open .sc-photo.on { visibility: hidden !important; }
+.sc-show { position: fixed; inset: 0; z-index: 3500; display: flex; align-items: center; justify-content: center; padding-top: 30px; box-sizing: border-box; outline: 0; }
+.sc-frame { position: relative; padding: 16px 16px 0; background: #fff; }
+.sc-show img { display: block; max-width: min(84vw, 1400px); max-height: calc(100vh - 170px); width: auto; height: auto; cursor: pointer; }
 .sc-show.one img { cursor: zoom-out; }
-.sc-x { position: absolute; right: -6px; bottom: 100%; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 28px/44px var(--sans); cursor: pointer; }
-.sc-show p { display: flex; gap: 1.2em; margin: 16px 0 0; font: 500 14px/1.4 var(--sans); color: var(--ink); }
+.sc-x { position: absolute; right: -8px; bottom: 100%; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 400 28px/44px var(--sans); cursor: pointer; }
+.sc-show p { display: flex; justify-content: space-between; gap: 1.2em; margin: 0; padding: 11px 0 13px; font: 500 13.4px/1.3 var(--sans); color: var(--ink); }
 .sc-show b { font-weight: 600; }
-@media (max-width: 700px) { .sc-show img { max-width: 94vw; border-width: 10px; } .sc-show p { font-size: 15px; } }
+@media (max-width: 700px) { .sc-show { padding-top: 60px; } .sc-show img { max-width: calc(94vw - 20px); max-height: calc(100vh - 260px); } .sc-frame { padding: 10px 10px 0; } .sc-show p { font-size: 14px; } }
