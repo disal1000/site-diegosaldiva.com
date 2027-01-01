@@ -470,12 +470,14 @@ def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
     rows, filters, main_count, solo_counts = [], [], 0, [0]
     first = [f"/{os.path.splitext(os.path.basename(str(r)))[0]}/" for r in featured]
 
-    def add(href, title, img, cat, tag, solo, embed="", mark="", see_all=""):
+    def add(href, title, img, cat, tag, solo, embed="", mark="", see_all="", slides=()):
         w, h = (1600, 900) if img == NO_COVER else dims(img)
         off = " hidden" if solo else ""
         title = html.escape(title)
         play = f' data-embed="{html.escape(embed)}"' if embed else ""
         blank = ' target="_blank" rel="noopener"' if href.startswith("http") else ""   # links externos abrem em outra aba
+        if slides:   # abre as fotos aqui mesmo, sem sair da home (caminhos sem a barra inicial: a home fica na raiz)
+            play = f' data-slides="{html.escape(" ".join(urllib.parse.quote(p.lstrip("/")) for p in slides))}"'
         photo = (f'<a class="sc-photo" href="{html.escape(href)}" aria-hidden="true"{off}{play}{blank}><img data-img="{img}" width="{w}" height="{h}" alt=""></a>')
         # linha sob o título: categoria e número de fotos (só a categoria quando há uma foto só, e nos vídeos)
         n = (counts or {}).get(href.strip("/"), 0)
@@ -503,7 +505,8 @@ def scroll_page(index_cols, big, entries, pages, featured=(), counts=None):
         for slug, page in items:
             img = page.get("hover_image") or page.get("thumbnail") or first_photo(page)
             if img and img_file(img):
-                add(f"/{slug}/", page.get("title", slug), img, cat, tag, solo, see_all=f"/{sec['slug']}/" if cover else "")
+                add(f"/{slug}/", page.get("title", slug), img, cat, tag, solo, see_all=f"/{sec['slug']}/" if cover else "",
+                    slides=[p for p in dict.fromkeys([img] + all_photos(page)) if p.startswith("/") and img_file(p)] if solo else ())
                 main_count += not solo
         for l in links:
             if l.get("url"):

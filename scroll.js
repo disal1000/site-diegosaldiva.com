@@ -65,9 +65,48 @@
     player.appendChild(f); player.appendChild(x); stage.appendChild(player);
     playing = i; stage.classList.add('is-playing');
   }
-  function plays(e, i) {   // true se o clique virou vídeo; com Ctrl/Cmd/Shift o link abre normalmente
-    if (i !== active || !items[i].photo.dataset.embed || e.metaKey || e.ctrlKey || e.shiftKey) return false;
-    e.preventDefault(); play(i); return true;
+  // slideshow de uma pessoa (Portraits) por cima da home; fecha no ×, no fundo ou com Esc
+  var show = null;
+  function openShow(i) {
+    var list = items[i].photo.dataset.slides.split(' '), k = 0, x0 = null, back = document.activeElement;
+    show = document.createElement('div'); show.className = 'sc-show'; show.tabIndex = -1;
+    show.setAttribute('role', 'dialog'); show.setAttribute('aria-modal', 'true'); show.setAttribute('aria-label', items[i].row.dataset.title);
+    show.innerHTML = '<div class="sc-frame"><img alt=""><button type="button" class="sc-x" aria-label="Close">×</button></div><p><b></b><span></span></p>';
+    var img = show.querySelector('img');
+    show.querySelector('b').textContent = items[i].row.dataset.title;
+    function go(n) {
+      k = (n + list.length) % list.length; img.src = list[k];
+      show.querySelector('span').textContent = list.length > 1 ? (k + 1) + ' / ' + list.length : '';
+      if (list.length > 1) new Image().src = list[(k + 1) % list.length];
+    }
+    function key(e) {
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') go(k + 1);
+      else if (e.key === 'ArrowLeft') go(k - 1);
+      else if (e.key === 'Tab') { e.preventDefault(); show.querySelector('.sc-x').focus(); }
+    }
+    function close() {
+      show.remove(); show = null; document.removeEventListener('keydown', key);
+      document.documentElement.classList.remove('show-open'); if (back && back.focus) back.focus({ preventScroll: true });
+    }
+    show.classList.toggle('one', list.length < 2);
+    img.addEventListener('click', function (e) {   // metade direita avança, esquerda volta
+      if (list.length < 2) return close();
+      var r = img.getBoundingClientRect(); go(e.clientX > r.left + r.width / 2 ? k + 1 : k - 1);
+    });
+    show.addEventListener('click', function (e) { if (show && (e.target === show || e.target.className === 'sc-x')) close(); });
+    show.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    show.addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - x0;
+      if (list.length > 1 && Math.abs(dx) > 40) { e.preventDefault(); go(dx < 0 ? k + 1 : k - 1); }
+    });
+    document.addEventListener('keydown', key);
+    go(0); document.body.appendChild(show); document.documentElement.classList.add('show-open'); show.focus();
+  }
+  function plays(e, i) {   // true se o clique abriu vídeo ou slideshow; com Ctrl/Cmd/Shift o link abre normalmente
+    var data = items[i].photo.dataset;
+    if (i !== active || !(data.embed || data.slides) || e.metaKey || e.ctrlKey || e.shiftKey) return false;
+    e.preventDefault(); if (data.embed) play(i); else openShow(i); return true;
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') stop(); });
   function filter(tag) {
