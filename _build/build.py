@@ -23,7 +23,7 @@ MAX_SIDE = 2000      # fotos maiores que isso são reduzidas na publicação
 THUMB_SIDE = 700
 TAGS = [("personal", "Personal"), ("assignments", "Assignments")]  # ordem e nome dos filtros da home
 REDIRECTS = {"contact-form": "contact", "momentos-e-máculas": "momentos-e-maculas", "video": "video-1", "smash": "reveries", "assigments": "commissions"}
-STATIC = ["style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js", "scroll-glass.js"]
+STATIC = ["files", "style.css", "site.js", "favicon.svg", "robots.txt", "fonts", "scroll.css", "scroll.js", "scroll-glass.js"]
 
 
 def load(path):
